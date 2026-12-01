@@ -533,10 +533,7 @@
     "pets/morcego_adulto/feliz_1.webp"
    ],
    "bravo": [
-    "pets/morcego_adulto/bravo_1.webp",
-    "pets/morcego_adulto/bravo_2.webp",
-    "pets/morcego_adulto/bravo_3.webp",
-    "pets/morcego_adulto/bravo_4.webp"
+    "pets/morcego_adulto/zangado_1.webp"
    ],
    "comendo": [
     "pets/morcego_adulto/comendo_1.webp",
@@ -3004,59 +3001,7 @@
     [
      "bravo",
      1,
-     300
-    ],
-    [
-     "bravo",
-     2,
-     300
-    ],
-    [
-     "bravo",
-     3,
-     300
-    ],
-    [
-     "bravo",
-     4,
-     600
-    ],
-    [
-     "bravo",
-     1,
-     400
-    ]
-   ],
-   "ataque_batalha": [
-    [
-     "tres_quartos",
-     1,
-     250
-    ],
-    [
-     "bravo",
-     1,
-     200
-    ],
-    [
-     "bravo",
-     2,
-     200
-    ],
-    [
-     "bravo",
-     3,
-     220
-    ],
-    [
-     "bravo",
-     4,
-     350
-    ],
-    [
-     "feliz",
-     1,
-     400
+     1900
     ]
    ],
    "perdeu": [

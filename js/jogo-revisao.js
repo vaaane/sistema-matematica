@@ -17671,7 +17671,8 @@ async function btFechar() {
         $('bt-' + l).style.transform = l === 'R' ? 'scaleX(-1)' : '';
         $('bt-img' + l).classList.toggle('pet-voando', temAnim(btForma(l), 'voando'));
         tocarSequencia($('bt-img' + l), btForma(l), 'ataque_batalha', { deFrente: false });
-      } else btTocar(l, 'correndo', { loop: false, ms: 110 });
+      } else if (temAnim(btForma(l), 'voando')) btTocar(l, 'voando', { ms: MS_PARADO_BT.voando });   // 🦇 PROMPT-289: o morcego adulto ataca voando (sem o bravo rosnando)
+      else btTocar(l, 'correndo', { loop: false, ms: 110 });
       btSom(somAtaque(pet));   // som de ataque do pet, no bote
       await btBote(l);
       await btProjetil(l, o, pet, critico, especial);
@@ -17686,7 +17687,7 @@ async function btFechar() {
       $('bt-' + o).style.transform = o === 'R' ? 'scaleX(-1)' : '';
       tocarSequencia($('bt-img' + o), btForma(o), 'apanhou', { deFrente: false }).then(fim => { if (fim && bt && !bt.fim) btParado(o); });
     } else if (temAtaqueElefante(btForma(o))) btTocar(o, 'bravo', { loop: false, ms: 400, emocao: false });   // 🐘 PROMPT-228: só o bravo_1, ~0,4 s (o tremor é o do btLevarDano)
-    else if (temAnim(btForma(o), 'bravo') && !galopaNoDuelo(btForma(o))) btTocar(o, 'bravo', { loop: false, ms: 700 });   // 🦄 o unicórnio treme correndo
+    else if (temAnim(btForma(o), 'bravo') && !galopaNoDuelo(btForma(o)) && !/^morcego_adulto/.test(btForma(o))) btTocar(o, 'bravo', { loop: false, ms: 700 });   // 🦄 o unicórnio treme correndo; 🦇 PROMPT-289: o morcego adulto só treme, voando
     await btEsperar(650);
     const seq = bt?.seqAtaque?.[l];   // adulto: termina a sequência do ataque (2ª cuspida e o "ufa") antes de voltar ao normal
     if (seq) { bt.seqAtaque[l] = null; await seq; }
