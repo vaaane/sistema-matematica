@@ -1,4 +1,4 @@
-// Jogo de Revisão — 📜 Quadro de Estudos dos mapas (PROMPT-90). Conteúdo em dados/jogo/estudos.json → mapaN.{A,B}.
+// Jogo de Revisão — 📜 Quadro de Estudos dos mapas (PROMPT-90). Conteúdo em dados/jogo/estudos.json → blocos.{bloco}, montado por mapa (mapaN.{A,B}) pelo pacote ativo (pacote.js → estudosPorMapa, PROMPT-290).
 //   abrirQuadroEstudos({ dados, nomeMapa, ginasios })   fecharQuadroEstudos()
 // Painel deitado: abas dos ginásios, menu à esquerda (⭐ Regra · 🎟️ Pensa assim · ✏️ Exemplos · ⚠️ Armadilha · 🎯 Tente você),
 // uma seção por vez. Textos do JSON: **negrito**, [[destaque laranja]], {{verde}} — o resto é escapado.

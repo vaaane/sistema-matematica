@@ -1,0 +1,260 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco termos_semelhantes (em 2026: mapa 8, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "termos_semelhantes",
+ "conteudo": "Termos semelhantes",
+ "personagens": {
+  "treinador1": {
+   "fala": "Some só os termos com a mesma letra!",
+   "fala_vencido": "Termos semelhantes juntos, tudo arrumado! Pode passar.",
+   "questoes": [
+    {
+     "id": "m8B-treinador1-1",
+     "enunciado": "3x + 2x",
+     "resposta": "5x",
+     "erradas": [
+      "6x",
+      "4x",
+      "5x²"
+     ]
+    },
+    {
+     "id": "m8B-treinador1-2",
+     "enunciado": "x + x + x",
+     "resposta": "3x",
+     "erradas": [
+      "4x",
+      "2x",
+      "3x²"
+     ]
+    },
+    {
+     "id": "m8B-treinador1-3",
+     "enunciado": "4a + a",
+     "resposta": "5a",
+     "erradas": [
+      "6a",
+      "4a",
+      "5a²"
+     ]
+    },
+    {
+     "id": "m8B-treinador1-4",
+     "enunciado": "2y + 6y",
+     "resposta": "8y",
+     "erradas": [
+      "9y",
+      "7y",
+      "8y²"
+     ]
+    },
+    {
+     "id": "m8B-treinador1-5",
+     "enunciado": "5x + 5x",
+     "resposta": "10x",
+     "erradas": [
+      "11x",
+      "9x",
+      "10x²"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Subtrair termos semelhantes também vale!",
+   "fala_vencido": "Subtraiu termos sem bagunçar a estante! Siga.",
+   "questoes": [
+    {
+     "id": "m8B-treinador2-1",
+     "enunciado": "7a − 3a",
+     "resposta": "4a",
+     "erradas": [
+      "5a",
+      "3a",
+      "4a²"
+     ]
+    },
+    {
+     "id": "m8B-treinador2-2",
+     "enunciado": "9x − 2x",
+     "resposta": "7x",
+     "erradas": [
+      "8x",
+      "6x",
+      "7x²"
+     ]
+    },
+    {
+     "id": "m8B-treinador2-3",
+     "enunciado": "5y − y",
+     "resposta": "4y",
+     "erradas": [
+      "5y",
+      "3y",
+      "4y²"
+     ]
+    },
+    {
+     "id": "m8B-treinador2-4",
+     "enunciado": "8m − 8m",
+     "resposta": "0",
+     "erradas": [
+      "1",
+      "−1",
+      "2"
+     ]
+    },
+    {
+     "id": "m8B-treinador2-5",
+     "enunciado": "6x − 4x",
+     "resposta": "2x",
+     "erradas": [
+      "3x",
+      "4x",
+      "2x²"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Mesma letra, mesmo expoente: termos semelhantes!",
+   "fala_vencido": "Você sabe quem é semelhante! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m8B-treinador3-1",
+     "enunciado": "3x e 5x são termos semelhantes?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m8B-treinador3-2",
+     "enunciado": "2x e 2y são termos semelhantes?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m8B-treinador3-3",
+     "enunciado": "4a e a são termos semelhantes?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m8B-treinador3-4",
+     "enunciado": "x e x² são termos semelhantes?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m8B-treinador3-5",
+     "enunciado": "7m e −2m são termos semelhantes?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Na biblioteca, cada termo fica na sua prateleira.",
+    "vitoria": "Tudo organizado! Tome a Insígnia do Livro!",
+    "derrota": "Alguns termos ficaram na prateleira errada. Tente de novo!"
+   },
+   "questoes": [
+    {
+     "id": "m8B-lider-1",
+     "enunciado": "Qual é o perímetro de um quadrado de lado x?",
+     "resposta": "4x",
+     "erradas": [
+      "5x",
+      "3x",
+      "4x²"
+     ]
+    },
+    {
+     "id": "m8B-lider-2",
+     "enunciado": "Qual é o perímetro de um retângulo de lados x e 3?",
+     "resposta": "2x + 6",
+     "erradas": [
+      "8x",
+      "2x + 8",
+      "3x + 6"
+     ]
+    },
+    {
+     "id": "m8B-lider-3",
+     "enunciado": "2x + 3x + x",
+     "resposta": "6x",
+     "erradas": [
+      "7x",
+      "5x",
+      "6x²"
+     ]
+    },
+    {
+     "id": "m8B-lider-4",
+     "enunciado": "10a − 4a + a",
+     "resposta": "7a",
+     "erradas": [
+      "8a",
+      "6a",
+      "7a²"
+     ]
+    },
+    {
+     "id": "m8B-lider-5",
+     "enunciado": "Simplifique x + 2 + x",
+     "resposta": "2x + 2",
+     "erradas": [
+      "4x",
+      "2x + 4",
+      "3x + 2"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Simplifique expressões com duas letras!",
+   "fala_vencido": "Simplificou tudo! A insígnia agora é dourada.",
+   "questoes": [
+    {
+     "id": "m8B-revanche-1",
+     "enunciado": "Simplifique 3x + 2 − x + 5",
+     "resposta": "2x + 7",
+     "erradas": [
+      "9x",
+      "2x + 9",
+      "3x + 7"
+     ]
+    },
+    {
+     "id": "m8B-revanche-2",
+     "enunciado": "Simplifique 2a + 3b + 4a − b",
+     "resposta": "6a + 2b",
+     "erradas": [
+      "6a + 4b",
+      "8ab",
+      "4a + 2b"
+     ]
+    },
+    {
+     "id": "m8B-revanche-3",
+     "enunciado": "Simplifique 5y − 2 + 3y + 6",
+     "resposta": "8y + 4",
+     "erradas": [
+      "12y",
+      "8y + 6",
+      "9y + 4"
+     ]
+    }
+   ]
+  }
+ }
+}

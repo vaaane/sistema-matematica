@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco equacoes_montar (em 2026: mapa 9, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "equacoes_montar",
+ "conteudo": "Equações: qual é a equação?",
+ "personagens": {
+  "treinador1": {
+   "fala": "Transforme a frase em equação!",
+   "fala_vencido": "Transformou palavras em equação! Pode passar.",
+   "questoes": [
+    {
+     "id": "m9B-treinador1-1",
+     "enunciado": "Qual equação representa \"um número mais 4 é igual a 10\"?",
+     "resposta": "x + 4 = 10",
+     "erradas": [
+      "4x = 10",
+      "x − 4 = 10",
+      "x = 10 + 4"
+     ]
+    },
+    {
+     "id": "m9B-treinador1-2",
+     "enunciado": "Qual equação representa \"o dobro de um número é 18\"?",
+     "resposta": "2x = 18",
+     "erradas": [
+      "x + 2 = 18",
+      "x² = 18",
+      "x ÷ 2 = 18"
+     ]
+    },
+    {
+     "id": "m9B-treinador1-3",
+     "enunciado": "Qual equação representa \"um número menos 7 é igual a 3\"?",
+     "resposta": "x − 7 = 3",
+     "erradas": [
+      "7 − x = 3",
+      "x + 7 = 3",
+      "3x = 7"
+     ]
+    },
+    {
+     "id": "m9B-treinador1-4",
+     "enunciado": "Qual equação representa \"o triplo de um número é 12\"?",
+     "resposta": "3x = 12",
+     "erradas": [
+      "x + 3 = 12",
+      "x ÷ 3 = 12",
+      "x − 3 = 12"
+     ]
+    },
+    {
+     "id": "m9B-treinador1-5",
+     "enunciado": "Qual equação representa \"a metade de um número é 5\"?",
+     "resposta": "x ÷ 2 = 5",
+     "erradas": [
+      "2x = 5",
+      "x − 2 = 5",
+      "x + 2 = 5"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Cada história esconde uma equação!",
+   "fala_vencido": "Histórias viraram contas na sua mão! Siga.",
+   "questoes": [
+    {
+     "id": "m9B-treinador2-1",
+     "enunciado": "Tinha x figurinhas, ganhei 5 e fiquei com 20. Qual é a equação?",
+     "resposta": "x + 5 = 20",
+     "erradas": [
+      "5x = 20",
+      "x − 5 = 20",
+      "x = 20 + 5"
+     ]
+    },
+    {
+     "id": "m9B-treinador2-2",
+     "enunciado": "Cada caderno custa x reais. 3 cadernos custaram R$ 15. Qual é a equação?",
+     "resposta": "3x = 15",
+     "erradas": [
+      "x + 3 = 15",
+      "x ÷ 3 = 15",
+      "x − 3 = 15"
+     ]
+    },
+    {
+     "id": "m9B-treinador2-3",
+     "enunciado": "Tinha x reais, gastei 8 e sobraram 12. Qual é a equação?",
+     "resposta": "x − 8 = 12",
+     "erradas": [
+      "x + 8 = 12",
+      "8x = 12",
+      "x = 12 − 8"
+     ]
+    },
+    {
+     "id": "m9B-treinador2-4",
+     "enunciado": "Dividi x balas entre 4 amigos e cada um ganhou 6. Qual é a equação?",
+     "resposta": "x ÷ 4 = 6",
+     "erradas": [
+      "4x = 6",
+      "x − 4 = 6",
+      "x + 4 = 6"
+     ]
+    },
+    {
+     "id": "m9B-treinador2-5",
+     "enunciado": "Tinha x reais, ganhei 10 e fiquei com 25. Qual é a equação?",
+     "resposta": "x + 10 = 25",
+     "erradas": [
+      "10x = 25",
+      "x − 10 = 25",
+      "x = 25 + 10"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Monte a equação da balança!",
+   "fala_vencido": "Montou a balança certinha! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m9B-treinador3-1",
+     "enunciado": "Numa balança, 1 caixa de peso x e mais 3 kg equilibram 8 kg. Qual equação representa a balança?",
+     "resposta": "x + 3 = 8",
+     "erradas": [
+      "3x = 8",
+      "x = 8 + 3",
+      "x − 3 = 8"
+     ]
+    },
+    {
+     "id": "m9B-treinador3-2",
+     "enunciado": "Numa balança, 2 caixas de peso x equilibram 10 kg. Qual equação representa a balança?",
+     "resposta": "2x = 10",
+     "erradas": [
+      "x + 2 = 10",
+      "x = 10 + 2",
+      "x ÷ 2 = 10"
+     ]
+    },
+    {
+     "id": "m9B-treinador3-3",
+     "enunciado": "Numa balança, 3 caixas de peso x equilibram 12 kg. Qual equação representa a balança?",
+     "resposta": "3x = 12",
+     "erradas": [
+      "x + 3 = 12",
+      "12x = 3",
+      "x − 3 = 12"
+     ]
+    },
+    {
+     "id": "m9B-treinador3-4",
+     "enunciado": "Numa balança, 1 caixa de peso x equilibra um peso de 5 kg e outro de 2 kg. Qual equação representa a balança?",
+     "resposta": "x = 5 + 2",
+     "erradas": [
+      "x = 5 × 2",
+      "x + 2 = 5",
+      "x = 5 − 2"
+     ]
+    },
+    {
+     "id": "m9B-treinador3-5",
+     "enunciado": "Numa balança, 1 caixa de peso x e mais 1 kg equilibram 6 kg. Qual equação representa a balança?",
+     "resposta": "x + 1 = 6",
+     "erradas": [
+      "x = 6 + 1",
+      "6x = 1",
+      "x − 1 = 6"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Minhas magias são frases que viram equações!",
+    "vitoria": "Que magia! Tome a Insígnia do Pergaminho!",
+    "derrota": "O feitiço falhou! Tente de novo."
+   },
+   "questoes": [
+    {
+     "id": "m9B-lider-1",
+     "enunciado": "Qual equação representa \"um número mais 12 é igual a 30\"?",
+     "resposta": "x + 12 = 30",
+     "erradas": [
+      "12x = 30",
+      "x − 12 = 30",
+      "x = 30 + 12"
+     ]
+    },
+    {
+     "id": "m9B-lider-2",
+     "enunciado": "Qual equação representa \"o quádruplo de um número é 20\"?",
+     "resposta": "4x = 20",
+     "erradas": [
+      "x + 4 = 20",
+      "x ÷ 4 = 20",
+      "x − 4 = 20"
+     ]
+    },
+    {
+     "id": "m9B-lider-3",
+     "enunciado": "Pedro tem x anos. Daqui a 5 anos terá 18. Qual é a equação?",
+     "resposta": "x + 5 = 18",
+     "erradas": [
+      "x − 5 = 18",
+      "5x = 18",
+      "x = 18 + 5"
+     ]
+    },
+    {
+     "id": "m9B-lider-4",
+     "enunciado": "Cada ingresso custa x reais. 3 ingressos custaram R$ 45. Qual é a equação?",
+     "resposta": "3x = 45",
+     "erradas": [
+      "x + 3 = 45",
+      "x ÷ 3 = 45",
+      "x − 3 = 45"
+     ]
+    },
+    {
+     "id": "m9B-lider-5",
+     "enunciado": "Tinha x reais, gastei a metade e fiquei com 10. Qual é a equação?",
+     "resposta": "x ÷ 2 = 10",
+     "erradas": [
+      "2x = 10",
+      "x − 2 = 10",
+      "x + 2 = 10"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Feitiços com duas operações!",
+   "fala_vencido": "Equações mágicas resolvidas! A insígnia ficou dourada.",
+   "questoes": [
+    {
+     "id": "m9B-revanche-1",
+     "enunciado": "Qual equação representa \"o dobro de um número mais 3 é igual a 11\"?",
+     "resposta": "2x + 3 = 11",
+     "erradas": [
+      "2(x + 3) = 11",
+      "x + 2 + 3 = 11",
+      "2x = 11 + 3"
+     ]
+    },
+    {
+     "id": "m9B-revanche-2",
+     "enunciado": "Ana tem x anos e o pai tem o triplo da idade dela. Juntos somam 48 anos. Qual é a equação?",
+     "resposta": "x + 3x = 48",
+     "erradas": [
+      "3x = 48",
+      "x + 3 = 48",
+      "x + x = 48"
+     ]
+    },
+    {
+     "id": "m9B-revanche-3",
+     "enunciado": "Numa balança, 2 caixas de peso x e mais 4 kg equilibram 10 kg. Qual equação representa a balança?",
+     "resposta": "2x + 4 = 10",
+     "erradas": [
+      "x + 4 = 10",
+      "2x = 10 + 4",
+      "2(x + 4) = 10"
+     ]
+    }
+   ]
+  }
+ }
+}

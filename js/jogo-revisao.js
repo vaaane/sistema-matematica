@@ -13,6 +13,7 @@ import { urlSprite as spriteComCor, coresValidas, semCor, CORES_CABELO, CORES_BL
 import { adicionarXP } from '/js/db.js';
 import { bimestreAtual, ALUNOS_TESTE, ALUNOS_POR_TURMA, bimestreJogos, pathTabuadaRanking, pathEscaladaRanking, pathTabuadaNiveis, pathTabuadaNegNiveis, pathEscaladaNiveis } from '/js/constants.js';
 import { gerarQuestoes, gerarUma, assuntoDe, nPerguntas } from '/js/jogo-revisao/geradores.js';
+import { blocoDe, blocosDoPacote, montarMapa, porGinasio, estudosPorMapa, nomeMapaPacote } from '/js/jogo-revisao/pacote.js';   // 📦 PROMPT-290: o conteúdo de cada ginásio vem do bloco do pacote da série
 import { tocar, somLigado, alternarSom, tocarArquivo, pararEfeitos, musicaPara, musicaLigada, alternarMusica, pausarMusica, musicaBloqueada, abaixarMusica, definirPlaylist, playlistBaixa, musicaExpoLigada, alternarMusicaExpo, proximaFaixa, aoTrocarFaixa } from '/js/jogo-revisao/sons.js';
 import { srcAudioGrio, temAudioGrio, legendaGrio, tempoDasLinhas, fraseNoTempo } from '/js/jogo-revisao/grio.js';   // 🎙️ PROMPT-234
 import { EMBLEMAS, CORES_EQUIPE, MAX_MEMBROS as MAX_MEMBROS_EQ, NOME_MAX as NOME_MAX_EQ, emblemaDe, corValida as corEquipeValida, htmlEmblema, htmlRotuloEquipe, bases as basesEquipe,
@@ -216,7 +217,7 @@ function pintarNomeColega(el, uid, r, extra) {
   el.classList.toggle('mestre', t === 1); el.classList.toggle('lenda', t === 2);
 }
 function registrarTitulos(todos) {
-  const total = NUM_MAPAS * 2;
+  const total = totalInsignias();
   for (const [uid, r] of Object.entries(todos || {})) {
     const n = Number(r?.n) || 0, d = Number(r?.d) || 0;
     if (n >= total) TITULOS.set(uid, d >= total ? 2 : 1); else TITULOS.delete(uid);
@@ -229,7 +230,7 @@ async function carregarTitulos() {
 function verificarMestre() {
   if (!carregouProgresso || ehProfessora()) return null;
   verificarCampeoes();   // 🏆 Quadro dos Campeões (PROMPT-117)
-  const { conquistadas, douradas, total } = contarInsignias();
+  const conquistadas = exigidasGanhas(), douradas = exigidasGanhas('dourada'), total = totalInsignias();   // 📦 PROMPT-290: só os ginásios com bloco
   let festa = null;
   if (conquistadas >= total && !estado.mestre) { estado.mestre = { data: Date.now() }; gravar({ mestre: estado.mestre }); festa = 'mestre'; }
   if (douradas >= total && estado.mestre && !estado.lenda) { estado.lenda = { data: Date.now() }; gravar({ lenda: estado.lenda }); festa = 'lenda'; }
@@ -337,7 +338,7 @@ function trofeuHtml() {
 function tocarTrofeu() {
   tocar('clique');
   if (estado.mestre) { abrirHallMestres(); return; }
-  const { conquistadas, total } = contarInsignias(), f = total - conquistadas;
+  const conquistadas = exigidasGanhas(), total = totalInsignias(), f = total - conquistadas;
   avisoPet(`🏆 Conquiste as ${total} insígnias para ganhar o troféu! Falta${f === 1 ? '' : 'm'} ${f}.`);
 }
 function verMeuTrofeu() {
@@ -365,7 +366,7 @@ async function abrirHallMestres() {
   let todos = {};
   try { todos = await lerNo(`${basePraca()}/insignias`); registrarTitulos(todos); }
   catch (e) { ul.innerHTML = '<li class="ml-vazio">Não deu para carregar agora.</li>'; return; }
-  const total = NUM_MAPAS * 2;
+  const total = totalInsignias();
   const lista = Object.entries(todos)
     .filter(([uid, r]) => (Number(r?.n) || 0) >= total && (teste || visivelNoMural(uid, r)) && (r.turma || '') === (sessao.turma || ''))
     .map(([uid, r]) => ({ uid, nome: nomeVisivel(r.nome) || 'Aluno', data: Number(r.m) || Number(r.ts) || 0 }));
@@ -425,7 +426,13 @@ const altJogCena = () => (cena?.salao ? alturaSalao() : ALT_JOGADOR_MAPA);   // 
 const escalaPetCena = (forma) => (cena?.salao ? alturaSalao() / (ehFormaAdulta(forma) ? ALT_BASE_PERSONAGEM : ALT_JOGADOR_MAPA)
   : cena?.tipo === 'mapa' ? ESCALA_ATORES : ESCALA_GINASIO);
 const escalaAtoresCena = () => (cena?.salao ? ESCALA_ATORES * alturaSalao() / ALT_JOGADOR_MAPA : ESCALA_ATORES);   // ícones, toques e balões das pessoas
-const NUM_MAPAS = 13;
+// 📦 PROMPT-290: quantos mapas existem vem de mapas.json (mapa1, mapa2… em sequência), lido no início do jogo.
+// 13 só até ler o arquivo (o visitante da Exposição não lê os mapas).
+let NUM_MAPAS = 13;
+const contarMapas = (mapas) => { let n = 0; while (mapas?.mapas?.[`mapa${n + 1}`]) n++; return n; };
+// a pergunta do ginásio pode ser gerada de novo com outros números? (sem bloco: não; o bloco das tabelas: não)
+const regeneraGinasio = (mapa, lado) => { const b = blocoDe(mapa, lado); return !!b && b !== 'tabelas'; };
+const BLOCOS_COM_GRADE = new Set(['coordenadas_ler', 'coordenadas_andar']);   // as perguntas de coordenadas precisam da grade
 
 const $ = (id) => document.getElementById(id);
 // Busto: só a parte de cima da imagem. frac = fração da altura que aparece; topo = onde começa (as imagens do
@@ -862,6 +869,8 @@ const mapaConcluido  = (n) => estado.ginasios[chaveGinasio(n, 'A')].lider.vencid
 // Todos os mapas abrem pelo mapa geral; os GINÁSIOS seguem a ordem 1A, 1B, 2A, 2B…: um ginásio abre
 // quando todos os anteriores têm o líder vencido. Mapa liberado pela professora (mapas_abertos) recomeça a
 // contagem nele; ginásio em que o aluno já venceu alguém continua aberto (não tranca progresso antigo).
+// 📦 PROMPT-290: ginásio sem bloco no pacote da série = porta trancada "🔒 Em breve" (para todos) e fora da ordem
+const ginasioSemBloco = (n, G) => !D.questoes[n]?.ginasios?.[G]?.bloco;
 function ginasioPendenteAntes(n, G) {
   if (modoDev || ehProfessora()) return null;   // 🔓 conta da professora: todos os ginásios abertos (PROMPT-173)
   const g = estado.ginasios[chaveGinasio(n, G)];
@@ -870,11 +879,12 @@ function ginasioPendenteAntes(n, G) {
   for (let m = n; m > 1; m--) if (mapasAbertos.has(m)) { ini = m; break; }
   for (let m = ini; m <= n; m++) for (const L of ['A', 'B']) {
     if (m === n && L === G) return null;
+    if (ginasioSemBloco(m, L)) continue;   // 📦 "Em breve": não tranca os seguintes
     if (!estado.ginasios[chaveGinasio(m, L)].lider.vencido) return chaveGinasio(m, L);
   }
   return null;
 }
-const ginasioLiberado = (n, G) => !ginasioPendenteAntes(n, G);
+const ginasioLiberado = (n, G) => !ginasioSemBloco(n, G) && !ginasioPendenteAntes(n, G);
 
 // ── Inicialização ───────────────────────────────────────────
 // ============================================================
@@ -958,14 +968,18 @@ export async function iniciarJogo(sess) {
   if (sess.visitante) { expoPrevia = sess.previa === true; return iniciarVisitante(); }   // 🚪 PROMPT-246: só a Exposição, sem progresso (👀 PROMPT-253: a prévia)
   try {
     const pegar = (p) => fetch(`${DADOS}/${p}`).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
-    const [pers, geral, mapas, interiores, geralQ, ...qs] = await Promise.all([
+    const mapas = await pegar('mapas.json');
+    NUM_MAPAS = contarMapas(mapas) || NUM_MAPAS;   // 📦 PROMPT-290
+    const [pers, geral, interiores, geralQ, ...qs] = await Promise.all([
       pegar('personagens.json').catch(e => { console.warn('[jogo-revisao] personagens.json indisponível', e); return null; }),
-      pegar('mapa-geral.json'), pegar('mapas.json'), pegar('interiores.json'),
+      pegar('mapa-geral.json'), pegar('interiores.json'),
       pegar('questoes/geral.json'),
       ...Array.from({ length: NUM_MAPAS }, (_, i) => pegar(`questoes/mapa${i + 1}.json`)),
     ]);
     Object.assign(D, { geral, mapas, interiores, falas: geralQ.falas, regras: geralQ.regras });
-    qs.forEach(q => { D.questoes[q.mapa] = q; });
+    // 📦 PROMPT-290: questoes/mapaN.json é o lugar; o texto (conteúdo, falas) vem do bloco do pacote ativo
+    (await Promise.all(qs.map(montarMapa))).forEach(q => { D.questoes[q.mapa] = q; });
+    for (const r of geral?.regioes || []) r.nome = nomeMapaPacote(r.mapa) || r.nome;   // 🗺️ o nome do pacote também no mapa-múndi
     if (pers) definirPersonagens(pers);
   } catch (e) {
     console.error('[jogo-revisao] erro ao carregar dados', e);
@@ -1022,7 +1036,7 @@ export async function iniciarJogo(sess) {
   catch (e) { console.warn('[jogo-revisao] Caça ao bug indisponível', e); }
   try { MAPA_PG = await fetch(`${DADOS}/mapa-programe.json`).then(r => { if (!r.ok) throw new Error('mapa-programe.json'); return r.json(); }); }
   catch (e) { console.warn('[jogo-revisao] mapa da Ilha dos Robôs indisponível (fica a lista de fases)', e); }
-  ESTUDOS = await fetch(`${DADOS}/estudos.json`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  ESTUDOS = estudosPorMapa(await fetch(`${DADOS}/estudos.json`).then(r => (r.ok ? r.json() : null)).catch(() => null));
   carregarFalasExpo();   // 🐾 PROMPT-255: as falas do pet na Exposição (sem o arquivo: sem falas)
   iniciarExposicao(await fetch(`${DADOS}/exposicao.json`).then(r => (r.ok ? r.json() : null)).catch(() => null));   // 🖼️ sem ele: sem pavilhão   // 📜 Quadro de Estudos (sem ele: nenhum quadro)
   falarCurioParam = teste && new URLSearchParams(location.search).get('falar') === 'curiosidade';
@@ -1033,8 +1047,8 @@ export async function iniciarJogo(sess) {
   catch (e) { console.warn('[jogo-revisao] truques indisponíveis', e); }
   try { MISSOES = await fetch(`${DADOS}/missoes.json`).then(r => { if (!r.ok) throw new Error('missoes.json'); return r.json(); }); }
   catch (e) { console.warn('[jogo-revisao] missões do dia indisponíveis', e); }
-  try { AULAS = await fetch(`${DADOS}/aulas.json`).then(r => (r.ok ? r.json() : {})); } catch (e) { console.warn('[jogo-revisao] aulas.json indisponível', e); }   // 🧑‍🏫 (PROMPT-185)
-  try { EXPLIC = (await fetch(`${DADOS}/explicacoes.json`).then(r => { if (!r.ok) throw new Error('explicacoes.json'); return r.json(); })).explicacoes || {}; }
+  try { AULAS = await fetch(`${DADOS}/aulas.json`).then(r => (r.ok ? r.json() : {})); AULAS.aulas = porGinasio(AULAS.aulas); } catch (e) { console.warn('[jogo-revisao] aulas.json indisponível', e); }   // 🧑‍🏫 (PROMPT-185)
+  try { EXPLIC = (await fetch(`${DADOS}/explicacoes.json`).then(r => { if (!r.ok) throw new Error('explicacoes.json'); return r.json(); })).explicacoes || {}; EXPLIC = porGinasio(EXPLIC); }
   catch (e) { console.warn('[jogo-revisao] explicações (Relembre) indisponíveis', e); }
   try { definirPedidos(await fetch(`${DADOS}/pedidos.json`).then(r => { if (!r.ok) throw new Error('pedidos.json'); return r.json(); })); }
   catch (e) { console.warn('[jogo-revisao] pedidos de ajuda indisponíveis', e); }
@@ -2885,8 +2899,8 @@ function cartoesQuadros(preco, botao) {
     const tem = estado.casinha?.campeoes || qtdCasa(ID_CAMPEOES) > 0, pendurado = (estado.casinha?.moveis || []).some(m => m.id === ID_CAMPEOES);
     html += `<div class="lj-item lj-movel${tem ? '' : ' apagado'}">
         <div class="lj-emoji">${miniCampeoes()}</div>
-        <div class="lj-info"><b>🏆 ${esc(qc.nome || 'Quadro dos Campeões')}</b><span class="lj-sub">${tem ? '26/26 insígnias' : 'só conquistando: não está à venda'}</span></div>
-        ${!tem ? '<button class="lj-comprar" disabled>🔒 Conquiste as 26 insígnias</button>' : pendurado ? '<button class="lj-comprar ok" disabled>✔ Você já tem</button>'
+        <div class="lj-info"><b>🏆 ${esc(qc.nome || 'Quadro dos Campeões')}</b><span class="lj-sub">${tem ? `${totalInsignias()}/${totalInsignias()} insígnias` : 'só conquistando: não está à venda'}</span></div>
+        ${!tem ? `<button class="lj-comprar" disabled>🔒 Conquiste as ${totalInsignias()} insígnias</button>` : pendurado ? '<button class="lj-comprar ok" disabled>✔ Você já tem</button>'
           : '<button class="lj-comprar ok" disabled>✔ Liberado: pendure pelo 🛠️ Arrumar</button>'}
       </div>`;
   }
@@ -5814,7 +5828,7 @@ function semanaISO(d = new Date()) {
 // Função pura: escolhe até 5 tipos de pergunta { id, mapa, lado, personagem, indice }
 function escolherRevisao(respostas, ginasios, agora = Date.now(), sortear01 = Math.random) {
   const tipo = (id) => { const m = RE_ID.exec(id); return m && { id, mapa: +m[1], lado: m[2], personagem: m[3], indice: +m[4] - 1 }; };
-  const valido = (t) => t && !(t.mapa === 13 && t.lado === 'B');   // 13 B: perguntas de tabela, não regeneram
+  const valido = (t) => t && regeneraGinasio(t.mapa, t.lado);   // tabelas (13 B) e ginásio sem bloco: não regeneram
   const porGinasio = {};
   const cabe = (t) => (porGinasio[t.mapa + t.lado] || 0) < 2;
   const escolhidos = [];
@@ -5831,7 +5845,7 @@ function escolherRevisao(respostas, ginasios, agora = Date.now(), sortear01 = Ma
   // 4: completa com tipos sorteados de ginásios com insígnia
   const comInsignia = Object.keys(ginasios || {}).filter(k => ginasios[k].insignia)
     .map(k => { const m = /^mapa(\d+)-([AB])$/.exec(k); return { mapa: +m[1], lado: m[2] }; })
-    .filter(g => !(g.mapa === 13 && g.lado === 'B'));
+    .filter(g => regeneraGinasio(g.mapa, g.lado));
   const pers = ['treinador1', 'treinador2', 'treinador3', 'lider', 'revanche'];
   for (let tent = 0; escolhidos.length < 5 && comInsignia.length && tent < 300; tent++) {
     const g = comInsignia[Math.floor(sortear01() * comInsignia.length)];
@@ -5960,7 +5974,7 @@ function concluirRevisao() {
 const TREINO_N = 5, TREINO_ESPACO = [1, 3, 7], LEALDADE_TREINO = 1, LEALDADE_TREINO_FIM = 3;
 const RE_BT = /^bt-([a-z0-9_]+)-(\d+)$/;
 const somaDias = (dia, n) => { const d = paraData(dia); d.setDate(d.getDate() + n); return diaLocal(d); };
-const idTreinoValido = (id) => { const m = RE_ID.exec(id); return m ? !(+m[1] === 13 && m[2] === 'B') : RE_BT.test(id); };   // 13 B: tabelas, não regeneram
+const idTreinoValido = (id) => { const m = RE_ID.exec(id); return m ? regeneraGinasio(+m[1], m[2]) : RE_BT.test(id); };   // tabelas (13 B): não regeneram
 function treinoEstado() {
   const t = (estado.treino ||= {});
   t.caixas ||= {};
@@ -5982,9 +5996,9 @@ function caixaErrou(id) {
   t.caixas[id] = cx;
   gravar({ [`treino/caixas/${id}`]: cx });
 }
-// ginásios com o líder vencido: { mapa, lado } (sem o 13 B)
+// ginásios com o líder vencido: { mapa, lado } (sem as tabelas, o 13 B, e sem ginásio sem bloco)
 const ginasiosVencidos = () => Object.keys(estado.ginasios || {}).filter(k => estado.ginasios[k]?.lider?.vencido)
-  .map(k => { const m = /^mapa(\d+)-([AB])$/.exec(k); return m && { mapa: +m[1], lado: m[2] }; }).filter(g => g && !(g.mapa === 13 && g.lado === 'B'));
+  .map(k => { const m = /^mapa(\d+)-([AB])$/.exec(k); return m && { mapa: +m[1], lado: m[2] }; }).filter(g => g && regeneraGinasio(g.mapa, g.lado));
 // as de hoje: as que vencem (mais antigas primeiro), completadas com sorteadas de ginásios vencidos.
 // null: bloqueado (sem erro nem ginásio vencido); []: nada para hoje
 function idsDoTreino() {
@@ -6143,7 +6157,7 @@ const entrouNoGinasio = (n, G) => Object.values(estado.ginasios[chaveGinasio(n, 
   || Object.keys(estado.respostas || {}).some(id => id.startsWith(`m${n}${G}-`));
 function ginasioDaPerguntaPet() {
   const n = Number(cena.n);
-  if (n > 0) for (const G of embaralhar(['A', 'B'])) if (!(n === 13 && G === 'B') && entrouNoGinasio(n, G)) return { mapa: n, lado: G };
+  if (n > 0) for (const G of embaralhar(['A', 'B'])) if (regeneraGinasio(n, G) && entrouNoGinasio(n, G)) return { mapa: n, lado: G };
   const v = ginasiosVencidos();
   return v.length ? sortear(v) : null;
 }
@@ -7123,11 +7137,11 @@ async function abrirMapa(n, onde) {
   // ginásio fechado (fora de ordem): 🔒 sempre visível na porta
   // o nome aparece sempre: vencido (insígnia + ✓, borda dourada), liberado, ou fechado (🔒 em cinza)
   $('cena-atores').innerHTML = Object.keys(portas).map(G => {
-    const fechado = !ginasioLiberado(n, G), vencido = !!estado.ginasios[chaveGinasio(n, G)]?.lider.vencido;
+    const breve = ginasioSemBloco(n, G), fechado = !ginasioLiberado(n, G), vencido = !breve && !!estado.ginasios[chaveGinasio(n, G)]?.lider.vencido;   // 📦 PROMPT-290
     const cls = vencido ? ' vencido' : fechado ? ' fechado' : '';
     const ins = vencido ? `<img class="jr-rotulo-ins" src="${IMG}/insignias/insignia-${chaveGinasio(n, G)}.webp" alt="" draggable="false" onerror="this.remove()"/>` : '';
     return `<div class="jr-rotulo-porta${cls}" data-g="${G}" style="left:${portas[G].x}px;top:${portas[G].y - ALT_JOGADOR - 24}px">` +
-      `<span>${fechado && !vencido ? '🔒 ' : ''}${ins}${portas[G].nome}${vencido ? ' <i class="jr-rotulo-ok">✓</i>' : ''}</span></div>`;
+      `<span>${fechado && !vencido ? '🔒 ' : ''}${ins}${portas[G].nome}${breve ? ' · Em breve' : ''}${vencido ? ' <i class="jr-rotulo-ok">✓</i>' : ''}</span></div>`;
   }).join('');
   montarPessoas(n);
   montarCaixotes(n);
@@ -7306,6 +7320,7 @@ function destinoPertoDoToque(p) {
 }
 // Anda até a porta/saída e, ao chegar, entra
 function irAoDestino(d) {
+  if (d.tipo === 'porta' && ginasioSemBloco(cena.n, d.lado)) { irAPortaEmBreve(d); return; }   // 📦 PROMPT-290
   if (d.tipo === 'porta' && (estado.ginasios[chaveGinasio(cena.n, d.lado)]?.lider.vencido || (ehProfessora() && ginasioLiberado(cena.n, d.lado)))) { irAoGinasioVencido(d); return; }   // ⭐ professora: escolhe o Difícil sem vencer
   const esp = espDe(d);
   destinoEspecial = esp;
@@ -7335,6 +7350,22 @@ function irAoGinasioVencido(d) {
   };
   if (dist(jog.x, jog.y, d.trilha[0], d.trilha[1]) < DIST_PERTO) { perguntar(); return; }
   caminharNaTrilha(d.trilha[0], d.trilha[1], perguntar);
+}
+// 📦 PROMPT-290: ginásio sem bloco no pacote: anda até a porta e mostra o balão "🔒 Em breve" (sem botões)
+function irAPortaEmBreve(d) {
+  fecharBalaoPorta();
+  destinoEspecial = null;
+  const mostrar = () => {
+    if (cena?.tipo !== 'mapa') return;
+    const el = $('porta-balao');
+    el.innerHTML = `<b>${esc(cena.portas[d.lado]?.nome || '')}</b><span>🔒 Em breve</span>`;
+    el.hidden = false;
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    balaoPorta = { d, timer: setTimeout(fecharBalaoPorta, 3000) };
+    posicionarBalaoPorta();
+  };
+  if (dist(jog.x, jog.y, d.trilha[0], d.trilha[1]) < DIST_PERTO) { mostrar(); return; }
+  caminharNaTrilha(d.trilha[0], d.trilha[1], mostrar);
 }
 function posicionarBalaoPorta() {
   if (!balaoPorta) return;
@@ -7371,7 +7402,8 @@ function acaoBalaoPorta(e) {
 function entrarNoDestino(esp) {
   destinoEspecial = null;
   const n = cena.n;
-  if (esp.tipo === 'porta' && !ginasioLiberado(n, esp.lado)) { soltouDesdeTroca = false; avisarGinasioFechado(n, esp.lado); }
+  if (esp.tipo === 'porta' && ginasioSemBloco(n, esp.lado)) { const d = cena.portas?.[esp.lado]; if (d) irAPortaEmBreve({ ...d, lado: esp.lado }); }   // 📦 PROMPT-290
+  else if (esp.tipo === 'porta' && !ginasioLiberado(n, esp.lado)) { soltouDesdeTroca = false; avisarGinasioFechado(n, esp.lado); }
   else if (esp.tipo === 'porta') transicao(() => entrarGinasio(n, esp.lado, { dificil: !!esp.dificil }));
   else if (esp.tipo === 'saida-gin') { const G = cena.G; transicao(() => abrirMapa(n, G)); }
   else if (esp.tipo === 'predio') entrarNoPredio(esp.alvo);
@@ -7606,6 +7638,7 @@ function caberBalaoPet(el, maxH) {
 //  3.3 INTERIOR DO GINÁSIO
 // ============================================================
 async function entrarGinasio(n, G, { dificil = false } = {}) {
+  if (ginasioSemBloco(n, G)) return;   // 📦 PROMPT-290: sem bloco no pacote, não há o que jogar
   sairPesca(false);
   const chave = chaveGinasio(n, G);
   const cfg = D.interiores.interiores[chave];
@@ -8078,7 +8111,7 @@ function cenaDiaNoite() {
 
 // ============================================================
 //  📜 QUADRO DE ESTUDOS (PROMPT-90) — dados/jogo/estudos.json → mapaN.mural { x, y (centro da base), largura, ponto } e
-//  o conteúdo de cada ginásio (A/B; null = "Em breve"). Painel: js/jogo-revisao/estudos.js. Sem prêmio (só estudo).
+//  o conteúdo de cada ginásio (A/B; null = "Em breve"), que vem de estudos.json → blocos.{bloco} pelo pacote (PROMPT-290). Painel: js/jogo-revisao/estudos.js. Sem prêmio (só estudo).
 //  Brilho no quadro até o aluno abrir o daquele mapa (avisos/estudos_vistos/mapaN).
 // ============================================================
 let ESTUDOS = null;
@@ -8460,7 +8493,7 @@ function perguntaRelampago(maxMapa) {
   const pers = ['treinador1', 'treinador2', 'treinador3', 'lider'];
   for (let tent = 0; tent < 40; tent++) {
     const mapa = 1 + Math.floor(Math.random() * maxMapa), lado = Math.random() < 0.5 ? 'A' : 'B';
-    if (mapa === 12 || (mapa === 13 && lado === 'B')) continue;   // coordenadas (precisa da grade) e tabelas: fora
+    if (!regeneraGinasio(mapa, lado) || BLOCOS_COM_GRADE.has(blocoDe(mapa, lado))) continue;   // coordenadas (precisa da grade) e tabelas: fora
     const q = gerarUma(mapa, lado, sortear(pers), Math.floor(Math.random() * 5));
     if (!q || q.tabela || !Array.isArray(q.erradas) || q.erradas.length < 3) continue;
     const certa = String(q.resposta);
@@ -13327,7 +13360,7 @@ function migrarFruta() {
 // 🏆 com as 26 insígnias, o Quadro dos Campeões entra nos guardados (uma vez)
 function verificarCampeoes() {
   const c = estado?.casinha;
-  if (!CASA?.quadro_campeoes || !c || c.campeoes || casaSemGravar || insigniasGanhas().length < NUM_MAPAS * 2) return;
+  if (!CASA?.quadro_campeoes || !c || c.campeoes || casaSemGravar || exigidasGanhas() < totalInsignias()) return;
   c.campeoes = true;
   if (qtdCasa(ID_CAMPEOES) === 0) { c.guardados[ID_CAMPEOES] = 1; if (cs && !cs.visita) cs.guardados[ID_CAMPEOES] = 1; }
   gravar({ 'casinha/campeoes': true, [`casinha/guardados/${ID_CAMPEOES}`]: c.guardados[ID_CAMPEOES] || null });
@@ -13681,7 +13714,7 @@ function trofeuCampeoes(w, h) {
   const t = CASA.quadro_campeoes.trofeu || {}, [cx, cy] = t.centro || [50, 46], tam = w * (Number(t.tamanho) || 52) / 100;
   const yFaixa = cy + (tam * 0.55) / h * 100;
   return `<span class="cs-camp-trofeu" style="left:${cx}%;top:${cy}%;font-size:${(tam * 0.92).toFixed(1)}px">🏆</span>` +
-    `<span class="cs-camp-faixa" style="left:${cx}%;top:${Math.min(92, yFaixa).toFixed(1)}%;font-size:${Math.max(7, w * 0.12).toFixed(1)}px">${esc(t.faixa || '26/26')}</span>`;
+    `<span class="cs-camp-faixa" style="left:${cx}%;top:${Math.min(92, yFaixa).toFixed(1)}%;font-size:${Math.max(7, w * 0.12).toFixed(1)}px">${esc(t.faixa || `${totalInsignias()}/${totalInsignias()}`)}</span>`;
 }
 function extraMovel(m, it, w = 80, h = 80) {
   if (it.campeoes) return trofeuCampeoes(w, h);
@@ -14116,7 +14149,7 @@ function abrirColecaoCasa(m = null, comprar = false) {
     linhas.push(`<${tag} class="cs-col-item${g?.insignia ? '' : ' falta'}${atual ? ' atual' : ''}"${tag === 'button' ? ` data-escolher="${chave}"` : ''}><img src="${IMG}/insignias/insignia-${chave}.webp" class="${g?.dourada ? 'dourada' : ''}" alt="" loading="lazy" draggable="false"/>
       <b>${esc(nome)}</b><small>${atual ? '🖼️ Neste quadro' : g?.insignia ? (g.dourada ? '✨ Dourada · ' : '') + esc(data) : 'Ainda não'}</small></${tag}>`);
   }
-  $('cs-col-rodape').textContent = `🏅 ${n} de 26`;
+  $('cs-col-rodape').textContent = `🏅 ${n} de ${NUM_MAPAS * 2}`;
   $('cs-col-tit').textContent = visita ? `🏅 Insígnias de ${nomeVisivel(visita.dados.nome) || 'colega'}` : escolher ? '🏅 Escolha a insígnia deste quadro' : '🏅 Coleção de insígnias';
   $('cs-col-grade').innerHTML = linhas.join('');
   $('cs-colecao').hidden = false;
@@ -15330,8 +15363,13 @@ function lerTorre(t) {
 const torreEst = () => (estado.torre ||= lerTorre(null));
 const venceuLider = (chave) => !!estado?.ginasios?.[chave]?.lider?.vencido;
 // 🏆 PROMPT-267: a porta fica sempre no mapa 13 e só abre com TODAS as insígnias (o total vem dos dados: os líderes, 2 por mapa = 26)
-const totalInsignias = () => Array.from({ length: NUM_MAPAS }, (_, i) => ['A', 'B'].filter(G => D.questoes[i + 1]?.ginasios?.[G]?.personagens?.lider)).flat().length || NUM_MAPAS * 2;
-const torreLiberada = () => ehProfessora() || insigniasGanhas().length >= totalInsignias();
+// 📦 PROMPT-290: a Torre, o Mestre/Lenda e o Quadro dos Campeões exigem só as insígnias dos ginásios que têm bloco no
+// pacote ativo (ginásio "Em breve" não conta). Sem nenhum bloco (pacote indisponível): todos os ginásios, como antes.
+// A nota (nota.js → TOTAL_INSIGNIAS) e o resumo publicado (contarInsignias) não mudam.
+const chavesExigidas = () => { const t = Array.from({ length: NUM_MAPAS }, (_, i) => ['A', 'B'].filter(G => D.questoes[i + 1]?.ginasios?.[G]?.personagens?.lider).map(G => chaveGinasio(i + 1, G))).flat(), c = t.filter(k => { const [n, G] = k.replace('mapa', '').split('-'); return !ginasioSemBloco(Number(n), G); }); return c.length ? c : t; };
+const totalInsignias = () => chavesExigidas().length || NUM_MAPAS * 2;
+const exigidasGanhas = (campo = 'insignia') => chavesExigidas().filter(k => estado.ginasios[k]?.[campo]).length;
+const torreLiberada = () => ehProfessora() || exigidasGanhas() >= totalInsignias();
 const torreVisivel = () => true;
 const andarCfg = (a) => TORRE?.andares?.[a - 1] || null;
 const salaoDe = (a) => TORRE?.saloes?.[String(andarCfg(a)?.salao || 1)] || null;
@@ -15463,7 +15501,7 @@ function montarTorreNoMapa(n) {
 }
 // 🔒 sem as 26: o aviso com o "X/26" e a barrinha
 function avisarTorreTrancada() {
-  const tem = insigniasGanhas().length, total = totalInsignias(), pct = Math.round(100 * Math.min(tem, total) / total);
+  const tem = exigidasGanhas(), total = totalInsignias(), pct = Math.round(100 * Math.min(tem, total) / total);
   const m = modalTorre('torre-trancada', '🔒 Torre dos Campeões',
     `<p class="jr-torre-trancada-txt">Só abre para quem conquistar <b>todas as insígnias</b>.</p>
      <p class="jr-torre-trancada-txt">Você tem <b>${tem}/${total}</b>.</p>
@@ -15493,7 +15531,7 @@ function entrarNaTorre() {
 // ── 🏆 PROMPT-267: a cena da porta abrindo, uma vez (torre_aberta_vista), ao completar as 26 insígnias ──
 // Depois da 26ª: vem depois da festa do Mestre (no "Ver meu troféu"). Quem já tinha as 26: na próxima entrada no jogo.
 const portaTorrePendente = () => !!TORRE?.local && carregouProgresso && !ehProfessora() && !sessao?.visitante && !estado?.torreAbertaVista
-  && insigniasGanhas().length >= totalInsignias();
+  && exigidasGanhas() >= totalInsignias();
 function verificarPortaTorre(atraso = 0) {
   if (!portaTorrePendente()) return false;
   setTimeout(() => { if (portaTorrePendente() && $('festa-mestre').hidden) mostrarPortaTorre(); }, atraso);
@@ -15686,7 +15724,7 @@ function subirTorre() {
 
 // ── ⚔️ a batalha na torre (PROMPT-273): o mesmo duelo dos treinadores dos mapas (tela #batalha), com o tempo da torre ──
 // Sozinho e em equipe, treinadores e chefes. As contas são as do duelo (batalha.js), dos tipos dos mapas do andar
-// (torre.json → contas_por_mapa), nos níveis da faixa do andar (niveis_duelo: 1–6 → 1 e 2; 7–10 → 2 e 3).
+// (torre.json → contas_por_bloco, pelos blocos do pacote nos mapas do andar — PROMPT-290), nos níveis da faixa do andar (niveis_duelo: 1–6 → 1 e 2; 7–10 → 2 e 3).
 // Perdeu o duelo: volta ao 1º treinador do andar. Fugir no meio: recomeça só este treinador (como antes).
 const tempoTorre = () => Number(TORRE?.tempo_torre_s) || 25;
 // o valor de uma faixa de andares ("1-6", "7-10") de um objeto do torre.json
@@ -15696,8 +15734,8 @@ function faixaTorre(obj, andar) {
 }
 const niveisDueloTorre = (andar) => { const n = (faixaTorre(TORRE?.niveis_duelo, andar) || [1, 2]).map(Number).filter(x => x >= 1 && x <= 5); return n.length ? n : [1, 2]; };
 function contasDoAndar(andar) {
-  const cpm = TORRE?.contas_por_mapa || {}, tipos = new Set();
-  for (const m of andarCfg(andar)?.mapas || []) for (const t of cpm[m] || []) tipos.add(t);
+  const cpb = TORRE?.contas_por_bloco || {}, tipos = new Set();
+  for (const m of andarCfg(andar)?.mapas || []) for (const G of ['A', 'B']) for (const t of cpb[blocoDe(m, G)] || []) tipos.add(t);
   return tipos.size ? [...tipos] : ['tabuada'];
 }
 // a força do treinador no duelo: { acerto, tempo: [min, max] s, contas: [níveis] } (o mesmo formato do forca() dos mapas)
@@ -18375,7 +18413,7 @@ const bichoDe = (d, c) => BICHOS[d.npc] || BICHOS[c?.npc] || { id: 'bichinho', e
 // 🐾 a imagem do bichinho (img/jogo/npcs/bichos/{id}.webp) e, sem ela, o emoji
 const htmlBicho = (b) => `<img src="${IMG}/npcs/bichos/${esc(b.id)}.webp" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${b.emoji}'}))"/>`;
 // os mapas: vizinho (n ± 1, de 1 a 13) e qualquer (um que o aluno já visitou: com algum ginásio jogado; sem nenhum, qualquer um)
-const N_MAPAS = () => Object.keys(D.mapas?.mapas || {}).filter(k => /^mapa\d+$/.test(k)).length || 13;
+const N_MAPAS = () => NUM_MAPAS;   // 📦 PROMPT-290: o mesmo NUM_MAPAS (de mapas.json)
 function vizinhoDe(n) { const l = [n - 1, n + 1].filter(k => k >= 1 && k <= N_MAPAS()); return l.length ? sortear(l) : n; }
 function mapaQualquer(casa) {
   const vis = [...new Set(Object.keys(estado.ginasios || {}).map(k => Number(/^mapa(\d+)-/.exec(k)?.[1])).filter(k => k > 0 && k !== casa))];
@@ -18860,7 +18898,7 @@ function meusDadosDeq(tipo, alvoId) {
 // por que não dá para entrar (null: pode)
 function motivoSemDueloEquipe(tipo) {
   if (!podeDuelarEquipe()) return 'Você precisa de uma equipe com 2 ou 3 alunos.';
-  if (tipo === 'torre' && !torreLiberada()) return `Conquiste todas as insígnias (${insigniasGanhas().length}/${totalInsignias()}) para entrar na Torre 🔒`;   // 🏆 PROMPT-267
+  if (tipo === 'torre' && !torreLiberada()) return `Conquiste todas as insígnias (${exigidasGanhas()}/${totalInsignias()}) para entrar na Torre 🔒`;   // 🏆 PROMPT-267
   if (tipo === 'mapa' && !ehProfessora() && barrigaDe(estado.pets.ativo) < (cfgBatalha().barriga_minima ?? 25)) return `${nomePet(estado.pets.ativo)} está com fome. Dê comida antes de batalhar.`;
   return null;
 }
@@ -21202,8 +21240,8 @@ function abrirEstojo() {
   $('btn-premios-torre').hidden = !(ehProfessora() || temPremiosTorre());   // 🏆 aura, fumaça e estilo da torre (PROMPT-230)
   { const ti = estado.torre?.insignias || {}, h = [ti.andar5 && '🏅 Andar 5 da Torre', ti.campeao && '🏆 Campeão da Torre'].filter(Boolean);
     $('btn-premios-torre').title = h.join(' · '); }
-  $('estojo-resumo').textContent = `${conquistadas} de 26 · ${douradas} dourada${douradas === 1 ? '' : 's'}`;
-  $('estojo-barra').style.width = (conquistadas / 26 * 100) + '%';
+  $('estojo-resumo').textContent = `${conquistadas} de ${NUM_MAPAS * 2} · ${douradas} dourada${douradas === 1 ? '' : 's'}`;
+  $('estojo-barra').style.width = (conquistadas / (NUM_MAPAS * 2) * 100) + '%';
   // 🏅 PROMPT-278: a nota é só pelas insígnias (o XP do jogo continua na loja/nível, mas não aparece aqui)
   $('estojo-nota').innerHTML = `<div class="ins-nota">⭐ Nota do jogo: <b>${formatarNota(notaJogoRevisao(conquistadas))}</b> / ${NOTA_MAX}</div>` +
     `<div class="ins-nota-legenda">Cada insígnia vale ${PESO_INSIGNIAS}/${TOTAL_INSIGNIAS} · as ${TOTAL_INSIGNIAS} valem ${formatarNota(NOTA_MAX)}</div>`;
@@ -22656,15 +22694,18 @@ let EXPLIC = {};
 const explicacaoDe = (chave) => EXPLIC[chave] || null;
 let relembreAberto = null;   // { chave, origem }
 
-// Tipo de conta da batalha → ginásio do mesmo conteúdo (tabuada não tem ginásio)
+// Tipo de conta da batalha → bloco do mesmo conteúdo (tabuada não tem ginásio). 📦 PROMPT-290: por bloco; o ginásio
+// (a chave do Relembre, 'mapa1-A') vem do pacote ativo: o ginásio que tem esse bloco (nenhum: sem Relembre)
 const RELEMBRE_TIPO = {
-  expressao_sem_parenteses: 'mapa1-A', expressao_com_parenteses: 'mapa1-B', vezes_10_100_1000: 'mapa2-A', medidas: 'mapa2-B',
-  negativos_soma: 'mapa3-A', negativos_mult: 'mapa3-B', fracoes: 'mapa4-A', decimais: 'mapa4-B', potencia: 'mapa5-A', raiz: 'mapa5-B',
-  multiplos_divisores: 'mapa6-A', porcentagem: 'mapa7-A', valor_numerico: 'mapa8-A', termos_semelhantes: 'mapa8-B', equacao: 'mapa9-A',
-  regra_de_tres: 'mapa10-A', perimetro_area: 'mapa11-A', coordenadas: 'mapa12-A', media: 'mapa13-A',
+  expressao_sem_parenteses: 'expressoes_ordem', expressao_com_parenteses: 'expressoes_parenteses', vezes_10_100_1000: 'mult_div_por_10', medidas: 'medidas_conversao',
+  negativos_soma: 'negativos_somar', negativos_mult: 'negativos_multiplicar', fracoes: 'fracoes', decimais: 'decimais_operacoes',
+  potencia: 'potencias', raiz: 'raizes', multiplos_divisores: 'multiplos', porcentagem: 'porcentagem_calcular',
+  valor_numerico: 'valor_numerico', termos_semelhantes: 'termos_semelhantes', equacao: 'equacoes_resolver', regra_de_tres: 'regra_de_tres_calcular',
+  perimetro_area: 'perimetro', coordenadas: 'coordenadas_ler', media: 'media_moda_mediana',
 };
+const chaveDoBloco = (bloco) => { const g = bloco && blocosDoPacote().find(x => x.bloco === bloco); return g ? chaveGinasio(g.mapa, g.lado) : null; };
 const chaveRelembreConta = (tipo, conta = '') =>
-  tipo === 'multiplos_divisores' && /divisor/i.test(conta) ? 'mapa6-B' : tipo === 'perimetro_area' && /área/i.test(conta) ? 'mapa11-B' : RELEMBRE_TIPO[tipo] || null;
+  chaveDoBloco(tipo === 'multiplos_divisores' && /divisor/i.test(conta) ? 'divisores' : tipo === 'perimetro_area' && /área/i.test(conta) ? 'area' : RELEMBRE_TIPO[tipo]);
 
 // "5 + 2 × 3 = 5 + 6 = 11   ·   48 ÷ 10 = 4,8": em cada parte, o resultado fica em verde — o que vem depois da
 // última seta (→ ⇒), ou, sem seta, depois do último "="; o que vier depois de ", porque" fica normal

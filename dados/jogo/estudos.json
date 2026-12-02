@@ -1,5 +1,5 @@
 {
- "_nota": "Quadro de Estudos de cada mapa (PROMPT-90). mural: posição no mapa lógico 1376×768 (x,y = centro da BASE; largura em px; ponto = onde o personagem para). Por ginásio (A/B): regra, pensa, exemplos, armadilha, tente. Ginásio sem conteúdo = null → aba mostra 'Em breve'. Marcação nos textos: **negrito**, [[destaque laranja]], {{verde}}. Animações do Pensa assim: fila (PROMPT-90), caixas, casas, sapo (PROMPT-113); termometro, sinais, pizza, alinhar (PROMPT-115); potencia, raiz_quadrado, reta_pulos, arranjos (PROMPT-136, com exemplos e \"Outro exemplo\"). mural null = posição ainda não definida.",
+ "_nota": "Quadro de Estudos de cada mapa (PROMPT-90). mural: posição no mapa lógico 1376×768 (x,y = centro da BASE; largura em px; ponto = onde o personagem para). PROMPT-290: mapaN guarda só o mural (é do lugar); o conteúdo fica em blocos.{bloco} (o pacote dados/jogo/conteudo/{pacote}.json diz em que ginásio cada bloco entra): regra, pensa, exemplos, armadilha, tente. Ginásio sem conteúdo = null → aba mostra 'Em breve'. Marcação nos textos: **negrito**, [[destaque laranja]], {{verde}}. Animações do Pensa assim: fila (PROMPT-90), caixas, casas, sapo (PROMPT-113); termometro, sinais, pizza, alinhar (PROMPT-115); potencia, raiz_quadrado, reta_pulos, arranjos (PROMPT-136, com exemplos e \"Outro exemplo\"). mural null = posição ainda não definida.",
  "mapa1": {
   "mural": {
    "x": 1165,
@@ -9,8 +9,68 @@
     1165,
     478
    ]
-  },
-  "A": {
+  }
+ },
+ "mapa2": {
+  "mural": {
+   "x": 850,
+   "y": 640,
+   "largura": 100,
+   "ponto": [
+    850,
+    668
+   ]
+  }
+ },
+ "mapa3": {
+  "mural": {
+   "x": 720,
+   "y": 560,
+   "largura": 100,
+   "ponto": [
+    720,
+    588
+   ]
+  }
+ },
+ "mapa4": {
+  "mural": {
+   "x": 500,
+   "y": 388,
+   "largura": 100,
+   "ponto": [
+    500,
+    416
+   ]
+  }
+ },
+ "mapa5": {
+  "mural": {
+   "x": 560,
+   "y": 640,
+   "largura": 100,
+   "ponto": [
+    560,
+    668
+   ]
+  }
+ },
+ "mapa6": {
+  "mural": {
+   "x": 560,
+   "y": 640,
+   "largura": 100,
+   "ponto": [
+    560,
+    668
+   ]
+  }
+ },
+ "mapa12": {
+  "mural": null
+ },
+ "blocos": {
+  "expressoes_ordem": {
    "aba": "🏫 Escolinha (A)",
    "regra": {
     "titulo": "Expressões **sem parênteses**",
@@ -185,7 +245,7 @@
     }
    ]
   },
-  "B": {
+  "expressoes_parenteses": {
    "aba": "🏛️ Prefeitura (B)",
    "regra": {
     "titulo": "Parênteses, colchetes e chaves",
@@ -379,19 +439,8 @@
      "erro_padrao": "Quase! Conta: 30 − 3 × 7."
     }
    ]
-  }
- },
- "mapa2": {
-  "mural": {
-   "x": 850,
-   "y": 640,
-   "largura": 100,
-   "ponto": [
-    850,
-    668
-   ]
   },
-  "A": {
+  "mult_div_por_10": {
    "aba": "⚓ Armazém (A)",
    "regra": {
     "titulo": "× e ÷ por 10, 100 e 1000",
@@ -577,7 +626,7 @@
     }
    ]
   },
-  "B": {
+  "medidas_conversao": {
    "aba": "🗼 Farol (B)",
    "regra": {
     "titulo": "A **vírgula** anda",
@@ -774,19 +823,8 @@
      "erro_padrao": "Quase! 1 kg = 1000 g."
     }
    ]
-  }
- },
- "mapa3": {
-  "mural": {
-   "x": 720,
-   "y": 560,
-   "largura": 100,
-   "ponto": [
-    720,
-    588
-   ]
   },
-  "A": {
+  "negativos_somar": {
    "aba": "❄️ Ginásio de Gelo (A)",
    "regra": {
     "titulo": "Números **negativos**: somar e subtrair",
@@ -973,7 +1011,7 @@
     }
    ]
   },
-  "B": {
+  "negativos_multiplicar": {
    "aba": "🏔️ Cabana da Neve (B)",
    "regra": {
     "titulo": "Regra dos sinais (× e ÷)",
@@ -1183,19 +1221,8 @@
      "erro_padrao": "Quase! Primeiro (−2) × 5 = −10."
     }
    ]
-  }
- },
- "mapa4": {
-  "mural": {
-   "x": 500,
-   "y": 388,
-   "largura": 100,
-   "ponto": [
-    500,
-    416
-   ]
   },
-  "A": {
+  "fracoes": {
    "aba": "🌾 Celeiro (A)",
    "regra": {
     "titulo": "Frações",
@@ -1397,7 +1424,7 @@
     }
    ]
   },
-  "B": {
+  "decimais_operacoes": {
    "aba": "🛒 Feira Coberta (B)",
    "regra": {
     "titulo": "Números **decimais**",
@@ -1582,19 +1609,8 @@
      "erro_padrao": "Quase! 1/4 = 0,25."
     }
    ]
-  }
- },
- "mapa5": {
-  "mural": {
-   "x": 560,
-   "y": 640,
-   "largura": 100,
-   "ponto": [
-    560,
-    668
-   ]
   },
-  "A": {
+  "potencias": {
    "aba": "⛏️ Mina (A)",
    "regra": {
     "titulo": "Potência é uma **multiplicação repetida**",
@@ -1759,7 +1775,7 @@
     }
    ]
   },
-  "B": {
+  "raizes": {
    "aba": "🗼 Torre de Pedra (B)",
    "regra": {
     "titulo": "Raiz quadrada e **casos especiais**",
@@ -1926,19 +1942,8 @@
      "erro_padrao": "(−3) × (−3) = …"
     }
    ]
-  }
- },
- "mapa6": {
-  "mural": {
-   "x": 560,
-   "y": 640,
-   "largura": 100,
-   "ponto": [
-    560,
-    668
-   ]
   },
-  "A": {
+  "multiplos": {
    "aba": "🌳 Casa na Árvore (A)",
    "regra": {
     "titulo": "Múltiplos: a **tabuada** do número",
@@ -2113,7 +2118,7 @@
     }
    ]
   },
-  "B": {
+  "divisores": {
    "aba": "🪓 Cabana do Lenhador (B)",
    "regra": {
     "titulo": "Divisores: quem **divide sem sobrar**",
@@ -2271,11 +2276,8 @@
      "erro_padrao": "20 ÷ 6 dá exato?"
     }
    ]
-  }
- },
- "mapa12": {
-  "mural": null,
-  "A": {
+  },
+  "coordenadas_ler": {
    "aba": "🏴‍☠️ Forte Pirata (A)",
    "regra": {
     "titulo": "O ponto **(x, y)**",
@@ -2436,7 +2438,7 @@
     ]
    }
   },
-  "B": {
+  "coordenadas_andar": {
    "aba": "🔭 Observatório (B)",
    "regra": {
     "titulo": "Andar no plano",

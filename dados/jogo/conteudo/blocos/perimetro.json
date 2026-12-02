@@ -1,0 +1,504 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco perimetro (em 2026: mapa 11, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "perimetro",
+ "conteudo": "Perímetro e medidas",
+ "personagens": {
+  "treinador1": {
+   "fala": "O perímetro é a volta inteira. Some todos os lados!",
+   "fala_vencido": "Contornou o quadrado sem errar! Pode passar.",
+   "questoes": [
+    {
+     "id": "m11A-treinador1-1",
+     "enunciado": "Qual é o perímetro de um quadrado de lado 5 cm?",
+     "resposta": "20 cm",
+     "erradas": [
+      "21 cm",
+      "19 cm",
+      "40 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "quadrado",
+      "lados": [
+       5,
+       5,
+       5,
+       5
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador1-2",
+     "enunciado": "Qual é o perímetro de um quadrado de lado 3 cm?",
+     "resposta": "12 cm",
+     "erradas": [
+      "13 cm",
+      "11 cm",
+      "24 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "quadrado",
+      "lados": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador1-3",
+     "enunciado": "Qual é o perímetro de um retângulo de 6 cm por 2 cm?",
+     "resposta": "16 cm",
+     "erradas": [
+      "12 cm",
+      "8 cm",
+      "14 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "retangulo",
+      "lados": [
+       6,
+       2,
+       6,
+       2
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador1-4",
+     "enunciado": "Qual é o perímetro de um retângulo de 4 cm por 3 cm?",
+     "resposta": "14 cm",
+     "erradas": [
+      "12 cm",
+      "7 cm",
+      "11 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "retangulo",
+      "lados": [
+       4,
+       3,
+       4,
+       3
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador1-5",
+     "enunciado": "Qual é o perímetro de um quadrado de lado 10 cm?",
+     "resposta": "40 cm",
+     "erradas": [
+      "41 cm",
+      "39 cm",
+      "80 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "quadrado",
+      "lados": [
+       10,
+       10,
+       10,
+       10
+      ],
+      "unid": "cm"
+     }
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Triângulos e polígonos também têm perímetro!",
+   "fala_vencido": "Somou todos os lados! Siga na obra.",
+   "questoes": [
+    {
+     "id": "m11A-treinador2-1",
+     "enunciado": "Qual é o perímetro de um triângulo de lados 3 cm, 4 cm e 5 cm?",
+     "resposta": "12 cm",
+     "erradas": [
+      "7 cm",
+      "10 cm",
+      "1 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "triangulo",
+      "lados": [
+       3,
+       4,
+       5
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador2-2",
+     "enunciado": "Qual é o perímetro de um triângulo com 3 lados iguais de 6 cm?",
+     "resposta": "18 cm",
+     "erradas": [
+      "9 cm",
+      "12 cm",
+      "3 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "regular",
+      "lados": [
+       6,
+       6,
+       6
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador2-3",
+     "enunciado": "Qual é o perímetro de um pentágono com 5 lados iguais de 2 cm?",
+     "resposta": "10 cm",
+     "erradas": [
+      "7 cm",
+      "12 cm",
+      "3 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "regular",
+      "lados": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador2-4",
+     "enunciado": "Qual é o perímetro de um hexágono com 6 lados iguais de 1 cm?",
+     "resposta": "6 cm",
+     "erradas": [
+      "7 cm",
+      "13 cm",
+      "5 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "regular",
+      "lados": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11A-treinador2-5",
+     "enunciado": "Qual é o perímetro de um triângulo de lados 5 cm, 5 cm e 4 cm?",
+     "resposta": "14 cm",
+     "erradas": [
+      "25 cm",
+      "10 cm",
+      "15 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "triangulo",
+      "lados": [
+       5,
+       5,
+       4
+      ],
+      "unid": "cm"
+     }
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Medidas de obra: metros, centímetros e graus!",
+   "fala_vencido": "Medidas e ângulos na ponta da trena! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m11A-treinador3-1",
+     "enunciado": "1 metro tem quantos centímetros?",
+     "resposta": "100 cm",
+     "erradas": [
+      "101 cm",
+      "99 cm",
+      "200 cm"
+     ],
+     "figura": {
+      "tipo": "regua",
+      "texto": "1 m = 100 cm",
+      "de": "1 m",
+      "para": "100 cm",
+      "partes": 100
+     }
+    },
+    {
+     "id": "m11A-treinador3-2",
+     "enunciado": "Quantos lados tem um pentágono?",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "4",
+      "10"
+     ],
+     "figura": {
+      "tipo": "contar_lados",
+      "n": 5
+     }
+    },
+    {
+     "id": "m11A-treinador3-3",
+     "enunciado": "Um ângulo reto mede quantos graus?",
+     "resposta": "90°",
+     "erradas": [
+      "91°",
+      "89°",
+      "180°"
+     ],
+     "figura": {
+      "tipo": "angulo_reto"
+     }
+    },
+    {
+     "id": "m11A-treinador3-4",
+     "enunciado": "Quantos lados tem um hexágono?",
+     "resposta": "6",
+     "erradas": [
+      "7",
+      "5",
+      "12"
+     ],
+     "figura": {
+      "tipo": "contar_lados",
+      "n": 6
+     }
+    },
+    {
+     "id": "m11A-treinador3-5",
+     "enunciado": "1 quilômetro tem quantos metros?",
+     "resposta": "1000 m",
+     "erradas": [
+      "1001 m",
+      "999 m",
+      "2000 m"
+     ],
+     "figura": {
+      "tipo": "regua",
+      "texto": "1 km = 1000 m",
+      "de": "1 km",
+      "para": "1000 m",
+      "partes": 10
+     }
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Antes de construir, preciso medir a volta do terreno!",
+    "vitoria": "Medidas perfeitas! Leve a Insígnia da Trena!",
+    "derrota": "A cerca ficou curta! Meça de novo."
+   },
+   "questoes": [
+    {
+     "id": "m11A-lider-1",
+     "enunciado": "Um terreno retangular tem 10 m por 5 m. Quantos metros de cerca para cercar tudo?",
+     "resposta": "30 m",
+     "erradas": [
+      "50 m",
+      "15 m",
+      "25 m"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "retangulo",
+      "lados": [
+       10,
+       5,
+       10,
+       5
+      ],
+      "unid": "m"
+     }
+    },
+    {
+     "id": "m11A-lider-2",
+     "enunciado": "Um quadrado tem perímetro 16 cm. Quanto mede cada lado?",
+     "resposta": "4 cm",
+     "erradas": [
+      "5 cm",
+      "3 cm",
+      "8 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "quadrado",
+      "lados": [
+       "?",
+       "?",
+       "?",
+       "?"
+      ],
+      "revela": [
+       4,
+       4,
+       4,
+       4
+      ],
+      "unid": "cm",
+      "total": 16,
+      "conta": "16 ÷ 4 = 4 cm"
+     }
+    },
+    {
+     "id": "m11A-lider-3",
+     "enunciado": "300 cm são quantos metros?",
+     "resposta": "3 m",
+     "erradas": [
+      "4 m",
+      "2 m",
+      "6 m"
+     ],
+     "figura": {
+      "tipo": "regua",
+      "texto": "100 cm = 1 m → 300 cm = 3 m",
+      "de": "300 cm",
+      "para": "3 m",
+      "metros": 3
+     }
+    },
+    {
+     "id": "m11A-lider-4",
+     "enunciado": "Dei uma volta numa quadra quadrada de lado 20 m. Quanto andei?",
+     "resposta": "80 m",
+     "erradas": [
+      "81 m",
+      "79 m",
+      "160 m"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "quadrado",
+      "lados": [
+       20,
+       20,
+       20,
+       20
+      ],
+      "unid": "m"
+     }
+    },
+    {
+     "id": "m11A-lider-5",
+     "enunciado": "Qual é o perímetro de um retângulo de 7 cm por 3 cm?",
+     "resposta": "20 cm",
+     "erradas": [
+      "21 cm",
+      "10 cm",
+      "17 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "retangulo",
+      "lados": [
+       7,
+       3,
+       7,
+       3
+      ],
+      "unid": "cm"
+     }
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Lados que faltam e ângulos escondidos!",
+   "fala_vencido": "Até o ângulo que faltava! Ouro para você.",
+   "questoes": [
+    {
+     "id": "m11A-revanche-1",
+     "enunciado": "Um triângulo tem ângulos de 50° e 60°. Quanto mede o terceiro?",
+     "resposta": "70°",
+     "erradas": [
+      "110°",
+      "160°",
+      "10°"
+     ],
+     "figura": {
+      "tipo": "angulos",
+      "angulos": [
+       50,
+       60,
+       "?"
+      ],
+      "revela": 70,
+      "conta": "180° − 50° − 60° = 70°"
+     }
+    },
+    {
+     "id": "m11A-revanche-2",
+     "enunciado": "Um retângulo tem perímetro 20 cm e um dos lados mede 6 cm. Quanto mede o outro?",
+     "resposta": "4 cm",
+     "erradas": [
+      "26 cm",
+      "46 cm",
+      "14 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "retangulo",
+      "lados": [
+       6,
+       "?",
+       6,
+       "?"
+      ],
+      "revela": [
+       6,
+       4,
+       6,
+       4
+      ],
+      "unid": "cm",
+      "total": 20,
+      "conta": "20 − 6 − 6 = 8 · 8 ÷ 2 = 4 cm"
+     }
+    },
+    {
+     "id": "m11A-revanche-3",
+     "enunciado": "Qual é o perímetro de um quadrado de lado 2,5 cm?",
+     "resposta": "10 cm",
+     "erradas": [
+      "11 cm",
+      "9 cm",
+      "20 cm"
+     ],
+     "figura": {
+      "tipo": "poligono",
+      "forma": "quadrado",
+      "lados": [
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "unid": "cm"
+     }
+    }
+   ]
+  }
+ }
+}

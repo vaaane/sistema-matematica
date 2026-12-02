@@ -40,7 +40,11 @@ function checar(s) { return REGRAS.filter(([, f]) => f(String(s))).map(([n]) => 
   const { MAPAS_1_4 } = await import(url('js/jogo-revisao/mapas1a4.js'));
   const { MAPAS_5_8 } = await import(url('js/jogo-revisao/mapas5a8.js'));
   const { MAPAS_9_13, perguntasTabela } = await import(url('js/jogo-revisao/mapas9a13.js'));
-  const BANCO = { ...MAPAS_1_4, ...MAPAS_5_8, ...MAPAS_9_13 };
+  // PROMPT-290: os geradores são por bloco; o pacote ativo (lido dos JSONs pelo pacote.js) diz o mapa/ginásio de cada um
+  const { blocosDoPacote } = await import(url('js/jogo-revisao/pacote.js'));
+  const POR_BLOCO = { ...MAPAS_1_4, ...MAPAS_5_8, ...MAPAS_9_13 };
+  const BANCO = {};
+  for (const { mapa, lado, bloco } of blocosDoPacote()) if (POR_BLOCO[bloco]) (BANCO[mapa] ||= {})[lado] = POR_BLOCO[bloco];
 
   const achados = new Map();   // chave = regra|formato → { regra, onde, exemplo, n }
   const anotar = (onde, enun, extra = '') => {
@@ -69,8 +73,8 @@ function checar(s) { return REGRAS.filter(([, f]) => f(String(s))).map(([n]) => 
       }
     });
   }
-  // JSONs fixos
-  const dir = path.join(RAIZ, 'dados/jogo/questoes');
+  // JSONs fixos (PROMPT-290: as perguntas fixas e as falas ficam nos blocos, dados/jogo/conteudo/blocos/)
+  for (const dir of ['dados/jogo/questoes', 'dados/jogo/conteudo/blocos'].map(d => path.join(RAIZ, d)))
   for (const arq of fs.readdirSync(dir).filter(a => a.endsWith('.json'))) {
     const d = JSON.parse(fs.readFileSync(path.join(dir, arq), 'utf8'));
     const visitar = (o, cam) => {

@@ -1,0 +1,407 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco tabelas (em 2026: mapa 13, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "tabelas",
+ "conteudo": "Tabelas",
+ "personagens": {
+  "treinador1": {
+   "tabela": {
+    "titulo": "Vendas da barraca de frutas",
+    "colunas": [
+     "Fruta",
+     "Vendas"
+    ],
+    "linhas": [
+     [
+      "Maçã",
+      5
+     ],
+     [
+      "Banana",
+      8
+     ],
+     [
+      "Uva",
+      3
+     ],
+     [
+      "Laranja",
+      6
+     ]
+    ]
+   },
+   "fala": "Leia a tabela das frutas com atenção!",
+   "fala_vencido": "Leu a tabela de frutas sem errar! Pode passar.",
+   "questoes": [
+    {
+     "id": "m13B-treinador1-1",
+     "enunciado": "Qual fruta vendeu mais?",
+     "resposta": "Banana",
+     "erradas": [
+      "Maçã",
+      "Uva",
+      "Laranja"
+     ]
+    },
+    {
+     "id": "m13B-treinador1-2",
+     "enunciado": "Qual fruta vendeu menos?",
+     "resposta": "Uva",
+     "erradas": [
+      "Maçã",
+      "Banana",
+      "Laranja"
+     ]
+    },
+    {
+     "id": "m13B-treinador1-3",
+     "enunciado": "Quantas laranjas foram vendidas?",
+     "resposta": "6",
+     "erradas": [
+      "7",
+      "5",
+      "12"
+     ]
+    },
+    {
+     "id": "m13B-treinador1-4",
+     "enunciado": "Quantas frutas foram vendidas no total?",
+     "resposta": "22",
+     "erradas": [
+      "23",
+      "21",
+      "44"
+     ]
+    },
+    {
+     "id": "m13B-treinador1-5",
+     "enunciado": "Quantas bananas foram vendidas a mais que uvas?",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "4",
+      "10"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "tabela": {
+    "titulo": "Esporte preferido da turma",
+    "colunas": [
+     "Esporte",
+     "Votos"
+    ],
+    "linhas": [
+     [
+      "Futebol",
+      12
+     ],
+     [
+      "Vôlei",
+      7
+     ],
+     [
+      "Basquete",
+      5
+     ],
+     [
+      "Natação",
+      4
+     ]
+    ]
+   },
+   "fala": "A turma votou no esporte preferido. Olhe a tabela!",
+   "fala_vencido": "Votos contados! Siga.",
+   "questoes": [
+    {
+     "id": "m13B-treinador2-1",
+     "enunciado": "Qual esporte teve mais votos?",
+     "resposta": "Futebol",
+     "erradas": [
+      "Vôlei",
+      "Basquete",
+      "Natação"
+     ]
+    },
+    {
+     "id": "m13B-treinador2-2",
+     "enunciado": "Quantos votos teve o vôlei?",
+     "resposta": "7",
+     "erradas": [
+      "8",
+      "6",
+      "14"
+     ]
+    },
+    {
+     "id": "m13B-treinador2-3",
+     "enunciado": "Quantos alunos votaram ao todo?",
+     "resposta": "28",
+     "erradas": [
+      "29",
+      "27",
+      "56"
+     ]
+    },
+    {
+     "id": "m13B-treinador2-4",
+     "enunciado": "Futebol teve quantos votos a mais que basquete?",
+     "resposta": "7",
+     "erradas": [
+      "8",
+      "6",
+      "14"
+     ]
+    },
+    {
+     "id": "m13B-treinador2-5",
+     "enunciado": "Qual esporte teve menos votos?",
+     "resposta": "Natação",
+     "erradas": [
+      "Futebol",
+      "Vôlei",
+      "Basquete"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "tabela": {
+    "titulo": "Gols marcados na semana",
+    "colunas": [
+     "Dia",
+     "Gols"
+    ],
+    "linhas": [
+     [
+      "Segunda",
+      2
+     ],
+     [
+      "Terça",
+      0
+     ],
+     [
+      "Quarta",
+      3
+     ],
+     [
+      "Quinta",
+      1
+     ],
+     [
+      "Sexta",
+      4
+     ]
+    ]
+   },
+   "fala": "Quantos gols por dia? A tabela responde!",
+   "fala_vencido": "Gols da semana analisados! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m13B-treinador3-1",
+     "enunciado": "Em que dia saíram mais gols?",
+     "resposta": "Sexta",
+     "erradas": [
+      "Segunda",
+      "Quarta",
+      "Terça"
+     ]
+    },
+    {
+     "id": "m13B-treinador3-2",
+     "enunciado": "Em que dia não saiu gol?",
+     "resposta": "Terça",
+     "erradas": [
+      "Segunda",
+      "Quinta",
+      "Sexta"
+     ]
+    },
+    {
+     "id": "m13B-treinador3-3",
+     "enunciado": "Quantos gols saíram na semana?",
+     "resposta": "10",
+     "erradas": [
+      "11",
+      "9",
+      "20"
+     ]
+    },
+    {
+     "id": "m13B-treinador3-4",
+     "enunciado": "Qual foi a média de gols por dia?",
+     "resposta": "2",
+     "erradas": [
+      "3",
+      "1",
+      "4"
+     ]
+    },
+    {
+     "id": "m13B-treinador3-5",
+     "enunciado": "Quantos gols saíram na quarta e na quinta juntas?",
+     "resposta": "4",
+     "erradas": [
+      "5",
+      "3",
+      "8"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "tabela": {
+    "titulo": "Livros lidos no mês",
+    "colunas": [
+     "Aluno",
+     "Livros"
+    ],
+    "linhas": [
+     [
+      "Ana",
+      3
+     ],
+     [
+      "Bia",
+      5
+     ],
+     [
+      "Caio",
+      2
+     ],
+     [
+      "Davi",
+      5
+     ],
+     [
+      "Eva",
+      4
+     ]
+    ]
+   },
+   "falas": {
+    "abertura": "No laboratório, toda conclusão vem dos dados!",
+    "vitoria": "Você é um cientista de dados! Tome a Insígnia do Troféu!",
+    "derrota": "Os dados não bateram. Volte e leia de novo!"
+   },
+   "questoes": [
+    {
+     "id": "m13B-lider-1",
+     "enunciado": "Quem leu mais livros?",
+     "resposta": "Bia e Davi",
+     "erradas": [
+      "Só a Bia",
+      "Eva",
+      "Ana e Caio"
+     ]
+    },
+    {
+     "id": "m13B-lider-2",
+     "enunciado": "Quantos livros foram lidos ao todo?",
+     "resposta": "19",
+     "erradas": [
+      "20",
+      "18",
+      "38"
+     ]
+    },
+    {
+     "id": "m13B-lider-3",
+     "enunciado": "Qual é a moda dos livros lidos?",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "4",
+      "10"
+     ]
+    },
+    {
+     "id": "m13B-lider-4",
+     "enunciado": "Quem leu menos livros?",
+     "resposta": "Caio",
+     "erradas": [
+      "Ana",
+      "Eva",
+      "Davi"
+     ]
+    },
+    {
+     "id": "m13B-lider-5",
+     "enunciado": "Bia leu quantos livros a mais que Caio?",
+     "resposta": "3",
+     "erradas": [
+      "4",
+      "2",
+      "6"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "tabela": {
+    "titulo": "Livros lidos no mês",
+    "colunas": [
+     "Aluno",
+     "Livros"
+    ],
+    "linhas": [
+     [
+      "Ana",
+      3
+     ],
+     [
+      "Bia",
+      5
+     ],
+     [
+      "Caio",
+      2
+     ],
+     [
+      "Davi",
+      5
+     ],
+     [
+      "Eva",
+      4
+     ]
+    ]
+   },
+   "fala": "Média e mediana direto da tabela!",
+   "fala_vencido": "Tabela dominada! Ouro para você, cientista.",
+   "questoes": [
+    {
+     "id": "m13B-revanche-1",
+     "enunciado": "Qual é a média de livros lidos por aluno?",
+     "resposta": "3,8",
+     "erradas": [
+      "4,8",
+      "2,8",
+      "7,6"
+     ]
+    },
+    {
+     "id": "m13B-revanche-2",
+     "enunciado": "Qual é a mediana dos livros lidos?",
+     "resposta": "4",
+     "erradas": [
+      "5",
+      "3",
+      "8"
+     ]
+    },
+    {
+     "id": "m13B-revanche-3",
+     "enunciado": "Se Caio ler mais 3 livros, qual será o novo total da turma?",
+     "resposta": "22",
+     "erradas": [
+      "23",
+      "21",
+      "44"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco porcentagem_conta (em 2026: mapa 7, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "porcentagem_conta",
+ "conteudo": "Porcentagem: qual é a conta?",
+ "personagens": {
+  "treinador1": {
+   "fala": "Qual conta calcula a porcentagem?",
+   "fala_vencido": "Você sabe montar a conta! Pode passar.",
+   "questoes": [
+    {
+     "id": "m7B-treinador1-1",
+     "enunciado": "\"25% de 60\" é o mesmo que:",
+     "resposta": "60 × 0,25",
+     "erradas": [
+      "60 × 25",
+      "60 + 25",
+      "60 ÷ 25"
+     ]
+    },
+    {
+     "id": "m7B-treinador1-2",
+     "enunciado": "\"10% de 90\" é o mesmo que:",
+     "resposta": "90 × 0,1",
+     "erradas": [
+      "90 ÷ 0,1",
+      "90 × 10",
+      "90 − 10"
+     ]
+    },
+    {
+     "id": "m7B-treinador1-3",
+     "enunciado": "\"50% de 30\" é o mesmo que:",
+     "resposta": "30 ÷ 2",
+     "erradas": [
+      "30 × 2",
+      "30 − 50",
+      "30 × 50"
+     ]
+    },
+    {
+     "id": "m7B-treinador1-4",
+     "enunciado": "\"75% de 80\" é o mesmo que:",
+     "resposta": "80 × 0,75",
+     "erradas": [
+      "80 × 7,5",
+      "80 ÷ 75",
+      "80 − 75"
+     ]
+    },
+    {
+     "id": "m7B-treinador1-5",
+     "enunciado": "\"20% de 40\" é o mesmo que:",
+     "resposta": "40 × 0,2",
+     "erradas": [
+      "40 × 20",
+      "40 ÷ 0,2",
+      "40 − 20"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Porcentagem vira decimal: 20% é 0,2!",
+   "fala_vencido": "Porcentagem em decimal, sem erro! Siga.",
+   "questoes": [
+    {
+     "id": "m7B-treinador2-1",
+     "enunciado": "20% em número decimal:",
+     "resposta": "0,2",
+     "erradas": [
+      "2,0",
+      "0,02",
+      "20,0"
+     ]
+    },
+    {
+     "id": "m7B-treinador2-2",
+     "enunciado": "5% em número decimal:",
+     "resposta": "0,05",
+     "erradas": [
+      "0,5",
+      "5,0",
+      "0,005"
+     ]
+    },
+    {
+     "id": "m7B-treinador2-3",
+     "enunciado": "50% em número decimal:",
+     "resposta": "0,5",
+     "erradas": [
+      "5,0",
+      "0,05",
+      "50,0"
+     ]
+    },
+    {
+     "id": "m7B-treinador2-4",
+     "enunciado": "30% em número decimal:",
+     "resposta": "0,3",
+     "erradas": [
+      "0,03",
+      "3,0",
+      "30,0"
+     ]
+    },
+    {
+     "id": "m7B-treinador2-5",
+     "enunciado": "100% em número decimal:",
+     "resposta": "1",
+     "erradas": [
+      "10",
+      "0,1",
+      "100"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Escolha a conta certa para o desconto!",
+   "fala_vencido": "Montou a conta certa em cada situação! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m7B-treinador3-1",
+     "enunciado": "Uma bola de R$ 40 tem 10% de desconto. Qual conta dá o desconto?",
+     "resposta": "40 × 0,1",
+     "erradas": [
+      "40 × 10",
+      "40 − 10",
+      "40 ÷ 10"
+     ]
+    },
+    {
+     "id": "m7B-treinador3-2",
+     "enunciado": "Numa turma de 30 alunos, 40% são meninas. Qual conta dá o número de meninas?",
+     "resposta": "30 × 0,4",
+     "erradas": [
+      "30 × 40",
+      "30 + 0,4",
+      "30 − 40"
+     ]
+    },
+    {
+     "id": "m7B-treinador3-3",
+     "enunciado": "Comi 50% de uma pizza de 8 pedaços. Qual conta dá quantos pedaços comi?",
+     "resposta": "8 × 0,5",
+     "erradas": [
+      "8 × 50",
+      "8 + 0,5",
+      "8 − 5"
+     ]
+    },
+    {
+     "id": "m7B-treinador3-4",
+     "enunciado": "Um produto de R$ 60 tem 5% de desconto. Qual conta dá o desconto?",
+     "resposta": "60 × 0,05",
+     "erradas": [
+      "60 × 5",
+      "60 − 5",
+      "60 ÷ 5"
+     ]
+    },
+    {
+     "id": "m7B-treinador3-5",
+     "enunciado": "Acertei 25% de 20 questões. Qual conta dá quantas acertei?",
+     "resposta": "20 × 0,25",
+     "erradas": [
+      "20 × 25",
+      "20 ÷ 25",
+      "20 + 25"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "No meu caixa, primeiro você monta a conta!",
+    "vitoria": "Montou todas as contas! Tome a Insígnia do Carrinho!",
+    "derrota": "A conta não fechou. Tente de novo!"
+   },
+   "questoes": [
+    {
+     "id": "m7B-lider-1",
+     "enunciado": "\"10% de 70\" é o mesmo que:",
+     "resposta": "70 × 0,1",
+     "erradas": [
+      "70 × 10",
+      "70 + 10",
+      "70 − 10"
+     ]
+    },
+    {
+     "id": "m7B-lider-2",
+     "enunciado": "15% em número decimal:",
+     "resposta": "0,15",
+     "erradas": [
+      "1,5",
+      "0,015",
+      "15,0"
+     ]
+    },
+    {
+     "id": "m7B-lider-3",
+     "enunciado": "Num show com 200 pessoas, 50% eram crianças. Qual conta dá o número de crianças?",
+     "resposta": "200 × 0,5",
+     "erradas": [
+      "200 × 50",
+      "200 − 50",
+      "200 + 50"
+     ]
+    },
+    {
+     "id": "m7B-lider-4",
+     "enunciado": "Um livro de R$ 30 tem 20% de desconto. Qual conta dá o desconto?",
+     "resposta": "30 × 0,2",
+     "erradas": [
+      "30 × 20",
+      "30 − 20",
+      "30 ÷ 20"
+     ]
+    },
+    {
+     "id": "m7B-lider-5",
+     "enunciado": "A conta 60 × 0,25 calcula:",
+     "resposta": "25% de 60",
+     "erradas": [
+      "2,5% de 60",
+      "60 − 25",
+      "0,25% de 60"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Aumentos e descontos completos. Vamos?",
+   "fala_vencido": "Preço final e aumento, tudo certo! Ouro para você.",
+   "questoes": [
+    {
+     "id": "m7B-revanche-1",
+     "enunciado": "Um produto de R$ 200 tem 10% de desconto. Qual conta dá o preço final?",
+     "resposta": "200 − 200 × 0,1",
+     "erradas": [
+      "200 × 0,1",
+      "200 − 10",
+      "200 − 0,1"
+     ]
+    },
+    {
+     "id": "m7B-revanche-2",
+     "enunciado": "A mesada de R$ 50 teve aumento de 10%. Qual conta dá a nova mesada?",
+     "resposta": "50 + 50 × 0,1",
+     "erradas": [
+      "50 × 0,1",
+      "50 + 10",
+      "50 × 10"
+     ]
+    },
+    {
+     "id": "m7B-revanche-3",
+     "enunciado": "Uma camiseta de R$ 60 tem 25% de desconto. Qual conta dá direto o preço final?",
+     "resposta": "60 × 0,75",
+     "erradas": [
+      "60 × 0,25",
+      "60 − 25",
+      "60 × 0,025"
+     ]
+    }
+   ]
+  }
+ }
+}

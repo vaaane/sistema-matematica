@@ -1,5 +1,5 @@
 {
- "_nota": "Aula do pet na entrada dos ginásios (PROMPT-185). aulas.{chave}.paginas: cada página = uma fala do pet + uma animação na lousa (js/jogo-revisao/lousa.js: linha, enunciado, marca, resolve, expressao, seta, texto, armada, divisao, reta, virgula, escada, tabela, acende, figura, fracao, fracoes, barras, compara, pausa). PROMPT-191: cada página resolve a conta inteira (as linhas ficam na lousa) e a fala explica a conta toda; as pegadinhas usam 'compara' (✖ jeito errado × ✔ jeito certo, lado a lado). PROMPT-196: texto = a fala, bem curta (máx. ~10 palavras: a lousa já mostra a conta, a fala só aponta o que olhar); o jeito do pet entra só como uma palavrinha antes, sorteada de jeito.{pet}.abre (máx. 3 palavras). PROMPT-197: ginásios 5-A a 8-B; passos novos na lousa: grade100 (100 quadradinhos, n pintados) e acende com soma (as de antes continuam acesas) e ms. PROMPT-198: a fala só com a regra (os números ficam na lousa); compara em duas etapas (o ✔ certo primeiro, depois o ✖ errado entra à esquerda); barras com mais de 20 partes enchem como uma barra contínua. PROMPT-200: escreve (frases que ficam embaixo da conta; n: numerada; cor: certo/aviso/errado), zeros (zeros que entram no fim), contazeros; virgula com surge/casas 0/frases/fim; as contas, a vírgula, a escada e as expressões escrevem as próprias frases (frases: false desliga). Uma ideia por página. PROMPT-201: bloco (título \"1º …\": os passos seguintes desenham dentro dele; até 3 por página), casas (as casas depois da vírgula acendem numeradas), semvirgula; as frases e legendas vão para o balão do pet; a fala da página é o título no alto da lousa; no compara o certo fica à esquerda. PROMPT-202: tabuada (a tabuada na lateral: op/a/b ou b/procura; nas expressões entra sozinha no × e ÷ de tabuada), lese (o nome do símbolo no canto), palavras (o problema com as palavras-chave virando conta), caixinhas; página pode ter \"titulo\" (a regra no alto da lousa) diferente da fala; armada/× com vírgula: n0 = o número do 1º bloco. PROMPT-203: escondido (a parte escondida surge piscando), lateral (tabela fixa ao lado: a tradução do 8-A), tabuada com quadrados/alvo/col 2, bolinhas, algarismos, termos (com cores), perimetro; grade100 com faixas e riscados. PROMPT-204: aula com \"layout\": \"v2\" (por enquanto só o 4-B): sem título, o pet dentro da lousa e o balão como faixa embaixo; comparadec; armada/× com blocos: false (o zero entra dentro da conta); a vírgula deixa rastro. PROMPT-205: \"layout\": \"quadro\" (só o 4-B): cada página tem \"quadro\": [cenas] (quadro.js: armada, mult, compara, fracdec, divk, decfrac), sem pet e sem balão; \"lousa\" fica de reserva. PROMPT-206: o 4-A e o 4-B com \"layout\": \"v2\" e \"quadro\" em todas as páginas (quadro.js: o quadro escrito, sem pet e sem balão); o 4-A em 10 páginas (protótipo referencia/lousa-4a.html), o 4-B em 8.",
+ "_nota": "Aula do pet na entrada dos ginásios (PROMPT-185). aulas.{bloco}.paginas (PROMPT-290: por bloco do conteúdo, ex. aulas.expressoes_ordem; o pacote dados/jogo/conteudo/{pacote}.json diz em que ginásio cada bloco entra): cada página = uma fala do pet + uma animação na lousa (js/jogo-revisao/lousa.js: linha, enunciado, marca, resolve, expressao, seta, texto, armada, divisao, reta, virgula, escada, tabela, acende, figura, fracao, fracoes, barras, compara, pausa). PROMPT-191: cada página resolve a conta inteira (as linhas ficam na lousa) e a fala explica a conta toda; as pegadinhas usam 'compara' (✖ jeito errado × ✔ jeito certo, lado a lado). PROMPT-196: texto = a fala, bem curta (máx. ~10 palavras: a lousa já mostra a conta, a fala só aponta o que olhar); o jeito do pet entra só como uma palavrinha antes, sorteada de jeito.{pet}.abre (máx. 3 palavras). PROMPT-197: ginásios 5-A a 8-B; passos novos na lousa: grade100 (100 quadradinhos, n pintados) e acende com soma (as de antes continuam acesas) e ms. PROMPT-198: a fala só com a regra (os números ficam na lousa); compara em duas etapas (o ✔ certo primeiro, depois o ✖ errado entra à esquerda); barras com mais de 20 partes enchem como uma barra contínua. PROMPT-200: escreve (frases que ficam embaixo da conta; n: numerada; cor: certo/aviso/errado), zeros (zeros que entram no fim), contazeros; virgula com surge/casas 0/frases/fim; as contas, a vírgula, a escada e as expressões escrevem as próprias frases (frases: false desliga). Uma ideia por página. PROMPT-201: bloco (título \"1º …\": os passos seguintes desenham dentro dele; até 3 por página), casas (as casas depois da vírgula acendem numeradas), semvirgula; as frases e legendas vão para o balão do pet; a fala da página é o título no alto da lousa; no compara o certo fica à esquerda. PROMPT-202: tabuada (a tabuada na lateral: op/a/b ou b/procura; nas expressões entra sozinha no × e ÷ de tabuada), lese (o nome do símbolo no canto), palavras (o problema com as palavras-chave virando conta), caixinhas; página pode ter \"titulo\" (a regra no alto da lousa) diferente da fala; armada/× com vírgula: n0 = o número do 1º bloco. PROMPT-203: escondido (a parte escondida surge piscando), lateral (tabela fixa ao lado: a tradução do 8-A), tabuada com quadrados/alvo/col 2, bolinhas, algarismos, termos (com cores), perimetro; grade100 com faixas e riscados. PROMPT-204: aula com \"layout\": \"v2\" (por enquanto só o 4-B): sem título, o pet dentro da lousa e o balão como faixa embaixo; comparadec; armada/× com blocos: false (o zero entra dentro da conta); a vírgula deixa rastro. PROMPT-205: \"layout\": \"quadro\" (só o 4-B): cada página tem \"quadro\": [cenas] (quadro.js: armada, mult, compara, fracdec, divk, decfrac), sem pet e sem balão; \"lousa\" fica de reserva. PROMPT-206: o 4-A e o 4-B com \"layout\": \"v2\" e \"quadro\" em todas as páginas (quadro.js: o quadro escrito, sem pet e sem balão); o 4-A em 10 páginas (protótipo referencia/lousa-4a.html), o 4-B em 8.",
  "jeito": {
   "gato": {"abre": ["Hmm…", "Olha só:", "Presta atenção:"], "pulou": "Hmm… acho que alguém pulou essa parte do resumo 😼"},
   "tigre": {"abre": ["FOCO!", "Bora, campeão!", "Olha só!"], "pulou": "FOCO! Essa parte do resumo você pulou!"},
@@ -12,7 +12,7 @@
   "elefante": {"abre": ["Lembra:", "Anota aí:", "Guarda isso:"], "pulou": "Eu lembro: essa página do resumo você pulou!"}
  },
  "aulas": {
-  "mapa1-A": {
+  "expressoes_ordem": {
    "titulo": "Expressões sem parênteses",
    "layout": "v2",
    "paginas": [
@@ -164,7 +164,7 @@
     }
    ]
   },
-  "mapa1-B": {
+  "expressoes_parenteses": {
    "titulo": "Expressões com parênteses",
    "layout": "v2",
    "paginas": [
@@ -408,7 +408,7 @@
     }
    ]
   },
-  "mapa2-A": {
+  "mult_div_por_10": {
    "titulo": "× e ÷ por 10, 100 e 1000",
    "layout": "v2",
    "paginas": [
@@ -506,7 +506,7 @@
     }
    ]
   },
-  "mapa2-B": {
+  "medidas_conversao": {
    "titulo": "Decimais e medidas",
    "layout": "v2",
    "paginas": [
@@ -591,7 +591,7 @@
     }
    ]
   },
-  "mapa3-A": {
+  "negativos_somar": {
    "titulo": "Negativos: comparar, somar e subtrair",
    "layout": "v2",
    "paginas": [
@@ -727,7 +727,7 @@
     }
    ]
   },
-  "mapa3-B": {
+  "negativos_multiplicar": {
    "titulo": "Negativos: multiplicar e dividir",
    "layout": "v2",
    "paginas": [
@@ -827,7 +827,7 @@
     }
    ]
   },
-  "mapa4-A": {
+  "fracoes": {
    "titulo": "Frações",
    "layout": "v2",
    "paginas": [
@@ -873,7 +873,7 @@
     }
    ]
   },
-  "mapa4-B": {
+  "decimais_operacoes": {
    "titulo": "Decimais",
    "layout": "v2",
    "paginas": [
@@ -919,7 +919,7 @@
     }
    ]
   },
-  "mapa5-A": {
+  "potencias": {
    "titulo": "Potências",
    "layout": "v2",
    "paginas": [
@@ -957,7 +957,7 @@
     }
    ]
   },
-  "mapa5-B": {
+  "raizes": {
    "titulo": "Raízes e casos especiais",
    "layout": "v2",
    "paginas": [
@@ -1039,7 +1039,7 @@
     }
    ]
   },
-  "mapa6-A": {
+  "multiplos": {
    "titulo": "Múltiplos",
    "layout": "v2",
    "paginas": [
@@ -1126,7 +1126,7 @@
     }
    ]
   },
-  "mapa6-B": {
+  "divisores": {
    "titulo": "Divisores",
    "layout": "v2",
    "paginas": [
@@ -1207,7 +1207,7 @@
     }
    ]
   },
-  "mapa7-A": {
+  "porcentagem_calcular": {
    "titulo": "Porcentagem: calcular",
    "layout": "v2",
    "paginas": [
@@ -1310,7 +1310,7 @@
     }
    ]
   },
-  "mapa7-B": {
+  "porcentagem_conta": {
    "titulo": "Porcentagem: qual é a conta?",
    "layout": "v2",
    "paginas": [
@@ -1408,7 +1408,7 @@
     }
    ]
   },
-  "mapa8-A": {
+  "valor_numerico": {
    "titulo": "Linguagem algébrica e valor numérico",
    "layout": "v2",
    "paginas": [
@@ -1562,7 +1562,7 @@
     }
    ]
   },
-  "mapa8-B": {
+  "termos_semelhantes": {
    "titulo": "Termos semelhantes",
    "layout": "v2",
    "paginas": [
@@ -1679,7 +1679,7 @@
     }
    ]
   },
-  "mapa9-A": {
+  "equacoes_resolver": {
    "titulo": "Equações: resolver",
    "layout": "v2",
    "paginas": [
@@ -1826,7 +1826,7 @@
     }
    ]
   },
-  "mapa9-B": {
+  "equacoes_montar": {
    "titulo": "Equações: qual é a equação?",
    "layout": "v2",
    "paginas": [
@@ -2254,7 +2254,7 @@
     }
    ]
   },
-  "mapa10-A": {
+  "regra_de_tres_calcular": {
    "titulo": "Regra de três: calcular",
    "layout": "v2",
    "paginas": [
@@ -2544,7 +2544,7 @@
     }
    ]
   },
-  "mapa10-B": {
+  "regra_de_tres_conta": {
    "titulo": "Regra de três: qual é a conta?",
    "layout": "v2",
    "paginas": [
@@ -2812,7 +2812,7 @@
     }
    ]
   },
-  "mapa11-A": {
+  "perimetro": {
    "titulo": "Perímetro, medidas e ângulos",
    "layout": "v2",
    "paginas": [
@@ -3006,7 +3006,7 @@
     }
    ]
   },
-  "mapa11-B": {
+  "area": {
    "titulo": "Área",
    "layout": "v2",
    "paginas": [
@@ -3130,7 +3130,7 @@
     }
    ]
   },
-  "mapa12-A": {
+  "coordenadas_ler": {
    "titulo": "Ler coordenadas",
    "layout": "v2",
    "paginas": [
@@ -3168,7 +3168,7 @@
     }
    ]
   },
-  "mapa12-B": {
+  "coordenadas_andar": {
    "titulo": "Andar no plano",
    "layout": "v2",
    "paginas": [
@@ -3202,7 +3202,7 @@
     }
    ]
   },
-  "mapa13-A": {
+  "media_moda_mediana": {
    "titulo": "Média, moda e mediana",
    "layout": "v2",
    "paginas": [
@@ -3240,7 +3240,7 @@
     }
    ]
   },
-  "mapa13-B": {
+  "tabelas": {
    "titulo": "Tabelas",
    "layout": "v2",
    "paginas": [

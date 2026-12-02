@@ -1,0 +1,268 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco decimais_operacoes (em 2026: mapa 4, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "decimais_operacoes",
+ "conteudo": "Decimais",
+ "personagens": {
+  "treinador1": {
+   "fala": "Some os decimais alinhando as vírgulas!",
+   "fala_vencido": "Somou decimais como um feirante! Pode passar.",
+   "questoes": [
+    {
+     "id": "m4B-treinador1-1",
+     "enunciado": "0,5 + 0,3",
+     "resposta": "0,8",
+     "erradas": [
+      "8",
+      "0,08",
+      "0,9"
+     ]
+    },
+    {
+     "id": "m4B-treinador1-2",
+     "enunciado": "1,2 + 0,4",
+     "resposta": "1,6",
+     "erradas": [
+      "16",
+      "0,16",
+      "1,7"
+     ]
+    },
+    {
+     "id": "m4B-treinador1-3",
+     "enunciado": "2,5 + 2,5",
+     "resposta": "5",
+     "erradas": [
+      "10",
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "m4B-treinador1-4",
+     "enunciado": "0,1 + 0,9",
+     "resposta": "1",
+     "erradas": [
+      "2",
+      "0",
+      "3"
+     ]
+    },
+    {
+     "id": "m4B-treinador1-5",
+     "enunciado": "3,4 + 1,1",
+     "resposta": "4,5",
+     "erradas": [
+      "45",
+      "0,45",
+      "4,6"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Subtrair decimais é igual: vírgula embaixo de vírgula.",
+   "fala_vencido": "Subtraiu com a vírgula no lugar! Siga.",
+   "questoes": [
+    {
+     "id": "m4B-treinador2-1",
+     "enunciado": "1,5 − 0,5",
+     "resposta": "1",
+     "erradas": [
+      "2",
+      "0",
+      "3"
+     ]
+    },
+    {
+     "id": "m4B-treinador2-2",
+     "enunciado": "2,8 − 1,3",
+     "resposta": "1,5",
+     "erradas": [
+      "15",
+      "0,15",
+      "1,6"
+     ]
+    },
+    {
+     "id": "m4B-treinador2-3",
+     "enunciado": "5 − 0,5",
+     "resposta": "4,5",
+     "erradas": [
+      "45",
+      "0,45",
+      "4,6"
+     ]
+    },
+    {
+     "id": "m4B-treinador2-4",
+     "enunciado": "0,9 − 0,4",
+     "resposta": "0,5",
+     "erradas": [
+      "5",
+      "0,05",
+      "0,6"
+     ]
+    },
+    {
+     "id": "m4B-treinador2-5",
+     "enunciado": "10 − 2,5",
+     "resposta": "7,5",
+     "erradas": [
+      "75",
+      "0,75",
+      "7,6"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Fração ou decimal? Os dois podem ser iguais!",
+   "fala_vencido": "Fração e decimal, você troca fácil! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m4B-treinador3-1",
+     "enunciado": "Quanto é 1/2 em número decimal?",
+     "resposta": "0,5",
+     "erradas": [
+      "5",
+      "0,05",
+      "0,6"
+     ]
+    },
+    {
+     "id": "m4B-treinador3-2",
+     "enunciado": "Quanto é 1/10 em número decimal?",
+     "resposta": "0,1",
+     "erradas": [
+      "1",
+      "0,01",
+      "0,2"
+     ]
+    },
+    {
+     "id": "m4B-treinador3-3",
+     "enunciado": "Quanto é 1/4 em número decimal?",
+     "resposta": "0,25",
+     "erradas": [
+      "2,5",
+      "0,35",
+      "0,15"
+     ]
+    },
+    {
+     "id": "m4B-treinador3-4",
+     "enunciado": "Quanto é 3/10 em número decimal?",
+     "resposta": "0,3",
+     "erradas": [
+      "3",
+      "0,03",
+      "0,4"
+     ]
+    },
+    {
+     "id": "m4B-treinador3-5",
+     "enunciado": "0,5 em fração",
+     "resposta": "1/2",
+     "erradas": [
+      "1/5",
+      "5/1",
+      "5/100"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Na feira, o troco sempre tem vírgula!",
+    "vitoria": "Contas de feira resolvidas! Tome a Insígnia da Balança!",
+    "derrota": "O troco não bateu. Confira as vírgulas e volte!"
+   },
+   "questoes": [
+    {
+     "id": "m4B-lider-1",
+     "enunciado": "Qual é maior?",
+     "resposta": "0,5",
+     "erradas": [
+      "0,25"
+     ]
+    },
+    {
+     "id": "m4B-lider-2",
+     "enunciado": "R$ 2,50 + R$ 1,50",
+     "resposta": "R$ 4,00",
+     "erradas": [
+      "R$ 40,00",
+      "R$ 0,40",
+      "R$ 4,10"
+     ]
+    },
+    {
+     "id": "m4B-lider-3",
+     "enunciado": "2 × 1,5",
+     "resposta": "3",
+     "erradas": [
+      "6",
+      "4",
+      "2"
+     ]
+    },
+    {
+     "id": "m4B-lider-4",
+     "enunciado": "0,7 em fração",
+     "resposta": "7/10",
+     "erradas": [
+      "7/100",
+      "1/7",
+      "10/7"
+     ]
+    },
+    {
+     "id": "m4B-lider-5",
+     "enunciado": "Paguei R$ 5 por um lanche de R$ 3,50. Qual o troco?",
+     "resposta": "R$ 1,50",
+     "erradas": [
+      "R$ 15,00",
+      "R$ 0,15",
+      "R$ 1,60"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Preços com centavos difíceis. Topa?",
+   "fala_vencido": "Feira completa sem errar um centavo! Ouro para você.",
+   "questoes": [
+    {
+     "id": "m4B-revanche-1",
+     "enunciado": "Quanto é 3/4 em número decimal?",
+     "resposta": "0,75",
+     "erradas": [
+      "7,5",
+      "0,85",
+      "0,65"
+     ]
+    },
+    {
+     "id": "m4B-revanche-2",
+     "enunciado": "2,5 × 4",
+     "resposta": "10",
+     "erradas": [
+      "20",
+      "11",
+      "9"
+     ]
+    },
+    {
+     "id": "m4B-revanche-3",
+     "enunciado": "1,2 + 2,35",
+     "resposta": "3,55",
+     "erradas": [
+      "35,5",
+      "3,65",
+      "3,45"
+     ]
+    }
+   ]
+  }
+ }
+}

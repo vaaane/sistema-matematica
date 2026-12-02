@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco potencias (em 2026: mapa 5, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "potencias",
+ "conteudo": "Potências",
+ "personagens": {
+  "treinador1": {
+   "fala": "O quadrado de um número é ele vezes ele mesmo!",
+   "fala_vencido": "Você cavou fundo nos quadrados! Pode passar.",
+   "questoes": [
+    {
+     "id": "m5A-treinador1-1",
+     "enunciado": "2²",
+     "resposta": "4",
+     "erradas": [
+      "−4",
+      "8",
+      "5"
+     ]
+    },
+    {
+     "id": "m5A-treinador1-2",
+     "enunciado": "3²",
+     "resposta": "9",
+     "erradas": [
+      "6",
+      "5",
+      "−9"
+     ]
+    },
+    {
+     "id": "m5A-treinador1-3",
+     "enunciado": "4²",
+     "resposta": "16",
+     "erradas": [
+      "8",
+      "6",
+      "−16"
+     ]
+    },
+    {
+     "id": "m5A-treinador1-4",
+     "enunciado": "5²",
+     "resposta": "25",
+     "erradas": [
+      "10",
+      "7",
+      "−25"
+     ]
+    },
+    {
+     "id": "m5A-treinador1-5",
+     "enunciado": "10²",
+     "resposta": "100",
+     "erradas": [
+      "20",
+      "12",
+      "−100"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "O cubo é três vezes o mesmo número!",
+   "fala_vencido": "Cubos minerados! Siga para o fundo da mina.",
+   "questoes": [
+    {
+     "id": "m5A-treinador2-1",
+     "enunciado": "2³",
+     "resposta": "8",
+     "erradas": [
+      "6",
+      "5",
+      "−8"
+     ]
+    },
+    {
+     "id": "m5A-treinador2-2",
+     "enunciado": "3³",
+     "resposta": "27",
+     "erradas": [
+      "9",
+      "6",
+      "−27"
+     ]
+    },
+    {
+     "id": "m5A-treinador2-3",
+     "enunciado": "1⁵",
+     "resposta": "1",
+     "erradas": [
+      "5",
+      "6",
+      "−1"
+     ]
+    },
+    {
+     "id": "m5A-treinador2-4",
+     "enunciado": "10³",
+     "resposta": "1000",
+     "erradas": [
+      "30",
+      "13",
+      "−1000"
+     ]
+    },
+    {
+     "id": "m5A-treinador2-5",
+     "enunciado": "2⁴",
+     "resposta": "16",
+     "erradas": [
+      "8",
+      "6",
+      "−16"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Uma potência é uma multiplicação repetida!",
+   "fala_vencido": "Base e expoente não têm segredo para você! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m5A-treinador3-1",
+     "enunciado": "3² é o mesmo que:",
+     "resposta": "3 × 3",
+     "erradas": [
+      "3 × 2",
+      "3 + 3",
+      "2 × 2 × 2"
+     ]
+    },
+    {
+     "id": "m5A-treinador3-2",
+     "enunciado": "5³ é o mesmo que:",
+     "resposta": "5 × 5 × 5",
+     "erradas": [
+      "5 × 3",
+      "5 + 5 + 5",
+      "3 × 3 × 3 × 3 × 3"
+     ]
+    },
+    {
+     "id": "m5A-treinador3-3",
+     "enunciado": "2 × 2 × 2 × 2 em forma de potência:",
+     "resposta": "2⁴",
+     "erradas": [
+      "2³",
+      "8²",
+      "4 × 2"
+     ]
+    },
+    {
+     "id": "m5A-treinador3-4",
+     "enunciado": "7 × 7 em forma de potência:",
+     "resposta": "7²",
+     "erradas": [
+      "2⁷",
+      "7 × 2",
+      "7 + 7"
+     ]
+    },
+    {
+     "id": "m5A-treinador3-5",
+     "enunciado": "Na potência 6², qual número é a base?",
+     "resposta": "6",
+     "erradas": [
+      "7",
+      "5",
+      "12"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Nesta mina, os cristais se multiplicam em potências!",
+    "vitoria": "Você minerou todas as potências! Leve a Insígnia do Cristal!",
+    "derrota": "A potência ficou fraca. Volte com mais força!"
+   },
+   "questoes": [
+    {
+     "id": "m5A-lider-1",
+     "enunciado": "6²",
+     "resposta": "36",
+     "erradas": [
+      "12",
+      "8",
+      "−36"
+     ]
+    },
+    {
+     "id": "m5A-lider-2",
+     "enunciado": "2⁵",
+     "resposta": "32",
+     "erradas": [
+      "10",
+      "7",
+      "−32"
+     ]
+    },
+    {
+     "id": "m5A-lider-3",
+     "enunciado": "9²",
+     "resposta": "81",
+     "erradas": [
+      "18",
+      "11",
+      "−81"
+     ]
+    },
+    {
+     "id": "m5A-lider-4",
+     "enunciado": "4³",
+     "resposta": "64",
+     "erradas": [
+      "12",
+      "7",
+      "−64"
+     ]
+    },
+    {
+     "id": "m5A-lider-5",
+     "enunciado": "1¹⁰",
+     "resposta": "1",
+     "erradas": [
+      "10",
+      "11",
+      "−1"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Somar e subtrair potências. Encara?",
+   "fala_vencido": "Potências gigantes e você nem suou! Insígnia dourada.",
+   "questoes": [
+    {
+     "id": "m5A-revanche-1",
+     "enunciado": "2³ + 3²",
+     "resposta": "17",
+     "erradas": [
+      "18",
+      "16",
+      "34"
+     ]
+    },
+    {
+     "id": "m5A-revanche-2",
+     "enunciado": "10⁴",
+     "resposta": "10000",
+     "erradas": [
+      "40",
+      "14",
+      "−10000"
+     ]
+    },
+    {
+     "id": "m5A-revanche-3",
+     "enunciado": "5² − 2⁴",
+     "resposta": "9",
+     "erradas": [
+      "10",
+      "8",
+      "18"
+     ]
+    }
+   ]
+  }
+ }
+}

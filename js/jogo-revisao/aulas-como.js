@@ -8,6 +8,12 @@ import { tokU, num, arred } from './base.js';
 import { passosExpressao, passosSemOrdem, lousaDePassos } from './lousa.js';
 import { QUADRO_FD } from './quadro.js';
 import { conferirAfirmacao } from './mapas9a13.js';
+import { blocoDe } from './pacote.js';
+// 📦 PROMPT-290: tudo aqui é por BLOCO do conteúdo ('expressoes_ordem'…). Quem chama ainda passa a chave do ginásio ('mapa1-A'):
+// ela vira o bloco do pacote ativo. Uma chave que não é de ginásio passa como veio.
+const blocoDaChave = (chave) => { const m = /^mapa(\d+)-([AB])$/.exec(chave || ''); return m ? blocoDe(Number(m[1]), m[2]) : chave; };
+// blocos cuja página do resumo é a da cena (c.pag)
+const PAG_DA_CENA = new Set(["expressoes_ordem", "expressoes_parenteses", "mult_div_por_10", "medidas_conversao", "negativos_somar", "negativos_multiplicar", "multiplos", "divisores", "porcentagem_calcular", "porcentagem_conta", "valor_numerico", "termos_semelhantes", "equacoes_resolver", "equacoes_montar", "regra_de_tres_calcular", "regra_de_tres_conta", "perimetro", "area", "raizes"]);
 
 const soExpressao = (s) => /^[\d\s,+−×÷()[\]{}-]+$/.test(s) && /[+−×÷]/.test(s) && /\d/.test(s);
 const limpa = (e) => String(e || '').replace(/\s*=\s*\??\s*$/, '').replace(/^Quanto (é|dá)\s+/i, '').replace(/\?$/, '').trim();
@@ -297,16 +303,17 @@ export function tirarPergunta(e) {
 const semPergunta = (q) => (q && typeof q === 'object' ? { ...q, enunciado: tirarPergunta(q.enunciado) } : q);
 // 🧑‍🏫 PROMPT-205: o cartão do erro do 4-B usa o quadro escrito (quadro.js): as cenas com os números da questão (null = a lousa de antes)
 export function quadroComoFaz(chave, q, sua = '') {
+  chave = blocoDaChave(chave);
   if (!q) return null;
-  const cs = chave === 'mapa12-A' ? quadro12a(q) : chave === 'mapa12-B' ? quadro12b(q, sua)   // PROMPT-215
-    : chave === 'mapa11-A' ? quadro11a(q) : chave === 'mapa11-B' ? quadro11b(q)   // PROMPT-216
-    : chave === 'mapa10-A' ? quadro10a(q) : chave === 'mapa10-B' ? quadro10b(q)   // PROMPT-217
-    : chave === 'mapa9-A' ? quadro9a(q) : chave === 'mapa9-B' ? quadro9b(q)   // PROMPT-219
-    : chave === 'mapa8-A' ? quadro8a(q) : chave === 'mapa8-B' ? quadro8b(q, sua)   // PROMPT-220
-    : chave === 'mapa5-B' ? quadro5b(q) : chave === 'mapa6-A' ? quadro6a(q) : chave === 'mapa6-B' ? quadro6b(q)   // PROMPT-221
-    : chave === 'mapa7-A' ? quadro7a(q) : chave === 'mapa7-B' ? quadro7b(q)
-    : chave === 'mapa2-A' ? quadro2a(q) : chave === 'mapa2-B' ? quadro2b(q) : chave === 'mapa3-A' ? quadro3a(q) : chave === 'mapa3-B' ? quadro3b(q)   // PROMPT-222
-    : chave === 'mapa1-A' ? quadro1a(q) : chave === 'mapa1-B' ? quadro1b(q)   // PROMPT-223
+  const cs = chave === 'coordenadas_ler' ? quadro12a(q) : chave === 'coordenadas_andar' ? quadro12b(q, sua)   // PROMPT-215
+    : chave === 'perimetro' ? quadro11a(q) : chave === 'area' ? quadro11b(q)   // PROMPT-216
+    : chave === 'regra_de_tres_calcular' ? quadro10a(q) : chave === 'regra_de_tres_conta' ? quadro10b(q)   // PROMPT-217
+    : chave === 'equacoes_resolver' ? quadro9a(q) : chave === 'equacoes_montar' ? quadro9b(q)   // PROMPT-219
+    : chave === 'valor_numerico' ? quadro8a(q) : chave === 'termos_semelhantes' ? quadro8b(q, sua)   // PROMPT-220
+    : chave === 'raizes' ? quadro5b(q) : chave === 'multiplos' ? quadro6a(q) : chave === 'divisores' ? quadro6b(q)   // PROMPT-221
+    : chave === 'porcentagem_calcular' ? quadro7a(q) : chave === 'porcentagem_conta' ? quadro7b(q)
+    : chave === 'mult_div_por_10' ? quadro2a(q) : chave === 'medidas_conversao' ? quadro2b(q) : chave === 'negativos_somar' ? quadro3a(q) : chave === 'negativos_multiplicar' ? quadro3b(q)   // PROMPT-222
+    : chave === 'expressoes_ordem' ? quadro1a(q) : chave === 'expressoes_parenteses' ? quadro1b(q)   // PROMPT-223
     : quadroComoFaz0(chave, q);
   // PROMPT-214: a pergunta da questão fica no alto da lousa (o enunciado inteiro, com a pergunta)
   const perg = String(q.enunciado || '').trim();
@@ -315,11 +322,11 @@ export function quadroComoFaz(chave, q, sua = '') {
 }
 function quadroComoFaz0(chave, q) {
   q = semPergunta(q);
-  if (chave === 'mapa4-A') return quadro4a(q);   // PROMPT-206
-  if (chave === 'mapa5-A') return quadro5a(q);   // PROMPT-207
-  if (chave === 'mapa13-A') return quadro13a(q);   // PROMPT-208
-  if (chave === 'mapa13-B') return quadro13b(q);
-  if (chave !== 'mapa4-B') return null;
+  if (chave === 'fracoes') return quadro4a(q);   // PROMPT-206
+  if (chave === 'potencias') return quadro5a(q);   // PROMPT-207
+  if (chave === 'media_moda_mediana') return quadro13a(q);   // PROMPT-208
+  if (chave === 'tabelas') return quadro13b(q);
+  if (chave !== 'decimais_operacoes') return null;
   const en = String(q.enunciado || '').trim();
   const c = contaDec(q);
   if (c) {
@@ -365,29 +372,30 @@ function quadro5a(q) {
 }
 // 🧑‍🏫 PROMPT-207: a página do resumo (da Aula) de cada tipo de questão, pelas cenas do cartão do erro (1 = a primeira; 0 = nenhuma)
 export function paginaResumo(chave, cenas, q) {
+  chave = blocoDaChave(chave);
   q = semPergunta(q);
   const c = cenas?.[0];
   if (!c) return 0;
-  if (chave === 'mapa4-A') return { fracao: 1, equiv: 2, simplif: 3, compunit: 6, dendif: 7, multfr: 8, partede: 9, divfr: 10 }[c.t] || (c.t === 'mesmoden' ? (c.op === '+' ? 4 : 5) : 0);
-  if (chave === 'mapa4-B') {
+  if (chave === 'fracoes') return { fracao: 1, equiv: 2, simplif: 3, compunit: 6, dendif: 7, multfr: 8, partede: 9, divfr: 10 }[c.t] || (c.t === 'mesmoden' ? (c.op === '+' ? 4 : 5) : 0);
+  if (chave === 'decimais_operacoes') {
     if (c.t === 'armada') return c.op === '+' ? (/R\$/.test(String(q?.enunciado || '')) || casasDe(c.a) !== casasDe(c.b) ? 2 : 1) : 3;
     if (c.t === 'mult') return casasDe(c.a) && casasDe(c.b) ? 5 : 6;
     return { compara: 4, fracdec: 7, divk: 7, decfrac: 8 }[c.t] || 0;
   }
-  if (chave === 'mapa5-A') {
+  if (chave === 'potencias') {
     if (c.t === 'cadeia') return c.n === 3 ? 3 : 4;
     return { potencia: 1, quadrado: 2, virapot: 5, dez: 6, umzero: 7, naconta: 8 }[c.t] || 0;
   }
-  if (chave === 'mapa13-A') {   // PROMPT-214: 8 páginas (saiu a das idades; o problema de média abre a página 1)
+  if (chave === 'media_moda_mediana') {   // PROMPT-214: 8 páginas (saiu a das idades; o problema de média abre a página 1)
     if (c.t === 'media' || c.t === 'mediaprob') return c.l.reduce((a, b) => a + b, 0) % c.l.length ? 2 : 1;
     if (c.t === 'moda') return (c.listas || [c.l]).length === 1 && modasDe(c.l).length === 1 ? 4 : 5;
     if (c.t === 'mediana') return c.l.length % 2 ? 6 : 7;
     return { notafalta: 3, medcomp: 8 }[c.t] || 0;
   }
-  if (/^mapa([12367-9]|1[01])-[AB]$|^mapa5-B$/.test(chave)) return c.pag || 0;   // PROMPT-223: 1 também   // PROMPT-222: 2 e 3 também   // PROMPT-221: 5-B, 6 e 7 também   // PROMPT-216/217/219/220: quadro8a/b, quadro9a/b, quadro10a/b e quadro11a/b marcam a página
-  if (chave === 'mapa12-A') return { plano: 1, ponto: 2, valor: 3, ordem: 4, eixos: 5, maislado: 6, negativos: 7, quadrantes: 8 }[c.t] || 0;   // PROMPT-215
-  if (chave === 'mapa12-B') return c.t === 'caminho' ? 6 : c.t === 'andar' ? c.pag || 0 : 0;
-  if (chave === 'mapa13-B') return { ler: 1, maior: 2, total: 3, amais: 4, mediatab: 5, fractab: 6, pcttab: 7, afirma: 8, dupla: 9 }[c.t] || 0;
+  if (PAG_DA_CENA.has(chave)) return c.pag || 0;   // PROMPT-223: 1 também   // PROMPT-222: 2 e 3 também   // PROMPT-221: 5-B, 6 e 7 também   // PROMPT-216/217/219/220: quadro8a/b, quadro9a/b, quadro10a/b e quadro11a/b marcam a página
+  if (chave === 'coordenadas_ler') return { plano: 1, ponto: 2, valor: 3, ordem: 4, eixos: 5, maislado: 6, negativos: 7, quadrantes: 8 }[c.t] || 0;   // PROMPT-215
+  if (chave === 'coordenadas_andar') return c.t === 'caminho' ? 6 : c.t === 'andar' ? c.pag || 0 : 0;
+  if (chave === 'tabelas') return { ler: 1, maior: 2, total: 3, amais: 4, mediatab: 5, fractab: 6, pcttab: 7, afirma: 8, dupla: 9 }[c.t] || 0;
   return 0;
 }
 // 🧑‍🏫 PROMPT-217: as cenas do quadro do mapa 10 (regra de três), com os números e as grandezas da questão; pag = a página do resumo
@@ -1358,9 +1366,9 @@ function gin8b(q) {
   return [{ t: 'bloco', titulo: '1º Pinta os iguais' }, { t: 'termos', v: e, cores: true }, { t: 'bloco', titulo: '2º Junta' }, { t: 'linha', v: agrupada }, { t: 'bloco', titulo: '3º Resposta' }, certo(final)];   // PROMPT-203
 }
 
-const GERA = { 'mapa1-A': gin1, 'mapa1-B': gin1, 'mapa2-A': gin2, 'mapa2-B': gin2, 'mapa3-A': gin3a, 'mapa3-B': gin3b, 'mapa4-A': gin4a, 'mapa4-B': gin4b,
-  'mapa5-A': gin5, 'mapa5-B': gin5, 'mapa6-A': gin6, 'mapa6-B': gin6, 'mapa7-A': gin7a, 'mapa7-B': gin7b, 'mapa8-A': gin8a, 'mapa8-B': gin8b };   // PROMPT-197
-const ENGANO = { 'mapa1-A': engano1, 'mapa1-B': engano1, 'mapa2-A': engano2, 'mapa2-B': engano2, 'mapa3-A': engano3a, 'mapa3-B': engano3b, 'mapa4-A': engano4a, 'mapa4-B': engano4b };
+const GERA = { 'expressoes_ordem': gin1, 'expressoes_parenteses': gin1, 'mult_div_por_10': gin2, 'medidas_conversao': gin2, 'negativos_somar': gin3a, 'negativos_multiplicar': gin3b, 'fracoes': gin4a, 'decimais_operacoes': gin4b,
+  'potencias': gin5, 'raizes': gin5, 'multiplos': gin6, 'divisores': gin6, 'porcentagem_calcular': gin7a, 'porcentagem_conta': gin7b, 'valor_numerico': gin8a, 'termos_semelhantes': gin8b };   // PROMPT-197
+const ENGANO = { 'expressoes_ordem': engano1, 'expressoes_parenteses': engano1, 'mult_div_por_10': engano2, 'medidas_conversao': engano2, 'negativos_somar': engano3a, 'negativos_multiplicar': engano3b, 'fracoes': engano4a, 'decimais_operacoes': engano4b };
 const normResp = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
 // ═══ PROMPT-202: problema com texto → "1º Vira conta" (as palavras-chave sublinhadas viram a conta) e depois resolve ═══
@@ -1421,6 +1429,7 @@ function comBlocosDoProblema(q, certo) {
 }
 
 export function comoFaz(chave, q, sua) {
+  chave = blocoDaChave(chave);
   q = semPergunta(q);
   const f = GERA[chave];
   if (!f || !q) return null;
@@ -1438,34 +1447,35 @@ export function comoFaz(chave, q, sua) {
 
 // 💡 PROMPT-196: a dica curta (máx. ~6 palavras) do cartão do erro, pelo tipo de conta de cada ginásio. null = fora dos mapas 1 a 4
 export function dicaCurta(chave, q) {
+  chave = blocoDaChave(chave);
   const e = tirarPergunta(q?.enunciado || '');
   switch (chave) {
-    case 'mapa1-A': return '× e ÷ antes de + e −';
-    case 'mapa1-B': return '( ) primeiro, depois [ ]';
-    case 'mapa2-A': return 'Cada zero, uma casa da vírgula';
-    case 'mapa2-B': return 'Unidade menor, número maior';
-    case 'mapa3-A': return /maior|menor/i.test(e) ? 'Mais à esquerda, menor' : 'Sinais diferentes: subtrai';
-    case 'mapa3-B': return 'Iguais +, diferentes −';
-    case 'mapa4-A':
+    case 'expressoes_ordem': return '× e ÷ antes de + e −';
+    case 'expressoes_parenteses': return '( ) primeiro, depois [ ]';
+    case 'mult_div_por_10': return 'Cada zero, uma casa da vírgula';
+    case 'medidas_conversao': return 'Unidade menor, número maior';
+    case 'negativos_somar': return /maior|menor/i.test(e) ? 'Mais à esquerda, menor' : 'Sinais diferentes: subtrai';
+    case 'negativos_multiplicar': return 'Iguais +, diferentes −';
+    case 'fracoes':
       if (/maior|menor/i.test(e)) return 'Mais partes, pedaço menor';
       if (/\d+\/\d+\s*[+−-]\s*\d+\/\d+/.test(e)) return 'Mesmo embaixo: só o de cima';
       if (/ de \d|metade/i.test(e)) return '÷ embaixo, × em cima';
       if (/pizza|pedaços/i.test(e)) return 'Em cima as partes, embaixo o total';
       return 'Mesma conta em cima e embaixo';
     // PROMPT-197: mapas 5 a 8
-    case 'mapa5-A': return 'Base × ela mesma, expoente vezes';
-    case 'mapa5-B':
+    case 'potencias': return 'Base × ela mesma, expoente vezes';
+    case 'raizes':
       if (/⁰/.test(e) && !/[¹²³⁴⁵⁶⁷⁸⁹]/.test(e)) return 'Elevado a 0 dá 1';
       if (/^\d+¹$/.test(e.trim())) return 'Elevado a 1 é ele mesmo';
       if (/^\(−/.test(e.trim())) return 'Par: +, ímpar: −';
       return 'Qual número × ele mesmo?';
-    case 'mapa6-A': return 'Está na tabuada? É múltiplo!';
-    case 'mapa6-B': return 'Resto 0? É divisor!';
-    case 'mapa7-A': { const p = /(\d+)%/.exec(e)?.[1]; return p === '50' ? '50% é a metade' : p === '25' ? '25% é ÷ 4' : '10% é ÷ 10'; }
-    case 'mapa7-B': return '% ÷ 100: vírgula anda 2 casas';
-    case 'mapa8-A': return /^Valor de/i.test(e) ? 'Troca a letra pelo número' : 'Dobro = 2x';
-    case 'mapa8-B': return 'Mesma letra: só soma os números';
-    case 'mapa4-B':
+    case 'multiplos': return 'Está na tabuada? É múltiplo!';
+    case 'divisores': return 'Resto 0? É divisor!';
+    case 'porcentagem_calcular': { const p = /(\d+)%/.exec(e)?.[1]; return p === '50' ? '50% é a metade' : p === '25' ? '25% é ÷ 4' : '10% é ÷ 10'; }
+    case 'porcentagem_conta': return '% ÷ 100: vírgula anda 2 casas';
+    case 'valor_numerico': return /^Valor de/i.test(e) ? 'Troca a letra pelo número' : 'Dobro = 2x';
+    case 'termos_semelhantes': return 'Mesma letra: só soma os números';
+    case 'decimais_operacoes':
       if (/maior|menor/i.test(e)) return 'Iguala as casas';
       if (/em número decimal/i.test(e)) return 'É uma divisão';
       if (/em fração/i.test(e)) return 'Casas da vírgula = zeros embaixo';

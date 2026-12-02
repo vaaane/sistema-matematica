@@ -1,0 +1,240 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco multiplos (em 2026: mapa 6, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "multiplos",
+ "conteudo": "Múltiplos",
+ "personagens": {
+  "treinador1": {
+   "fala": "Múltiplos de 2 são os números pares!",
+   "fala_vencido": "Você reconhece os pares de longe! Pode subir.",
+   "questoes": [
+    {
+     "id": "m6A-treinador1-1",
+     "enunciado": "8 é múltiplo de 2?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6A-treinador1-2",
+     "enunciado": "7 é múltiplo de 2?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6A-treinador1-3",
+     "enunciado": "10 é múltiplo de 2?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6A-treinador1-4",
+     "enunciado": "13 é múltiplo de 2?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6A-treinador1-5",
+     "enunciado": "20 é múltiplo de 2?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Múltiplos de 5 e de 10 terminam em 0 ou 5!",
+   "fala_vencido": "Terminou em 0 ou 5? Você já sabe! Siga.",
+   "questoes": [
+    {
+     "id": "m6A-treinador2-1",
+     "enunciado": "10 é múltiplo de 5?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6A-treinador2-2",
+     "enunciado": "12 é múltiplo de 5?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6A-treinador2-3",
+     "enunciado": "30 é múltiplo de 10?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6A-treinador2-4",
+     "enunciado": "25 é múltiplo de 10?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6A-treinador2-5",
+     "enunciado": "15 é múltiplo de 5?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Múltiplos de 3 aparecem contando de 3 em 3!",
+   "fala_vencido": "Múltiplos de 3 encontrados! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m6A-treinador3-1",
+     "enunciado": "9 é múltiplo de 3?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6A-treinador3-2",
+     "enunciado": "18 é múltiplo de 3?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6A-treinador3-3",
+     "enunciado": "10 é múltiplo de 3?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6A-treinador3-4",
+     "enunciado": "12 é múltiplo de 3?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6A-treinador3-5",
+     "enunciado": "14 é múltiplo de 3?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "As abelhas daqui contam favos de 2 em 2, de 3 em 3...",
+    "vitoria": "Você conhece os múltiplos como uma abelha! Leve a Insígnia do Favo!",
+    "derrota": "Os múltiplos voaram! Volte e conte de novo."
+   },
+   "questoes": [
+    {
+     "id": "m6A-lider-1",
+     "enunciado": "Qual é múltiplo de 2?",
+     "resposta": "8",
+     "erradas": [
+      "7",
+      "9",
+      "5"
+     ]
+    },
+    {
+     "id": "m6A-lider-2",
+     "enunciado": "Qual é múltiplo de 5?",
+     "resposta": "20",
+     "erradas": [
+      "12",
+      "22",
+      "18"
+     ]
+    },
+    {
+     "id": "m6A-lider-3",
+     "enunciado": "Qual é múltiplo de 3?",
+     "resposta": "15",
+     "erradas": [
+      "11",
+      "14",
+      "13"
+     ]
+    },
+    {
+     "id": "m6A-lider-4",
+     "enunciado": "Qual é múltiplo de 4?",
+     "resposta": "12",
+     "erradas": [
+      "10",
+      "14",
+      "18"
+     ]
+    },
+    {
+     "id": "m6A-lider-5",
+     "enunciado": "Qual é múltiplo de 6?",
+     "resposta": "18",
+     "erradas": [
+      "16",
+      "20",
+      "15"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Múltiplos de dois números ao mesmo tempo!",
+   "fala_vencido": "Múltiplos de dois números ao mesmo tempo! Insígnia dourada.",
+   "questoes": [
+    {
+     "id": "m6A-revanche-1",
+     "enunciado": "Quais são os 4 primeiros múltiplos de 6 (sem o zero)?",
+     "resposta": "6, 12, 18, 24",
+     "erradas": [
+      "6, 8, 10, 12",
+      "1, 2, 3, 6",
+      "12, 18, 24, 30"
+     ]
+    },
+    {
+     "id": "m6A-revanche-2",
+     "enunciado": "Qual é múltiplo de 3 e de 4 ao mesmo tempo?",
+     "resposta": "12",
+     "erradas": [
+      "8",
+      "15",
+      "16"
+     ]
+    },
+    {
+     "id": "m6A-revanche-3",
+     "enunciado": "Qual é múltiplo de 2 e de 5 ao mesmo tempo?",
+     "resposta": "20",
+     "erradas": [
+      "15",
+      "25",
+      "12"
+     ]
+    }
+   ]
+  }
+ }
+}

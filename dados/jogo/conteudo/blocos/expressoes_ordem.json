@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco expressoes_ordem (em 2026: mapa 1, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "expressoes_ordem",
+ "conteudo": "Expressões numéricas sem parênteses",
+ "personagens": {
+  "treinador1": {
+   "fala": "Primeiro a multiplicação, depois a soma. Vamos ver se você lembra!",
+   "fala_vencido": "Ufa! Você multiplicou antes de somar. Pode passar!",
+   "questoes": [
+    {
+     "id": "m1A-treinador1-1",
+     "enunciado": "5 + 2 × 3",
+     "resposta": "11",
+     "erradas": [
+      "21",
+      "12",
+      "10"
+     ]
+    },
+    {
+     "id": "m1A-treinador1-2",
+     "enunciado": "10 + 4 × 2",
+     "resposta": "18",
+     "erradas": [
+      "28",
+      "19",
+      "17"
+     ]
+    },
+    {
+     "id": "m1A-treinador1-3",
+     "enunciado": "3 × 3 + 1",
+     "resposta": "10",
+     "erradas": [
+      "11",
+      "9",
+      "12"
+     ]
+    },
+    {
+     "id": "m1A-treinador1-4",
+     "enunciado": "2 + 3 × 4",
+     "resposta": "14",
+     "erradas": [
+      "20",
+      "15",
+      "13"
+     ]
+    },
+    {
+     "id": "m1A-treinador1-5",
+     "enunciado": "6 × 2 + 5",
+     "resposta": "17",
+     "erradas": [
+      "18",
+      "16",
+      "19"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Agora é a vez da divisão. Ela também vem antes!",
+   "fala_vencido": "Dividiu primeiro, como manda a regra. Muito bem!",
+   "questoes": [
+    {
+     "id": "m1A-treinador2-1",
+     "enunciado": "20 − 6 ÷ 2",
+     "resposta": "17",
+     "erradas": [
+      "7",
+      "18",
+      "16"
+     ]
+    },
+    {
+     "id": "m1A-treinador2-2",
+     "enunciado": "8 + 10 ÷ 2",
+     "resposta": "13",
+     "erradas": [
+      "9",
+      "14",
+      "12"
+     ]
+    },
+    {
+     "id": "m1A-treinador2-3",
+     "enunciado": "18 ÷ 3 + 4",
+     "resposta": "10",
+     "erradas": [
+      "11",
+      "9",
+      "12"
+     ]
+    },
+    {
+     "id": "m1A-treinador2-4",
+     "enunciado": "12 ÷ 4 + 7",
+     "resposta": "10",
+     "erradas": [
+      "11",
+      "9",
+      "12"
+     ]
+    },
+    {
+     "id": "m1A-treinador2-5",
+     "enunciado": "15 − 9 ÷ 3",
+     "resposta": "12",
+     "erradas": [
+      "2",
+      "13",
+      "11"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Multiplicar e depois subtrair. Atenção na ordem!",
+   "fala_vencido": "Nem a subtração te enganou. Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m1A-treinador3-1",
+     "enunciado": "3 × 5 − 7",
+     "resposta": "8",
+     "erradas": [
+      "9",
+      "7",
+      "10"
+     ]
+    },
+    {
+     "id": "m1A-treinador3-2",
+     "enunciado": "20 − 2 × 5",
+     "resposta": "10",
+     "erradas": [
+      "90",
+      "11",
+      "9"
+     ]
+    },
+    {
+     "id": "m1A-treinador3-3",
+     "enunciado": "4 × 4 − 6",
+     "resposta": "10",
+     "erradas": [
+      "11",
+      "9",
+      "12"
+     ]
+    },
+    {
+     "id": "m1A-treinador3-4",
+     "enunciado": "30 − 3 × 4",
+     "resposta": "18",
+     "erradas": [
+      "108",
+      "19",
+      "17"
+     ]
+    },
+    {
+     "id": "m1A-treinador3-5",
+     "enunciado": "7 × 2 − 9",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "4",
+      "7"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Bem-vindo à Escolinha! Aqui quem manda é a ordem das operações.",
+    "vitoria": "Excelente! Você respeitou a ordem certinho. Leve a Insígnia do Giz!",
+    "derrota": "Quase! Revise a ordem das operações e volte para tentar de novo."
+   },
+   "questoes": [
+    {
+     "id": "m1A-lider-1",
+     "enunciado": "2 × 3 + 4 × 2",
+     "resposta": "14",
+     "erradas": [
+      "20",
+      "15",
+      "13"
+     ]
+    },
+    {
+     "id": "m1A-lider-2",
+     "enunciado": "20 ÷ 4 + 3 × 2",
+     "resposta": "11",
+     "erradas": [
+      "16",
+      "12",
+      "10"
+     ]
+    },
+    {
+     "id": "m1A-lider-3",
+     "enunciado": "10 − 2 × 3 + 1",
+     "resposta": "5",
+     "erradas": [
+      "25",
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "m1A-lider-4",
+     "enunciado": "4 + 12 ÷ 3 − 2",
+     "resposta": "6",
+     "erradas": [
+      "7",
+      "5",
+      "8"
+     ]
+    },
+    {
+     "id": "m1A-lider-5",
+     "enunciado": "5 × 2 − 8 ÷ 4",
+     "resposta": "8",
+     "erradas": [
+      "9",
+      "7",
+      "10"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Achou fácil? Agora as contas ficam mais compridas!",
+   "fala_vencido": "Contas compridas não te assustam! A insígnia agora brilha em ouro.",
+   "questoes": [
+    {
+     "id": "m1A-revanche-1",
+     "enunciado": "3 × 4 + 18 ÷ 6 − 5",
+     "resposta": "10",
+     "erradas": [
+      "0",
+      "11",
+      "9"
+     ]
+    },
+    {
+     "id": "m1A-revanche-2",
+     "enunciado": "50 − 4 × 5 − 10 ÷ 2",
+     "resposta": "25",
+     "erradas": [
+      "110",
+      "26",
+      "24"
+     ]
+    },
+    {
+     "id": "m1A-revanche-3",
+     "enunciado": "2 × 2 × 3 + 6 ÷ 3",
+     "resposta": "14",
+     "erradas": [
+      "6",
+      "15",
+      "13"
+     ]
+    }
+   ]
+  }
+ }
+}

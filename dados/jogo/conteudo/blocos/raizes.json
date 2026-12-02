@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco raizes (em 2026: mapa 5, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "raizes",
+ "conteudo": "Raízes e casos especiais",
+ "personagens": {
+  "treinador1": {
+   "fala": "A raiz quadrada desfaz o quadrado!",
+   "fala_vencido": "Raízes encontradas! Pode subir a torre.",
+   "questoes": [
+    {
+     "id": "m5B-treinador1-1",
+     "enunciado": "√16",
+     "resposta": "4",
+     "erradas": [
+      "8",
+      "5",
+      "3"
+     ]
+    },
+    {
+     "id": "m5B-treinador1-2",
+     "enunciado": "√25",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "10",
+      "4"
+     ]
+    },
+    {
+     "id": "m5B-treinador1-3",
+     "enunciado": "√9",
+     "resposta": "3",
+     "erradas": [
+      "4",
+      "6",
+      "2"
+     ]
+    },
+    {
+     "id": "m5B-treinador1-4",
+     "enunciado": "√100",
+     "resposta": "10",
+     "erradas": [
+      "50",
+      "11",
+      "20"
+     ]
+    },
+    {
+     "id": "m5B-treinador1-5",
+     "enunciado": "√1",
+     "resposta": "1",
+     "erradas": [
+      "2",
+      "0",
+      "3"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Expoente 0 e expoente 1 têm regras especiais!",
+   "fala_vencido": "Elevado a zero dá um, elevado a um dá o próprio número. Você sabe!",
+   "questoes": [
+    {
+     "id": "m5B-treinador2-1",
+     "enunciado": "5¹",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "−5",
+      "10"
+     ]
+    },
+    {
+     "id": "m5B-treinador2-2",
+     "enunciado": "7⁰",
+     "resposta": "1",
+     "erradas": [
+      "0",
+      "7",
+      "−1"
+     ]
+    },
+    {
+     "id": "m5B-treinador2-3",
+     "enunciado": "100¹",
+     "resposta": "100",
+     "erradas": [
+      "101",
+      "−100",
+      "200"
+     ]
+    },
+    {
+     "id": "m5B-treinador2-4",
+     "enunciado": "25⁰",
+     "resposta": "1",
+     "erradas": [
+      "0",
+      "−1",
+      "2"
+     ]
+    },
+    {
+     "id": "m5B-treinador2-5",
+     "enunciado": "3¹",
+     "resposta": "3",
+     "erradas": [
+      "4",
+      "−3",
+      "6"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Base negativa com expoente par fica positiva!",
+   "fala_vencido": "Negativos com expoente não te derrubaram! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m5B-treinador3-1",
+     "enunciado": "(−1)²",
+     "resposta": "1",
+     "erradas": [
+      "−2",
+      "−1",
+      "2"
+     ]
+    },
+    {
+     "id": "m5B-treinador3-2",
+     "enunciado": "(−2)²",
+     "resposta": "4",
+     "erradas": [
+      "−4",
+      "0",
+      "8"
+     ]
+    },
+    {
+     "id": "m5B-treinador3-3",
+     "enunciado": "(−3)²",
+     "resposta": "9",
+     "erradas": [
+      "−6",
+      "−1",
+      "−9"
+     ]
+    },
+    {
+     "id": "m5B-treinador3-4",
+     "enunciado": "(−1)³",
+     "resposta": "−1",
+     "erradas": [
+      "−3",
+      "2",
+      "1"
+     ]
+    },
+    {
+     "id": "m5B-treinador3-5",
+     "enunciado": "(−2)³",
+     "resposta": "−8",
+     "erradas": [
+      "−6",
+      "1",
+      "8"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Do alto da torre eu vejo todas as raízes!",
+    "vitoria": "Chegou ao topo da torre! Tome a Insígnia da Árvore!",
+    "derrota": "Caiu da escada! Tente subir de novo."
+   },
+   "questoes": [
+    {
+     "id": "m5B-lider-1",
+     "enunciado": "√49",
+     "resposta": "7",
+     "erradas": [
+      "8",
+      "14",
+      "6"
+     ]
+    },
+    {
+     "id": "m5B-lider-2",
+     "enunciado": "√36",
+     "resposta": "6",
+     "erradas": [
+      "18",
+      "7",
+      "12"
+     ]
+    },
+    {
+     "id": "m5B-lider-3",
+     "enunciado": "8⁰",
+     "resposta": "1",
+     "erradas": [
+      "0",
+      "8",
+      "−1"
+     ]
+    },
+    {
+     "id": "m5B-lider-4",
+     "enunciado": "(−4)²",
+     "resposta": "16",
+     "erradas": [
+      "−8",
+      "−2",
+      "−16"
+     ]
+    },
+    {
+     "id": "m5B-lider-5",
+     "enunciado": "√64",
+     "resposta": "8",
+     "erradas": [
+      "32",
+      "9",
+      "16"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Raízes e potências misturadas. Vamos lá?",
+   "fala_vencido": "Raiz e potência juntas, sem erro! Ouro para você.",
+   "questoes": [
+    {
+     "id": "m5B-revanche-1",
+     "enunciado": "√49 + 3²",
+     "resposta": "16",
+     "erradas": [
+      "17",
+      "15",
+      "32"
+     ]
+    },
+    {
+     "id": "m5B-revanche-2",
+     "enunciado": "(−2)⁴",
+     "resposta": "16",
+     "erradas": [
+      "−8",
+      "2",
+      "−16"
+     ]
+    },
+    {
+     "id": "m5B-revanche-3",
+     "enunciado": "√81 − 2³",
+     "resposta": "1",
+     "erradas": [
+      "2",
+      "0",
+      "3"
+     ]
+    }
+   ]
+  }
+ }
+}

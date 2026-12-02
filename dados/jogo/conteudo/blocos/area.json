@@ -1,0 +1,416 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco area (em 2026: mapa 11, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "area",
+ "conteudo": "Área",
+ "personagens": {
+  "treinador1": {
+   "fala": "Área do quadrado: lado vezes lado!",
+   "fala_vencido": "Lado vezes lado, perfeito! Pode passar.",
+   "questoes": [
+    {
+     "id": "m11B-treinador1-1",
+     "enunciado": "Qual é a área de um quadrado de lado 3 cm?",
+     "resposta": "9 cm²",
+     "erradas": [
+      "10 cm²",
+      "8 cm²",
+      "18 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 3,
+      "l": 3,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador1-2",
+     "enunciado": "Qual é a área de um quadrado de lado 5 cm?",
+     "resposta": "25 cm²",
+     "erradas": [
+      "26 cm²",
+      "24 cm²",
+      "50 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 5,
+      "l": 5,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador1-3",
+     "enunciado": "Qual é a área de um quadrado de lado 2 cm?",
+     "resposta": "4 cm²",
+     "erradas": [
+      "5 cm²",
+      "3 cm²",
+      "8 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 2,
+      "l": 2,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador1-4",
+     "enunciado": "Qual é a área de um quadrado de lado 10 cm?",
+     "resposta": "100 cm²",
+     "erradas": [
+      "101 cm²",
+      "99 cm²",
+      "200 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 10,
+      "l": 10,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador1-5",
+     "enunciado": "Qual é a área de um quadrado de lado 1 cm?",
+     "resposta": "1 cm²",
+     "erradas": [
+      "2 cm²",
+      "0 cm²",
+      "3 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 1,
+      "l": 1,
+      "unid": "cm"
+     }
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Área do retângulo: base vezes altura!",
+   "fala_vencido": "Área do retângulo calculada! Siga.",
+   "questoes": [
+    {
+     "id": "m11B-treinador2-1",
+     "enunciado": "Qual é a área de um retângulo de 5 cm por 4 cm?",
+     "resposta": "20 cm²",
+     "erradas": [
+      "18 cm²",
+      "9 cm²",
+      "40 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 5,
+      "l": 4,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador2-2",
+     "enunciado": "Qual é a área de um retângulo de 6 cm por 2 cm?",
+     "resposta": "12 cm²",
+     "erradas": [
+      "16 cm²",
+      "8 cm²",
+      "24 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 6,
+      "l": 2,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador2-3",
+     "enunciado": "Qual é a área de um retângulo de 3 cm por 7 cm?",
+     "resposta": "21 cm²",
+     "erradas": [
+      "20 cm²",
+      "10 cm²",
+      "42 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 3,
+      "l": 7,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador2-4",
+     "enunciado": "Qual é a área de um retângulo de 10 cm por 3 cm?",
+     "resposta": "30 cm²",
+     "erradas": [
+      "26 cm²",
+      "13 cm²",
+      "60 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 10,
+      "l": 3,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador2-5",
+     "enunciado": "Qual é a área de um retângulo de 8 cm por 1 cm?",
+     "resposta": "8 cm²",
+     "erradas": [
+      "18 cm²",
+      "9 cm²",
+      "16 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 8,
+      "l": 1,
+      "unid": "cm"
+     }
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Área é medida em quadradinhos!",
+   "fala_vencido": "Área e perímetro, você não confunde! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m11B-treinador3-1",
+     "enunciado": "Uma figura é formada por 6 quadradinhos de 1 cm². Qual a área?",
+     "resposta": "6 cm²",
+     "erradas": [
+      "14 cm²",
+      "7 cm²",
+      "12 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 3,
+      "l": 2,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-treinador3-2",
+     "enunciado": "Área é medida em:",
+     "resposta": "cm²",
+     "erradas": [
+      "cm",
+      "kg",
+      "L"
+     ],
+     "figura": {
+      "tipo": "medida",
+      "o": "area"
+     }
+    },
+    {
+     "id": "m11B-treinador3-3",
+     "enunciado": "Perímetro é medido em:",
+     "resposta": "cm",
+     "erradas": [
+      "cm²",
+      "L",
+      "kg"
+     ],
+     "figura": {
+      "tipo": "medida",
+      "o": "perimetro"
+     }
+    },
+    {
+     "id": "m11B-treinador3-4",
+     "enunciado": "Um piso tem 4 fileiras com 5 lajotas cada. Quantas lajotas ao todo?",
+     "resposta": "20",
+     "erradas": [
+      "9",
+      "13",
+      "1"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 5,
+      "l": 4,
+      "unid": "",
+      "rotulo": "lajotas"
+     }
+    },
+    {
+     "id": "m11B-treinador3-5",
+     "enunciado": "Qual tem área maior?",
+     "resposta": "quadrado de lado 4 cm",
+     "erradas": [
+      "retângulo de 5 cm por 3 cm"
+     ],
+     "figura": {
+      "tipo": "compara_area",
+      "figuras": [
+       {
+        "c": 4,
+        "l": 4,
+        "nome": "quadrado de lado 4 cm"
+       },
+       {
+        "c": 5,
+        "l": 3,
+        "nome": "retângulo de 5 cm por 3 cm"
+       }
+      ],
+      "unid": "cm"
+     }
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Projeto bom é aquele que sabe a área de cada cômodo!",
+    "vitoria": "Projeto aprovado! Tome a Insígnia do Esquadro!",
+    "derrota": "O piso não coube! Revise e volte."
+   },
+   "questoes": [
+    {
+     "id": "m11B-lider-1",
+     "enunciado": "Uma sala retangular tem 4 m por 3 m. Qual a área?",
+     "resposta": "12 m²",
+     "erradas": [
+      "14 m²",
+      "7 m²",
+      "24 m²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 4,
+      "l": 3,
+      "unid": "m"
+     }
+    },
+    {
+     "id": "m11B-lider-2",
+     "enunciado": "Qual é a área de um quadrado de lado 6 cm?",
+     "resposta": "36 cm²",
+     "erradas": [
+      "37 cm²",
+      "35 cm²",
+      "72 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 6,
+      "l": 6,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-lider-3",
+     "enunciado": "Qual é a área de um triângulo de base 6 cm e altura 4 cm?",
+     "resposta": "12 cm²",
+     "erradas": [
+      "20 cm²",
+      "10 cm²",
+      "48 cm²"
+     ],
+     "figura": {
+      "tipo": "triangulo_area",
+      "base": 6,
+      "altura": 4,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-lider-4",
+     "enunciado": "Qual é a área de um retângulo de 9 cm por 2 cm?",
+     "resposta": "18 cm²",
+     "erradas": [
+      "22 cm²",
+      "11 cm²",
+      "36 cm²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 9,
+      "l": 2,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-lider-5",
+     "enunciado": "Um quadrado tem área 49 cm². Quanto mede o lado?",
+     "resposta": "7 cm",
+     "erradas": [
+      "8 cm",
+      "6 cm",
+      "14 cm"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 7,
+      "l": 7,
+      "unid": "cm",
+      "lado_oculto": true,
+      "conta": "7 × 7 = 49 → lado 7 cm"
+     }
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Triângulos e paralelogramos!",
+   "fala_vencido": "Triângulo e paralelogramo aprovados! Insígnia dourada.",
+   "questoes": [
+    {
+     "id": "m11B-revanche-1",
+     "enunciado": "Qual é a área de um paralelogramo de base 8 cm e altura 3 cm?",
+     "resposta": "24 cm²",
+     "erradas": [
+      "22 cm²",
+      "11 cm²",
+      "48 cm²"
+     ],
+     "figura": {
+      "tipo": "paralelogramo",
+      "base": 8,
+      "altura": 3,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-revanche-2",
+     "enunciado": "Qual é a área de um triângulo de base 10 cm e altura 5 cm?",
+     "resposta": "25 cm²",
+     "erradas": [
+      "30 cm²",
+      "15 cm²",
+      "100 cm²"
+     ],
+     "figura": {
+      "tipo": "triangulo_area",
+      "base": 10,
+      "altura": 5,
+      "unid": "cm"
+     }
+    },
+    {
+     "id": "m11B-revanche-3",
+     "enunciado": "Um terreno de 10 m por 8 m tem grama em metade dele. Qual a área com grama?",
+     "resposta": "40 m²",
+     "erradas": [
+      "36 m²",
+      "18 m²",
+      "160 m²"
+     ],
+     "figura": {
+      "tipo": "grade",
+      "c": 10,
+      "l": 8,
+      "unid": "m",
+      "metade": true
+     }
+    }
+   ]
+  }
+ }
+}

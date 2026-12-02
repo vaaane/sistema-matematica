@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco mult_div_por_10 (em 2026: mapa 2, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "mult_div_por_10",
+ "conteudo": "× e ÷ por 10, 100 e 1000",
+ "personagens": {
+  "treinador1": {
+   "fala": "Cada caixa tem 10 peixes. Quantos peixes tenho?",
+   "fala_vencido": "Você contou os zeros direitinho, marujo! Pode subir a bordo.",
+   "questoes": [
+    {
+     "id": "m2A-treinador1-1",
+     "enunciado": "7 × 10",
+     "resposta": "70",
+     "erradas": [
+      "700",
+      "7",
+      "0,7"
+     ]
+    },
+    {
+     "id": "m2A-treinador1-2",
+     "enunciado": "12 × 10",
+     "resposta": "120",
+     "erradas": [
+      "1200",
+      "12",
+      "1,2"
+     ]
+    },
+    {
+     "id": "m2A-treinador1-3",
+     "enunciado": "45 × 10",
+     "resposta": "450",
+     "erradas": [
+      "4500",
+      "45",
+      "4,5"
+     ]
+    },
+    {
+     "id": "m2A-treinador1-4",
+     "enunciado": "100 × 10",
+     "resposta": "1000",
+     "erradas": [
+      "10000",
+      "100",
+      "10"
+     ]
+    },
+    {
+     "id": "m2A-treinador1-5",
+     "enunciado": "9 × 10",
+     "resposta": "90",
+     "erradas": [
+      "900",
+      "9",
+      "0,9"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Agora com 100 e 1000! Conte os zeros.",
+   "fala_vencido": "Cem, mil... nada te afunda! Siga em frente.",
+   "questoes": [
+    {
+     "id": "m2A-treinador2-1",
+     "enunciado": "25 × 100",
+     "resposta": "2500",
+     "erradas": [
+      "25000",
+      "250",
+      "25"
+     ]
+    },
+    {
+     "id": "m2A-treinador2-2",
+     "enunciado": "3 × 100",
+     "resposta": "300",
+     "erradas": [
+      "3000",
+      "30",
+      "3"
+     ]
+    },
+    {
+     "id": "m2A-treinador2-3",
+     "enunciado": "4 × 1000",
+     "resposta": "4000",
+     "erradas": [
+      "40000",
+      "400",
+      "40"
+     ]
+    },
+    {
+     "id": "m2A-treinador2-4",
+     "enunciado": "15 × 1000",
+     "resposta": "15000",
+     "erradas": [
+      "150000",
+      "1500",
+      "150"
+     ]
+    },
+    {
+     "id": "m2A-treinador2-5",
+     "enunciado": "60 × 100",
+     "resposta": "6000",
+     "erradas": [
+      "60000",
+      "600",
+      "60"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Dividir também é fácil: é só tirar zeros!",
+   "fala_vencido": "Dividiu sem se perder na vírgula. Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m2A-treinador3-1",
+     "enunciado": "300 ÷ 10",
+     "resposta": "30",
+     "erradas": [
+      "300",
+      "3",
+      "0,3"
+     ]
+    },
+    {
+     "id": "m2A-treinador3-2",
+     "enunciado": "5000 ÷ 100",
+     "resposta": "50",
+     "erradas": [
+      "500",
+      "5",
+      "0,5"
+     ]
+    },
+    {
+     "id": "m2A-treinador3-3",
+     "enunciado": "8000 ÷ 1000",
+     "resposta": "8",
+     "erradas": [
+      "80",
+      "0,8",
+      "0,08"
+     ]
+    },
+    {
+     "id": "m2A-treinador3-4",
+     "enunciado": "450 ÷ 10",
+     "resposta": "45",
+     "erradas": [
+      "450",
+      "4,5",
+      "0,45"
+     ]
+    },
+    {
+     "id": "m2A-treinador3-5",
+     "enunciado": "1200 ÷ 100",
+     "resposta": "12",
+     "erradas": [
+      "120",
+      "1,2",
+      "0,12"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "No meu armazém tudo vem em caixas de 10, 100 e 1000!",
+    "vitoria": "Contou os zeros como um verdadeiro marinheiro! Leve a Insígnia da Âncora!",
+    "derrota": "Os zeros escaparam! Volte quando estiver pronto."
+   },
+   "questoes": [
+    {
+     "id": "m2A-lider-1",
+     "enunciado": "32 × 100",
+     "resposta": "3200",
+     "erradas": [
+      "32000",
+      "320",
+      "32"
+     ]
+    },
+    {
+     "id": "m2A-lider-2",
+     "enunciado": "90 ÷ 10",
+     "resposta": "9",
+     "erradas": [
+      "90",
+      "0,9",
+      "0,09"
+     ]
+    },
+    {
+     "id": "m2A-lider-3",
+     "enunciado": "7 × 1000",
+     "resposta": "7000",
+     "erradas": [
+      "70000",
+      "700",
+      "70"
+     ]
+    },
+    {
+     "id": "m2A-lider-4",
+     "enunciado": "40000 ÷ 1000",
+     "resposta": "40",
+     "erradas": [
+      "400",
+      "4",
+      "0,4"
+     ]
+    },
+    {
+     "id": "m2A-lider-5",
+     "enunciado": "56 × 10",
+     "resposta": "560",
+     "erradas": [
+      "5600",
+      "56",
+      "5,6"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Agora com duas contas seguidas. Preparado?",
+   "fala_vencido": "Zeros para todo lado e você não errou nenhum! Ouro para você.",
+   "questoes": [
+    {
+     "id": "m2A-revanche-1",
+     "enunciado": "23 × 10 × 10",
+     "resposta": "2300",
+     "erradas": [
+      "23000",
+      "230",
+      "23"
+     ]
+    },
+    {
+     "id": "m2A-revanche-2",
+     "enunciado": "600 ÷ 10 ÷ 10",
+     "resposta": "6",
+     "erradas": [
+      "60",
+      "0,6",
+      "0,06"
+     ]
+    },
+    {
+     "id": "m2A-revanche-3",
+     "enunciado": "5 × 100 + 3 × 10",
+     "resposta": "530",
+     "erradas": [
+      "5300",
+      "53",
+      "5,3"
+     ]
+    }
+   ]
+  }
+ }
+}

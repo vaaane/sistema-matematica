@@ -1,0 +1,20 @@
+{
+  "_nota": "PROMPT-290: pacote do 8º ano (o conteúdo de 2026). mapa → ginásio → bloco (dados/jogo/conteudo/blocos/{bloco}.json e as chaves por bloco de geradores, aulas, estudos, explicações e Torre). Ginásio sem bloco: porta trancada, '🔒 Em breve'. nomes (opcional): { \"4\": { \"mapa\": \"…\", \"A\": \"…\", \"B\": \"…\" } } troca o nome do lugar no mapa, no mapa-múndi, nas insígnias e na ficha; sem eles, vale o nome do lugar.",
+  "serie": "8º ano",
+  "mapas": {
+    "1": { "A": "expressoes_ordem", "B": "expressoes_parenteses" },
+    "2": { "A": "mult_div_por_10", "B": "medidas_conversao" },
+    "3": { "A": "negativos_somar", "B": "negativos_multiplicar" },
+    "4": { "A": "fracoes", "B": "decimais_operacoes" },
+    "5": { "A": "potencias", "B": "raizes" },
+    "6": { "A": "multiplos", "B": "divisores" },
+    "7": { "A": "porcentagem_calcular", "B": "porcentagem_conta" },
+    "8": { "A": "valor_numerico", "B": "termos_semelhantes" },
+    "9": { "A": "equacoes_resolver", "B": "equacoes_montar" },
+    "10": { "A": "regra_de_tres_calcular", "B": "regra_de_tres_conta" },
+    "11": { "A": "perimetro", "B": "area" },
+    "12": { "A": "coordenadas_ler", "B": "coordenadas_andar" },
+    "13": { "A": "media_moda_mediana", "B": "tabelas" }
+  },
+  "nomes": {}
+}

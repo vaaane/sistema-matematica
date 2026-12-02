@@ -1,0 +1,244 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco divisores (em 2026: mapa 6, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "divisores",
+ "conteudo": "Divisores",
+ "personagens": {
+  "treinador1": {
+   "fala": "Um divisor corta o número em partes iguais, sem sobrar!",
+   "fala_vencido": "Divisores cortados certinho! Pode passar.",
+   "questoes": [
+    {
+     "id": "m6B-treinador1-1",
+     "enunciado": "3 é divisor de 9?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6B-treinador1-2",
+     "enunciado": "4 é divisor de 10?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6B-treinador1-3",
+     "enunciado": "2 é divisor de 8?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6B-treinador1-4",
+     "enunciado": "5 é divisor de 12?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6B-treinador1-5",
+     "enunciado": "6 é divisor de 12?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Escolha o divisor certo!",
+   "fala_vencido": "Você achou os divisores sem sobrar lasca! Siga.",
+   "questoes": [
+    {
+     "id": "m6B-treinador2-1",
+     "enunciado": "Qual é divisor de 15?",
+     "resposta": "5",
+     "erradas": [
+      "2",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "m6B-treinador2-2",
+     "enunciado": "Qual é divisor de 10?",
+     "resposta": "5",
+     "erradas": [
+      "3",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "m6B-treinador2-3",
+     "enunciado": "Qual é divisor de 8?",
+     "resposta": "4",
+     "erradas": [
+      "3",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "m6B-treinador2-4",
+     "enunciado": "Qual é divisor de 9?",
+     "resposta": "3",
+     "erradas": [
+      "2",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "m6B-treinador2-5",
+     "enunciado": "Qual é divisor de 20?",
+     "resposta": "10",
+     "erradas": [
+      "3",
+      "6",
+      "8"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Divide sem sobrar? Então é divisor!",
+   "fala_vencido": "Nem o 1 te enganou! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m6B-treinador3-1",
+     "enunciado": "6 é divisor de 20?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6B-treinador3-2",
+     "enunciado": "7 é divisor de 14?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6B-treinador3-3",
+     "enunciado": "1 é divisor de qualquer número?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6B-treinador3-4",
+     "enunciado": "3 é divisor de 10?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6B-treinador3-5",
+     "enunciado": "5 é divisor de 25?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Corto toras em partes iguais. Só serve divisor exato!",
+    "vitoria": "Cortes perfeitos! Tome a Insígnia da Tora!",
+    "derrota": "Sobrou um pedaço! Tente de novo."
+   },
+   "questoes": [
+    {
+     "id": "m6B-lider-1",
+     "enunciado": "4 é divisor de 12?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6B-lider-2",
+     "enunciado": "9 é divisor de 18?",
+     "resposta": "Sim",
+     "erradas": [
+      "Não"
+     ]
+    },
+    {
+     "id": "m6B-lider-3",
+     "enunciado": "2 é divisor de 15?",
+     "resposta": "Não",
+     "erradas": [
+      "Sim"
+     ]
+    },
+    {
+     "id": "m6B-lider-4",
+     "enunciado": "Qual NÃO é divisor de 12?",
+     "resposta": "5",
+     "erradas": [
+      "2",
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "m6B-lider-5",
+     "enunciado": "Qual é divisor de 7?",
+     "resposta": "7",
+     "erradas": [
+      "2",
+      "3",
+      "5"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Encontre todos os divisores!",
+   "fala_vencido": "Todos os divisores na ponta do machado! Ouro para você.",
+   "questoes": [
+    {
+     "id": "m6B-revanche-1",
+     "enunciado": "Quais são todos os divisores de 12?",
+     "resposta": "1, 2, 3, 4, 6, 12",
+     "erradas": [
+      "2, 3, 4, 6",
+      "1, 2, 4, 8, 12",
+      "12, 24, 36"
+     ]
+    },
+    {
+     "id": "m6B-revanche-2",
+     "enunciado": "Quais são todos os divisores de 10?",
+     "resposta": "1, 2, 5, 10",
+     "erradas": [
+      "2, 5",
+      "1, 2, 4, 5, 10",
+      "10, 20, 30"
+     ]
+    },
+    {
+     "id": "m6B-revanche-3",
+     "enunciado": "Quantos divisores tem o número 7?",
+     "resposta": "2",
+     "erradas": [
+      "1",
+      "7",
+      "3"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco media_moda_mediana (em 2026: mapa 13, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "media_moda_mediana",
+ "conteudo": "Média, moda e mediana",
+ "personagens": {
+  "treinador1": {
+   "fala": "Média: some tudo e divida pela quantidade!",
+   "fala_vencido": "Média calculada! Pode passar.",
+   "questoes": [
+    {
+     "id": "m13A-treinador1-1",
+     "enunciado": "Qual é a média de 4 e 6?",
+     "resposta": "5",
+     "erradas": [
+      "10",
+      "24",
+      "2"
+     ]
+    },
+    {
+     "id": "m13A-treinador1-2",
+     "enunciado": "Qual é a média de 2, 4 e 6?",
+     "resposta": "4",
+     "erradas": [
+      "6",
+      "8",
+      "2"
+     ]
+    },
+    {
+     "id": "m13A-treinador1-3",
+     "enunciado": "Qual é a média de 10 e 20?",
+     "resposta": "15",
+     "erradas": [
+      "30",
+      "10",
+      "16"
+     ]
+    },
+    {
+     "id": "m13A-treinador1-4",
+     "enunciado": "Qual é a média de 3, 3 e 3?",
+     "resposta": "3",
+     "erradas": [
+      "6",
+      "9",
+      "0"
+     ]
+    },
+    {
+     "id": "m13A-treinador1-5",
+     "enunciado": "Qual é a média de 1, 5 e 9?",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "4",
+      "10"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Moda é o valor que mais aparece!",
+   "fala_vencido": "Você achou a moda de primeira! Siga.",
+   "questoes": [
+    {
+     "id": "m13A-treinador2-1",
+     "enunciado": "Qual é a moda de 3, 5, 5, 7?",
+     "resposta": "5",
+     "erradas": [
+      "8",
+      "15",
+      "2"
+     ]
+    },
+    {
+     "id": "m13A-treinador2-2",
+     "enunciado": "Qual é a moda de 1, 2, 2, 2, 8?",
+     "resposta": "2",
+     "erradas": [
+      "3",
+      "1",
+      "4"
+     ]
+    },
+    {
+     "id": "m13A-treinador2-3",
+     "enunciado": "Qual é a moda de 4, 4, 6, 9?",
+     "resposta": "4",
+     "erradas": [
+      "8",
+      "16",
+      "0"
+     ]
+    },
+    {
+     "id": "m13A-treinador2-4",
+     "enunciado": "Qual é a moda de 7, 1, 7, 3?",
+     "resposta": "7",
+     "erradas": [
+      "8",
+      "6",
+      "14"
+     ]
+    },
+    {
+     "id": "m13A-treinador2-5",
+     "enunciado": "Qual é a moda de 10, 20, 20, 30?",
+     "resposta": "20",
+     "erradas": [
+      "30",
+      "200",
+      "10"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Mediana é o valor do meio, com tudo em ordem!",
+   "fala_vencido": "Mediana: em ordem e o do meio. Perfeito! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m13A-treinador3-1",
+     "enunciado": "Qual é a mediana de 1, 3, 9?",
+     "resposta": "3",
+     "erradas": [
+      "4",
+      "2",
+      "6"
+     ]
+    },
+    {
+     "id": "m13A-treinador3-2",
+     "enunciado": "Qual é a mediana de 2, 5, 8?",
+     "resposta": "5",
+     "erradas": [
+      "7",
+      "10",
+      "3"
+     ]
+    },
+    {
+     "id": "m13A-treinador3-3",
+     "enunciado": "Qual é a mediana de 4, 6, 7, 10, 12?",
+     "resposta": "7",
+     "erradas": [
+      "10",
+      "24",
+      "2"
+     ]
+    },
+    {
+     "id": "m13A-treinador3-4",
+     "enunciado": "Qual é a mediana de 1, 1, 2?",
+     "resposta": "1",
+     "erradas": [
+      "2",
+      "0",
+      "3"
+     ]
+    },
+    {
+     "id": "m13A-treinador3-5",
+     "enunciado": "Qual é a mediana de 3, 8, 20?",
+     "resposta": "8",
+     "erradas": [
+      "11",
+      "24",
+      "5"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Na exposição, os números contam histórias!",
+    "vitoria": "Análise perfeita! Leve a Insígnia do Gráfico!",
+    "derrota": "Os dados te confundiram. Tente de novo!"
+   },
+   "questoes": [
+    {
+     "id": "m13A-lider-1",
+     "enunciado": "Qual é a média de 5 e 9?",
+     "resposta": "7",
+     "erradas": [
+      "14",
+      "45",
+      "4"
+     ]
+    },
+    {
+     "id": "m13A-lider-2",
+     "enunciado": "Qual é a moda de 2, 6, 6, 8, 6?",
+     "resposta": "6",
+     "erradas": [
+      "8",
+      "12",
+      "4"
+     ]
+    },
+    {
+     "id": "m13A-lider-3",
+     "enunciado": "Qual é a mediana de 5, 1, 3? (organize antes)",
+     "resposta": "3",
+     "erradas": [
+      "6",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "m13A-lider-4",
+     "enunciado": "Qual é a média de 6, 8 e 10?",
+     "resposta": "8",
+     "erradas": [
+      "14",
+      "48",
+      "2"
+     ]
+    },
+    {
+     "id": "m13A-lider-5",
+     "enunciado": "Tirei 7 e 9 em duas provas. Qual a minha média?",
+     "resposta": "8",
+     "erradas": [
+      "16",
+      "63",
+      "2"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Médias com decimais e notas que faltam!",
+   "fala_vencido": "Até a nota que faltava! A insígnia ficou dourada.",
+   "questoes": [
+    {
+     "id": "m13A-revanche-1",
+     "enunciado": "Qual é a média das notas 6, 7, 8 e 9?",
+     "resposta": "7,5",
+     "erradas": [
+      "13",
+      "42",
+      "1"
+     ]
+    },
+    {
+     "id": "m13A-revanche-2",
+     "enunciado": "Qual é a mediana de 2, 8, 4, 6, 10?",
+     "resposta": "6",
+     "erradas": [
+      "10",
+      "16",
+      "7"
+     ]
+    },
+    {
+     "id": "m13A-revanche-3",
+     "enunciado": "A média de 3 provas foi 7. Duas notas foram 5 e 8. Qual foi a terceira?",
+     "resposta": "8",
+     "erradas": [
+      "10",
+      "21",
+      "4"
+     ]
+    }
+   ]
+  }
+ }
+}

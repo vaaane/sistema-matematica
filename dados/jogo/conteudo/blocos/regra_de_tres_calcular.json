@@ -1,0 +1,300 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco regra_de_tres_calcular (em 2026: mapa 10, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "regra_de_tres_calcular",
+ "conteudo": "Regra de três: calcular",
+ "personagens": {
+  "treinador1": {
+   "fala": "Diretas ou inversas? Pense bem!",
+   "fala_vencido": "Diretas ou inversas, você reconhece! Pode passar.",
+   "questoes": [
+    {
+     "enunciado": "Mais trabalhadores, menos tempo de obra. São grandezas:",
+     "resposta": "Inversas",
+     "erradas": [
+      "Diretas"
+     ]
+    },
+    {
+     "enunciado": "Mais litros de gasolina, mais km rodados. São grandezas:",
+     "resposta": "Diretas",
+     "erradas": [
+      "Inversas"
+     ]
+    },
+    {
+     "enunciado": "Na tabela, a seta do x aponta para baixo. Mais canetas, preço maior. A seta das canetas aponta:",
+     "resposta": "para baixo",
+     "erradas": [
+      "para cima"
+     ],
+     "figura": {
+      "tipo": "setas_r3",
+      "cab": [
+       "canetas",
+       "preço (R$)"
+      ],
+      "lin": [
+       [
+        3,
+        12
+       ],
+       [
+        6,
+        "x"
+       ]
+      ],
+      "inversa": false
+     }
+    },
+    {
+     "enunciado": "Na tabela, a seta do x aponta para baixo. Mais pedreiros, menos dias. A seta dos pedreiros aponta:",
+     "resposta": "para cima",
+     "erradas": [
+      "para baixo"
+     ],
+     "figura": {
+      "tipo": "setas_r3",
+      "cab": [
+       "pedreiros",
+       "dias"
+      ],
+      "lin": [
+       [
+        2,
+        10
+       ],
+       [
+        4,
+        "x"
+       ]
+      ],
+      "inversa": true
+     }
+    },
+    {
+     "enunciado": "Se o número de pedreiros dobra, os dias da obra:",
+     "resposta": "cai pela metade",
+     "erradas": [
+      "dobra",
+      "fica igual",
+      "triplica"
+     ]
+    },
+    {
+     "enunciado": "Menos cadernos, menos dinheiro gasto. São grandezas:",
+     "resposta": "Diretas",
+     "erradas": [
+      "Inversas"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Se um pão custa 2, quanto custam 5?",
+   "fala_vencido": "Preço de um, preço de vários: você sabe! Siga.",
+   "questoes": [
+    {
+     "id": "m10A-treinador1-1",
+     "enunciado": "1 pão custa R$ 2. Quanto custam 5 pães?",
+     "resposta": "R$ 10",
+     "erradas": [
+      "R$ 3",
+      "R$ 2",
+      "R$ 1"
+     ]
+    },
+    {
+     "id": "m10A-treinador1-2",
+     "enunciado": "1 caneta custa R$ 3. Quanto custam 4 canetas?",
+     "resposta": "R$ 12",
+     "erradas": [
+      "R$ 4",
+      "R$ 3",
+      "R$ 2"
+     ]
+    },
+    {
+     "id": "m10A-treinador1-3",
+     "enunciado": "Um carro anda 60 km em 1 hora. Quantos km anda em 3 horas?",
+     "resposta": "180 km",
+     "erradas": [
+      "61 km",
+      "60 km",
+      "59 km"
+     ]
+    },
+    {
+     "id": "m10A-treinador1-4",
+     "enunciado": "Uma receita usa 2 ovos por bolo. Quantos ovos para 3 bolos?",
+     "resposta": "6 ovos",
+     "erradas": [
+      "5 ovos",
+      "1 ovos",
+      "7 ovos"
+     ]
+    },
+    {
+     "id": "m10A-treinador1-5",
+     "enunciado": "1 pacote tem 8 biscoitos. Quantos biscoitos há em 5 pacotes?",
+     "resposta": "40",
+     "erradas": [
+      "9",
+      "8",
+      "7"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Descubra o preço de um só!",
+   "fala_vencido": "Achou o valor de 1 direitinho! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m10A-treinador2-1",
+     "enunciado": "3 kg de arroz custam R$ 15. Quanto custa 1 kg?",
+     "resposta": "R$ 5",
+     "erradas": [
+      "R$ 18",
+      "R$ 45",
+      "R$ 12"
+     ]
+    },
+    {
+     "id": "m10A-treinador2-2",
+     "enunciado": "4 lápis custam R$ 8. Quanto custa 1 lápis?",
+     "resposta": "R$ 2",
+     "erradas": [
+      "R$ 12",
+      "R$ 4",
+      "R$ 3"
+     ]
+    },
+    {
+     "id": "m10A-treinador2-3",
+     "enunciado": "5 cadernos custam R$ 20. Quanto custa 1 caderno?",
+     "resposta": "R$ 4",
+     "erradas": [
+      "R$ 25",
+      "R$ 15",
+      "R$ 5"
+     ]
+    },
+    {
+     "id": "m10A-treinador2-4",
+     "enunciado": "6 balas custam R$ 3. Quanto custa 1 bala?",
+     "resposta": "R$ 0,50",
+     "erradas": [
+      "R$ 9,00",
+      "R$ 3,00",
+      "R$ 2,00"
+     ]
+    },
+    {
+     "id": "m10A-treinador2-5",
+     "enunciado": "10 figurinhas custam R$ 5. Quanto custa 1 figurinha?",
+     "resposta": "R$ 0,50",
+     "erradas": [
+      "R$ 5,00",
+      "R$ 2,00",
+      "R$ 1,50"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Minha receita cresce na proporção certa!",
+    "vitoria": "A massa cresceu no ponto! Leve a Insígnia do Pão!",
+    "derrota": "A receita desandou! Volte e tente de novo."
+   },
+   "questoes": [
+    {
+     "id": "m10A-lider-1",
+     "enunciado": "2 cadernos custam R$ 12. Quanto custam 4 cadernos?",
+     "resposta": "R$ 24",
+     "erradas": [
+      "R$ 14",
+      "R$ 10",
+      "R$ 25"
+     ]
+    },
+    {
+     "id": "m10A-lider-2",
+     "enunciado": "4 canetas custam R$ 8. Quanto custam 10 canetas?",
+     "resposta": "R$ 20",
+     "erradas": [
+      "R$ 12",
+      "R$ 32",
+      "R$ 4"
+     ]
+    },
+    {
+     "id": "m10A-lider-3",
+     "enunciado": "3 camisetas custam R$ 30. Quanto custam 6 camisetas?",
+     "resposta": "R$ 60",
+     "erradas": [
+      "R$ 33",
+      "R$ 90",
+      "R$ 27"
+     ]
+    },
+    {
+     "id": "m10A-lider-4",
+     "enunciado": "1 pessoa pinta um muro em 6 dias. Em quantos dias 2 pessoas pintam?",
+     "resposta": "3 dias",
+     "erradas": [
+      "7 dias",
+      "6 dias",
+      "5 dias"
+     ]
+    },
+    {
+     "id": "m10A-lider-5",
+     "enunciado": "2 litros de suco enchem 8 copos. Quantos copos 4 litros enchem?",
+     "resposta": "16 copos",
+     "erradas": [
+      "10 copos",
+      "6 copos",
+      "17 copos"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Proporções inversas e compostas!",
+   "fala_vencido": "Até a regra de três composta! Ouro para você.",
+   "questoes": [
+    {
+     "id": "m10A-revanche-1",
+     "enunciado": "2 pedreiros levam 6 dias para fazer um muro. Quantos dias levam 4 pedreiros?",
+     "resposta": "3 dias",
+     "erradas": [
+      "8 dias",
+      "12 dias",
+      "4 dias"
+     ]
+    },
+    {
+     "id": "m10A-revanche-2",
+     "enunciado": "5 kg de carne custam R$ 35. Quanto custam 8 kg?",
+     "resposta": "R$ 56",
+     "erradas": [
+      "R$ 40",
+      "R$ 175",
+      "R$ 30"
+     ]
+    },
+    {
+     "id": "m10A-revanche-3",
+     "enunciado": "2 máquinas fazem 100 peças em 2 horas. Quantas peças 4 máquinas fazem em 3 horas?",
+     "resposta": "300 peças",
+     "erradas": [
+      "102 peças",
+      "200 peças",
+      "98 peças"
+     ]
+    }
+   ]
+  }
+ }
+}

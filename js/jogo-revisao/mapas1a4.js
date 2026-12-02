@@ -278,7 +278,11 @@ const M4 = {
 };
 M4.B.revanche[1] = () => { const b = int(2, 8) * 2; const v = 2.5 * b; return Q(`2,5 × ${b}`, num(v), erradasNum(v, [v * 10, v + 2.5, 2 * b], { inteiro: false }), X(`2 × ${b} = ${2 * b} e 0,5 × ${b} = ${num(b / 2)}. Somando: ${num(v)}`)); };
 
-export const MAPAS_1_4 = { 1: M1, 2: M2, 3: M3, 4: M4 };
+// PROMPT-290: por bloco (o pacote da série diz em que ginásio cada bloco entra)
+export const MAPAS_1_4 = {
+  expressoes_ordem: M1.A, expressoes_parenteses: M1.B, mult_div_por_10: M2.A, medidas_conversao: M2.B,
+  negativos_somar: M3.A, negativos_multiplicar: M3.B, fracoes: M4.A, decimais_operacoes: M4.B,
+};
 
 // ===================== ⭐ GINÁSIO DIFÍCIL (PROMPT-230) =====================
 // A faixa difícil dos mesmos geradores: números maiores, decimais e negativos onde faz sentido e um passo a mais.
@@ -507,4 +511,7 @@ const M4D = {
     lider: [comparaDecD, compraDec, decVezes, decFracD, decDiv],
   },
 };
-export const DIFICIL_1_4 = { 1: M1D, 2: M2D, 3: M3D, 4: M4D };
+export const DIFICIL_1_4 = {
+  expressoes_ordem: M1D.A, expressoes_parenteses: M1D.B, mult_div_por_10: M2D.A, medidas_conversao: M2D.B,
+  negativos_somar: M3D.A, negativos_multiplicar: M3D.B, fracoes: M4D.A, decimais_operacoes: M4D.B,
+};

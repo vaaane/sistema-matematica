@@ -258,7 +258,11 @@ const M8 = {
   },
 };
 
-export const MAPAS_5_8 = { 5: M5, 6: M6, 7: M7, 8: M8 };
+// PROMPT-290: por bloco (o pacote da série diz em que ginásio cada bloco entra)
+export const MAPAS_5_8 = {
+  potencias: M5.A, raizes: M5.B, multiplos: M6.A, divisores: M6.B,
+  porcentagem_calcular: M7.A, porcentagem_conta: M7.B, valor_numerico: M8.A, termos_semelhantes: M8.B,
+};
 export { SN };
 
 // ===================== ⭐ GINÁSIO DIFÍCIL (PROMPT-230) =====================
@@ -513,4 +517,7 @@ const M8D = {
     lider: [distrib, simplXY, simplNeg, perimExpr, distrib],
   },
 };
-export const DIFICIL_5_8 = { 5: M5D, 6: M6D, 7: M7D, 8: M8D };
+export const DIFICIL_5_8 = {
+  potencias: M5D.A, raizes: M5D.B, multiplos: M6D.A, divisores: M6D.B,
+  porcentagem_calcular: M7D.A, porcentagem_conta: M7D.B, valor_numerico: M8D.A, termos_semelhantes: M8D.B,
+};

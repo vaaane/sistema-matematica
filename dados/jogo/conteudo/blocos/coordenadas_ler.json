@@ -1,0 +1,403 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco coordenadas_ler (em 2026: mapa 12, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "coordenadas_ler",
+ "conteudo": "Ler coordenadas",
+ "personagens": {
+  "treinador1": {
+   "fala": "O primeiro número é o x, o horizontal!",
+   "fala_vencido": "Primeiro o x! Você sabe ler o mapa. Pode passar.",
+   "questoes": [
+    {
+     "id": "m12A-treinador1-1",
+     "enunciado": "No ponto (3, 2), qual é o valor de x?",
+     "resposta": "3",
+     "erradas": [
+      "5",
+      "6",
+      "1"
+     ],
+     "plano": {
+      "ponto": [
+       3,
+       2
+      ],
+      "mostra": "eixo_x"
+     }
+    },
+    {
+     "id": "m12A-treinador1-2",
+     "enunciado": "No ponto (5, 1), qual é o valor de x?",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "4",
+      "10"
+     ],
+     "plano": {
+      "ponto": [
+       5,
+       1
+      ],
+      "mostra": "eixo_x"
+     }
+    },
+    {
+     "id": "m12A-treinador1-3",
+     "enunciado": "No ponto (0, 4), qual é o valor de x?",
+     "resposta": "0",
+     "erradas": [
+      "4",
+      "1",
+      "2"
+     ],
+     "plano": {
+      "ponto": [
+       0,
+       4
+      ],
+      "mostra": "eixo_x"
+     }
+    },
+    {
+     "id": "m12A-treinador1-4",
+     "enunciado": "No ponto (7, 7), qual é o valor de x?",
+     "resposta": "7",
+     "erradas": [
+      "14",
+      "49",
+      "0"
+     ],
+     "plano": {
+      "ponto": [
+       7,
+       7
+      ],
+      "mostra": "eixo_x"
+     }
+    },
+    {
+     "id": "m12A-treinador1-5",
+     "enunciado": "No ponto (2, 9), qual é o valor de x?",
+     "resposta": "2",
+     "erradas": [
+      "11",
+      "18",
+      "7"
+     ],
+     "plano": {
+      "ponto": [
+       2,
+       9
+      ],
+      "mostra": "eixo_x"
+     }
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "O segundo número é o y, o vertical!",
+   "fala_vencido": "Agora o y também! Siga, marujo.",
+   "questoes": [
+    {
+     "id": "m12A-treinador2-1",
+     "enunciado": "No ponto (5, 1), qual é o valor de y?",
+     "resposta": "1",
+     "erradas": [
+      "6",
+      "5",
+      "4"
+     ],
+     "plano": {
+      "ponto": [
+       5,
+       1
+      ],
+      "mostra": "eixo_y"
+     }
+    },
+    {
+     "id": "m12A-treinador2-2",
+     "enunciado": "No ponto (3, 2), qual é o valor de y?",
+     "resposta": "2",
+     "erradas": [
+      "5",
+      "6",
+      "1"
+     ],
+     "plano": {
+      "ponto": [
+       3,
+       2
+      ],
+      "mostra": "eixo_y"
+     }
+    },
+    {
+     "id": "m12A-treinador2-3",
+     "enunciado": "No ponto (4, 0), qual é o valor de y?",
+     "resposta": "0",
+     "erradas": [
+      "4",
+      "1",
+      "2"
+     ],
+     "plano": {
+      "ponto": [
+       4,
+       0
+      ],
+      "mostra": "eixo_y"
+     }
+    },
+    {
+     "id": "m12A-treinador2-4",
+     "enunciado": "No ponto (1, 6), qual é o valor de y?",
+     "resposta": "6",
+     "erradas": [
+      "7",
+      "5",
+      "12"
+     ],
+     "plano": {
+      "ponto": [
+       1,
+       6
+      ],
+      "mostra": "eixo_y"
+     }
+    },
+    {
+     "id": "m12A-treinador2-5",
+     "enunciado": "No ponto (8, 3), qual é o valor de y?",
+     "resposta": "3",
+     "erradas": [
+      "11",
+      "24",
+      "5"
+     ],
+     "plano": {
+      "ponto": [
+       8,
+       3
+      ],
+      "mostra": "eixo_y"
+     }
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Origem e eixos: onde fica cada ponto?",
+   "fala_vencido": "Origem e eixos encontrados! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m12A-treinador3-1",
+     "enunciado": "Qual ponto é a origem?",
+     "resposta": "(0, 0)",
+     "erradas": [
+      "(1, 1)",
+      "(0, 1)",
+      "(1, 0)"
+     ],
+     "plano": {
+      "mostra": "origem"
+     }
+    },
+    {
+     "id": "m12A-treinador3-2",
+     "enunciado": "O ponto (4, 0) fica sobre qual eixo?",
+     "resposta": "Eixo x",
+     "erradas": [
+      "Eixo y"
+     ],
+     "plano": {
+      "ponto": [
+       4,
+       0
+      ],
+      "mostra": "eixos"
+     }
+    },
+    {
+     "id": "m12A-treinador3-3",
+     "enunciado": "O ponto (0, 3) fica sobre qual eixo?",
+     "resposta": "Eixo y",
+     "erradas": [
+      "Eixo x"
+     ],
+     "plano": {
+      "ponto": [
+       0,
+       3
+      ],
+      "mostra": "eixos"
+     }
+    },
+    {
+     "id": "m12A-treinador3-4",
+     "enunciado": "O ponto (0, −2) fica sobre qual eixo?",
+     "resposta": "Eixo y",
+     "erradas": [
+      "Eixo x"
+     ],
+     "plano": {
+      "ponto": [
+       0,
+       -2
+      ],
+      "mostra": "eixos"
+     }
+    },
+    {
+     "id": "m12A-treinador3-5",
+     "enunciado": "O ponto (−5, 0) fica sobre qual eixo?",
+     "resposta": "Eixo x",
+     "erradas": [
+      "Eixo y"
+     ],
+     "plano": {
+      "ponto": [
+       -5,
+       0
+      ],
+      "mostra": "eixos"
+     }
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "O tesouro está marcado em coordenadas! Leia certinho!",
+    "vitoria": "Tesouro encontrado! Leve a Insígnia do Baú!",
+    "derrota": "Cavou no lugar errado! Tente de novo."
+   },
+   "questoes": [
+    {
+     "id": "m12A-lider-1",
+     "enunciado": "Qual ponto tem x = 2 e y = 6?",
+     "resposta": "(2, 6)",
+     "erradas": [
+      "(6, 2)"
+     ],
+     "plano": {
+      "mostra": "resposta"
+     }
+    },
+    {
+     "id": "m12A-lider-2",
+     "enunciado": "Qual ponto fica mais à direita?",
+     "resposta": "(6, 2)",
+     "erradas": [
+      "(1, 4)"
+     ],
+     "plano": {
+      "opcoes": true,
+      "mostra": "resposta"
+     }
+    },
+    {
+     "id": "m12A-lider-3",
+     "enunciado": "Qual ponto fica mais acima?",
+     "resposta": "(2, 5)",
+     "erradas": [
+      "(3, 1)"
+     ],
+     "plano": {
+      "opcoes": true,
+      "mostra": "resposta"
+     }
+    },
+    {
+     "id": "m12A-lider-4",
+     "enunciado": "No ponto (−3, 4), qual é o valor de x?",
+     "resposta": "−3",
+     "erradas": [
+      "1",
+      "−12",
+      "7"
+     ],
+     "plano": {
+      "ponto": [
+       -3,
+       4
+      ],
+      "mostra": "eixo_x"
+     }
+    },
+    {
+     "id": "m12A-lider-5",
+     "enunciado": "No ponto (2, −5), qual é o valor de y?",
+     "resposta": "−5",
+     "erradas": [
+      "−3",
+      "−10",
+      "7"
+     ],
+     "plano": {
+      "ponto": [
+       2,
+       -5
+      ],
+      "mostra": "eixo_y"
+     }
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Quadrantes do mapa do tesouro!",
+   "fala_vencido": "Os quatro quadrantes são seus! Tesouro dourado.",
+   "questoes": [
+    {
+     "id": "m12A-revanche-1",
+     "enunciado": "Em qual quadrante fica o ponto (−2, 3)?",
+     "resposta": "2º quadrante",
+     "erradas": [
+      "1º quadrante",
+      "3º quadrante",
+      "4º quadrante"
+     ],
+     "plano": {
+      "ponto": [
+       -2,
+       3
+      ],
+      "mostra": "quadrantes"
+     }
+    },
+    {
+     "id": "m12A-revanche-2",
+     "enunciado": "Em qual quadrante fica o ponto (−4, −1)?",
+     "resposta": "3º quadrante",
+     "erradas": [
+      "1º quadrante",
+      "2º quadrante",
+      "4º quadrante"
+     ],
+     "plano": {
+      "ponto": [
+       -4,
+       -1
+      ],
+      "mostra": "quadrantes"
+     }
+    },
+    {
+     "id": "m12A-revanche-3",
+     "enunciado": "Em qual quadrante fica o ponto (5, −2)?",
+     "resposta": "4º quadrante",
+     "erradas": [
+      "1º quadrante",
+      "2º quadrante",
+      "3º quadrante"
+     ],
+     "plano": {
+      "ponto": [
+       5,
+       -2
+      ],
+      "mostra": "quadrantes"
+     }
+    }
+   ]
+  }
+ }
+}

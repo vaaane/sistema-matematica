@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco porcentagem_calcular (em 2026: mapa 7, ginásio A). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "porcentagem_calcular",
+ "conteudo": "Porcentagem: calcular",
+ "personagens": {
+  "treinador1": {
+   "fala": "50% é a metade e 10% é dividir por 10!",
+   "fala_vencido": "Metade e décima parte, fácil para você! Pode passar.",
+   "questoes": [
+    {
+     "id": "m7A-treinador1-1",
+     "enunciado": "Quanto é 50% de 40?",
+     "resposta": "20",
+     "erradas": [
+      "200",
+      "40",
+      "10"
+     ]
+    },
+    {
+     "id": "m7A-treinador1-2",
+     "enunciado": "Quanto é 50% de 100?",
+     "resposta": "50",
+     "erradas": [
+      "500",
+      "100",
+      "25"
+     ]
+    },
+    {
+     "id": "m7A-treinador1-3",
+     "enunciado": "Quanto é 10% de 80?",
+     "resposta": "8",
+     "erradas": [
+      "80",
+      "16",
+      "4"
+     ]
+    },
+    {
+     "id": "m7A-treinador1-4",
+     "enunciado": "Quanto é 10% de 200?",
+     "resposta": "20",
+     "erradas": [
+      "200",
+      "40",
+      "10"
+     ]
+    },
+    {
+     "id": "m7A-treinador1-5",
+     "enunciado": "Quanto é 10% de 50?",
+     "resposta": "5",
+     "erradas": [
+      "50",
+      "10",
+      "2,5"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "25% é um quarto!",
+   "fala_vencido": "25%, 20%, 1%... você calcula de cabeça! Siga.",
+   "questoes": [
+    {
+     "id": "m7A-treinador2-1",
+     "enunciado": "Quanto é 25% de 100?",
+     "resposta": "25",
+     "erradas": [
+      "250",
+      "50",
+      "12,5"
+     ]
+    },
+    {
+     "id": "m7A-treinador2-2",
+     "enunciado": "Quanto é 25% de 40?",
+     "resposta": "10",
+     "erradas": [
+      "100",
+      "20",
+      "5"
+     ]
+    },
+    {
+     "id": "m7A-treinador2-3",
+     "enunciado": "Quanto é 100% de 35?",
+     "resposta": "35",
+     "erradas": [
+      "350",
+      "70",
+      "17,5"
+     ]
+    },
+    {
+     "id": "m7A-treinador2-4",
+     "enunciado": "Quanto é 20% de 50?",
+     "resposta": "10",
+     "erradas": [
+      "100",
+      "20",
+      "5"
+     ]
+    },
+    {
+     "id": "m7A-treinador2-5",
+     "enunciado": "Quanto é 1% de 300?",
+     "resposta": "3",
+     "erradas": [
+      "30",
+      "6",
+      "1,5"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Porcentagem também é fração!",
+   "fala_vencido": "Porcentagem e fração, você troca fácil! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m7A-treinador3-1",
+     "enunciado": "50% é igual a qual fração?",
+     "resposta": "1/2",
+     "erradas": [
+      "1/4",
+      "1/5",
+      "1/50"
+     ]
+    },
+    {
+     "id": "m7A-treinador3-2",
+     "enunciado": "1/4 é igual a quantos por cento?",
+     "resposta": "25%",
+     "erradas": [
+      "250%",
+      "50%",
+      "12,5%"
+     ]
+    },
+    {
+     "id": "m7A-treinador3-3",
+     "enunciado": "1/10 é igual a quantos por cento?",
+     "resposta": "10%",
+     "erradas": [
+      "100%",
+      "20%",
+      "5%"
+     ]
+    },
+    {
+     "id": "m7A-treinador3-4",
+     "enunciado": "100% de algo significa:",
+     "resposta": "o todo",
+     "erradas": [
+      "a metade",
+      "nada",
+      "o dobro"
+     ]
+    },
+    {
+     "id": "m7A-treinador3-5",
+     "enunciado": "3/4 é igual a quantos por cento?",
+     "resposta": "75%",
+     "erradas": [
+      "750%",
+      "150%",
+      "37,5%"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Liquidação! Mas só compra quem sabe calcular o desconto.",
+    "vitoria": "Compras perfeitas! Leve a Insígnia da Etiqueta!",
+    "derrota": "Pagou caro demais! Volte e confira o desconto."
+   },
+   "questoes": [
+    {
+     "id": "m7A-lider-1",
+     "enunciado": "Uma camiseta de R$ 50 tem 10% de desconto. Quanto é o desconto?",
+     "resposta": "R$ 5",
+     "erradas": [
+      "R$ 50",
+      "R$ 10",
+      "R$ 2,50"
+     ]
+    },
+    {
+     "id": "m7A-lider-2",
+     "enunciado": "Quanto é 50% de 60?",
+     "resposta": "30",
+     "erradas": [
+      "300",
+      "60",
+      "15"
+     ]
+    },
+    {
+     "id": "m7A-lider-3",
+     "enunciado": "Numa turma de 20 alunos, 50% são meninas. Quantas meninas?",
+     "resposta": "10",
+     "erradas": [
+      "100",
+      "20",
+      "5"
+     ]
+    },
+    {
+     "id": "m7A-lider-4",
+     "enunciado": "Quanto é 10% de 120?",
+     "resposta": "12",
+     "erradas": [
+      "120",
+      "24",
+      "6"
+     ]
+    },
+    {
+     "id": "m7A-lider-5",
+     "enunciado": "Quanto é 25% de 200?",
+     "resposta": "50",
+     "erradas": [
+      "500",
+      "100",
+      "25"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Preço final com desconto. Calcula?",
+   "fala_vencido": "Desconto calculado sem errar! A insígnia ficou dourada.",
+   "questoes": [
+    {
+     "id": "m7A-revanche-1",
+     "enunciado": "Um tênis de R$ 80 tem 25% de desconto. Qual o preço final?",
+     "resposta": "R$ 60",
+     "erradas": [
+      "R$ 600",
+      "R$ 120",
+      "R$ 30"
+     ]
+    },
+    {
+     "id": "m7A-revanche-2",
+     "enunciado": "Quanto é 20% de 150?",
+     "resposta": "30",
+     "erradas": [
+      "300",
+      "60",
+      "15"
+     ]
+    },
+    {
+     "id": "m7A-revanche-3",
+     "enunciado": "Numa turma de 40 alunos, 10 faltaram. Qual porcentagem faltou?",
+     "resposta": "25%",
+     "erradas": [
+      "250%",
+      "50%",
+      "12,5%"
+     ]
+    }
+   ]
+  }
+ }
+}

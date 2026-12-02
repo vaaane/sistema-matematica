@@ -347,6 +347,7 @@ import { ref, get, set, update, query, orderByChild, equalTo } from "https://www
 import { ALUNOS_POR_TURMA, ALUNOS_TESTE } from "/js/constants.js";
 import { notaJogoRevisao, formatarNota, TOTAL_INSIGNIAS } from "/js/jogo-revisao/nota.js";
 import { gerarUma, assuntoDe } from "/js/jogo-revisao/geradores.js";
+import { montarMapa } from "/js/jogo-revisao/pacote.js";   // 📦 PROMPT-290: o lugar (questoes/mapaN.json) + o texto do bloco do pacote
 import { NOME_PET } from "/js/jogo-revisao/pets.js";
 import { semanaPesca } from "/js/jogo-revisao/pesca.js";
 import { definirLoja } from "/js/jogo-revisao/loja.js";
@@ -357,7 +358,7 @@ if (!requireProfessor()) throw new Error("sem sessão de professor");
 renderSidebarProfessor("sidebar", "jogo_revisao");
 
 const TURMAS = ["8D", "8E", "8F", "8G", "8H"];
-const NUM_MAPAS = 13;
+let NUM_MAPAS = 13;   // 📦 PROMPT-290: vem de mapas.json (mapa1, mapa2… em sequência), lido em carregarJson
 const PERS = ["treinador1", "treinador2", "treinador3", "lider", "revanche"];
 const NOME_PERS = { treinador1: "Treinador 1", treinador2: "Treinador 2", treinador3: "Treinador 3", lider: "Líder", revanche: "Revanche" };
 const RE_ID = /^m(\d+)([AB])-(treinador[123]|lider|revanche)-(\d+)$/;
@@ -389,8 +390,10 @@ sel.innerHTML = TURMAS.map(t => `<option value="${t}">${t}</option>`).join("");
 try { const t = localStorage.getItem("p_jr_turma"); if (TURMAS.includes(t)) sel.value = t; } catch (_) {}
 
 async function carregarJson() {
+  try { const M = await fetch("/dados/jogo/mapas.json").then(r => r.json()); let n = 0; while (M?.mapas?.[`mapa${n + 1}`]) n++; if (n) NUM_MAPAS = n; }
+  catch (e) { console.warn("[p-jogo-revisao] mapas.json", e); }
   const qs = await Promise.all(Array.from({ length: NUM_MAPAS }, (_, i) => fetch(`/dados/jogo/questoes/mapa${i + 1}.json`).then(r => r.json())));
-  qs.forEach(q => { Q[q.mapa] = q; });
+  (await Promise.all(qs.map(montarMapa))).forEach(q => { Q[q.mapa] = q; });
   try { TIPOS_BT = (await fetch("/dados/jogo/batalhas.json").then(r => r.json())).tipos_contas || {}; } catch (e) { console.warn("[p-jogo-revisao] batalhas.json", e); }
   try { PROG = await fetch("/dados/jogo/programe-o-pet.json").then(r => r.json()); } catch (e) { console.warn("[p-jogo-revisao] programe-o-pet.json", e); }
   try { MARCOS = ((await fetch("/dados/jogo/painel.json").then(r => r.json())).marcos || []).filter(m => /^\d{4}-\d{2}-\d{2}$/.test(m?.data || "")).sort((a, b) => b.data.localeCompare(a.data)); }

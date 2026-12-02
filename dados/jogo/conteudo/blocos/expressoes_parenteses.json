@@ -1,0 +1,270 @@
+{
+ "_nota": "PROMPT-290: conteúdo do bloco expressoes_parenteses (em 2026: mapa 1, ginásio B). Texto que fala do assunto; o lugar (nome, insígnia, interior, sprites) fica em questoes/mapaN.json.",
+ "id": "expressoes_parenteses",
+ "conteudo": "Expressões com parênteses e problemas",
+ "personagens": {
+  "treinador1": {
+   "fala": "Parênteses primeiro! Essa é a lei da cidade.",
+   "fala_vencido": "Parênteses primeiro, sempre! Você aprendeu.",
+   "questoes": [
+    {
+     "id": "m1B-treinador1-1",
+     "enunciado": "(5 + 3) × 2",
+     "resposta": "16",
+     "erradas": [
+      "17",
+      "15",
+      "18"
+     ]
+    },
+    {
+     "id": "m1B-treinador1-2",
+     "enunciado": "10 − (4 + 2)",
+     "resposta": "4",
+     "erradas": [
+      "8",
+      "5",
+      "3"
+     ]
+    },
+    {
+     "id": "m1B-treinador1-3",
+     "enunciado": "4 × (6 − 1)",
+     "resposta": "20",
+     "erradas": [
+      "23",
+      "21",
+      "19"
+     ]
+    },
+    {
+     "id": "m1B-treinador1-4",
+     "enunciado": "(12 − 2) ÷ 5",
+     "resposta": "2",
+     "erradas": [
+      "3",
+      "1",
+      "4"
+     ]
+    },
+    {
+     "id": "m1B-treinador1-5",
+     "enunciado": "(3 + 7) × 3",
+     "resposta": "30",
+     "erradas": [
+      "31",
+      "29",
+      "32"
+     ]
+    }
+   ]
+  },
+  "treinador2": {
+   "fala": "Colchetes por fora, parênteses por dentro. Resolva de dentro para fora!",
+   "fala_vencido": "Colchetes e chaves resolvidos de dentro para fora. Siga!",
+   "questoes": [
+    {
+     "id": "m1B-treinador2-1",
+     "enunciado": "[10 − (2 + 3)] × 2",
+     "resposta": "10",
+     "erradas": [
+      "22",
+      "11",
+      "9"
+     ]
+    },
+    {
+     "id": "m1B-treinador2-2",
+     "enunciado": "[20 − (3 + 5)] ÷ 4",
+     "resposta": "3",
+     "erradas": [
+      "4",
+      "2",
+      "5"
+     ]
+    },
+    {
+     "id": "m1B-treinador2-3",
+     "enunciado": "2 × [5 + (6 − 4)]",
+     "resposta": "14",
+     "erradas": [
+      "12",
+      "15",
+      "13"
+     ]
+    },
+    {
+     "id": "m1B-treinador2-4",
+     "enunciado": "[(8 + 2) × 3] − 5",
+     "resposta": "25",
+     "erradas": [
+      "26",
+      "24",
+      "27"
+     ]
+    },
+    {
+     "id": "m1B-treinador2-5",
+     "enunciado": "[18 ÷ (4 + 2)] + 7",
+     "resposta": "10",
+     "erradas": [
+      "11",
+      "9",
+      "12"
+     ]
+    }
+   ]
+  },
+  "treinador3": {
+   "fala": "Os moradores trouxeram problemas de compras. Me ajuda?",
+   "fala_vencido": "Fez as compras sem errar o troco! Agora, o desafio final do ginásio!",
+   "questoes": [
+    {
+     "id": "m1B-treinador3-1",
+     "enunciado": "Comprei 3 picolés de R$ 2 e 1 suco de R$ 5. Quanto gastei?",
+     "resposta": "R$ 11",
+     "erradas": [
+      "R$ 3",
+      "R$ 12",
+      "R$ 10"
+     ]
+    },
+    {
+     "id": "m1B-treinador3-2",
+     "enunciado": "Tinha R$ 20 e comprei 2 cadernos de R$ 6. Quanto sobrou?",
+     "resposta": "R$ 8",
+     "erradas": [
+      "R$ 9",
+      "R$ 7",
+      "R$ 10"
+     ]
+    },
+    {
+     "id": "m1B-treinador3-3",
+     "enunciado": "São 4 caixas com 6 lápis cada e mais 3 lápis soltos. Quantos lápis ao todo?",
+     "resposta": "27",
+     "erradas": [
+      "28",
+      "26",
+      "29"
+     ]
+    },
+    {
+     "id": "m1B-treinador3-4",
+     "enunciado": "30 balas foram divididas entre 5 amigos e cada um ganhou mais 2. Com quantas cada um ficou?",
+     "resposta": "8",
+     "erradas": [
+      "15",
+      "9",
+      "7"
+     ]
+    },
+    {
+     "id": "m1B-treinador3-5",
+     "enunciado": "Comprei 2 pacotes de R$ 4 e paguei com R$ 10. Qual o troco?",
+     "resposta": "R$ 2",
+     "erradas": [
+      "R$ 3",
+      "R$ 1",
+      "R$ 4"
+     ]
+    }
+   ]
+  },
+  "lider": {
+   "falas": {
+    "abertura": "Sou o prefeito da Vila Inicial. Só passa quem resolve as contas da cidade!",
+    "vitoria": "Parabéns! A cidade está em boas mãos. Tome a Insígnia do Sino!",
+    "derrota": "Os parênteses te pegaram. Treine um pouco e volte!"
+   },
+   "questoes": [
+    {
+     "id": "m1B-lider-1",
+     "enunciado": "(6 + 4) × 2 − 5",
+     "resposta": "15",
+     "erradas": [
+      "16",
+      "14",
+      "17"
+     ]
+    },
+    {
+     "id": "m1B-lider-2",
+     "enunciado": "3 × (8 − 5) + 4",
+     "resposta": "13",
+     "erradas": [
+      "23",
+      "14",
+      "12"
+     ]
+    },
+    {
+     "id": "m1B-lider-3",
+     "enunciado": "[12 − (2 × 3)] ÷ 2",
+     "resposta": "3",
+     "erradas": [
+      "15",
+      "4",
+      "2"
+     ]
+    },
+    {
+     "id": "m1B-lider-4",
+     "enunciado": "Ganhei R$ 5 por dia durante 4 dias e gastei R$ 7. Quanto tenho?",
+     "resposta": "R$ 13",
+     "erradas": [
+      "R$ 14",
+      "R$ 12",
+      "R$ 15"
+     ]
+    },
+    {
+     "id": "m1B-lider-5",
+     "enunciado": "40 ÷ (3 + 5) × 2",
+     "resposta": "10",
+     "erradas": [
+      "11",
+      "9",
+      "12"
+     ]
+    }
+   ]
+  },
+  "revanche": {
+   "fala": "Vamos ver se você aguenta chaves, colchetes e parênteses juntos!",
+   "fala_vencido": "Até as chaves se abriram para você! Insígnia dourada merecida.",
+   "questoes": [
+    {
+     "id": "m1B-revanche-1",
+     "enunciado": "2 × [10 − (6 − 2)] + 5",
+     "resposta": "17",
+     "erradas": [
+      "18",
+      "16",
+      "19"
+     ]
+    },
+    {
+     "id": "m1B-revanche-2",
+     "enunciado": "{30 − [4 × (2 + 3)]} ÷ 2",
+     "resposta": "5",
+     "erradas": [
+      "6",
+      "4",
+      "7"
+     ]
+    },
+    {
+     "id": "m1B-revanche-3",
+     "enunciado": "3 adultos compraram ingressos de R$ 12 cada e ganharam R$ 5 de desconto no total. Quanto pagaram?",
+     "resposta": "R$ 31",
+     "erradas": [
+      "R$ 32",
+      "R$ 30",
+      "R$ 33"
+     ]
+    }
+   ]
+  }
+ }
+}

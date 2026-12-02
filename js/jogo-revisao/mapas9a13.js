@@ -539,7 +539,11 @@ const M13 = {
   B: 'tabelas',
 };
 
-export const MAPAS_9_13 = { 9: M9, 10: M10, 11: M11, 12: M12, 13: M13 };
+// PROMPT-290: por bloco (o pacote da série diz em que ginásio cada bloco entra)
+export const MAPAS_9_13 = {
+  equacoes_resolver: M9.A, equacoes_montar: M9.B, regra_de_tres_calcular: M10.A, regra_de_tres_conta: M10.B,
+  perimetro: M11.A, area: M11.B, coordenadas_ler: M12.A, coordenadas_andar: M12.B, media_moda_mediana: M13.A, tabelas: M13.B,
+};
 
 // ===================== ⭐ GINÁSIO DIFÍCIL (PROMPT-230) =====================
 // Faixa difícil (ver mapas1a4.js). Mapa 9: x dos dois lados, parênteses, decimais e respostas negativas; montar a equação
@@ -873,4 +877,7 @@ const M13D = {
     lider: [mediaPeso, notaFaltaD, mediana8, novaMedia, mediaMenosMediana],
   },
 };
-export const DIFICIL_9_13 = { 9: M9D, 10: M10D, 11: M11D, 12: M12D, 13: M13D };
+export const DIFICIL_9_13 = {
+  equacoes_resolver: M9D.A, equacoes_montar: M9D.B, regra_de_tres_calcular: M10D.A, regra_de_tres_conta: M10D.B,
+  perimetro: M11D.A, area: M11D.B, coordenadas_ler: M12D.A, coordenadas_andar: M12D.B, media_moda_mediana: M13D.A,
+};
