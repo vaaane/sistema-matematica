@@ -556,7 +556,8 @@ async function carregarEstado() {
     estado.programe = v.programe && typeof v.programe === 'object' ? { ...v.programe, fases: { ...(v.programe.fases || {}) } } : { fases: {} };   // PROMPT-50
     estado.mestre = v.mestre?.data ? { data: v.mestre.data } : null;   // Mestre da Revisão: as 26 insígnias (PROMPT-57)
     estado.lenda = v.lenda?.data ? { data: v.lenda.data } : null;      // Lenda da Revisão: as 26 douradas
-    estado.torreAbertaVista = !!v.torre_aberta_vista;   // 🏆 PROMPT-267: a cena da porta da torre abrindo já foi vista
+    estado.torreAbertaVista = !!v.torre_aberta_vista;
+    estado.regiao2 = v.regiao2?.data ? { data: v.regiao2.data } : null;   // 🌀 PROMPT-292: atravessou o portal dourado (Região 2 liberada)   // 🏆 PROMPT-267: a cena da porta da torre abrindo já foi vista
     estado.letraGrande = !!v.preferencias?.letra_grande;   // Aa Letra grande (PROMPT-49), salva por aluno
     aplicarLetra();
     estado.missoes = v.missoes_dia && typeof v.missoes_dia === 'object' ? v.missoes_dia : null;
@@ -5183,7 +5184,7 @@ function desenharOnlineGeral() {
   $('selo-online').hidden = !onlineAtivo();
   $('selo-online').innerHTML = `🟢 ${Number(total) || 0}<span class="jr-on-txt"> online</span>`;
   for (const [n, lista] of Object.entries(por)) {
-    const reg = D.geral.regioes.find(r => r.mapa === Number(n));
+    const reg = marcadorDoMapa(n);   // 🌀 só os mapas da região que está na tela
     if (!reg) continue;
     const b = document.createElement('button');
     b.className = 'jr-marc-online';
@@ -5202,7 +5203,7 @@ function abrirListaOnline(n) {
   const lista = onlinePorMapa()[n] || [];
   $('online-lista').dataset.modo = 'regiao';
   $('online-abas').hidden = $('online-busca').hidden = $('amigos-busca').hidden = true;
-  const reg = D.geral.regioes.find(r => r.mapa === n);
+  const reg = marcadorDoMapa(n);
   $('online-titulo').textContent = `${n}. ${reg?.nome || ''}`;
   $('online-itens').innerHTML = lista.map(r => `
     <li><span class="jr-rosto${r.local === 'ginasio' ? ' no-ginasio' : ''}">${rostoPet(petAtual(r.pet), r.pet_tinta, r.pet_forma)}</span>
@@ -6511,8 +6512,38 @@ function abrirMapaGeral() {
   if (onlineAtivo()) ouvirGeral();
   mostrarTela('tela-geral');
   dimensionarGeral();
+  if (regiaoGeral === 2 && !regiao2Liberada()) regiaoGeral = 1;
   desenharMarcadores();
   centralizarGeral();
+  if (!G2) carregarGeral2().then(() => { if (regiaoGeral === 2 && !$('tela-geral').hidden) { desenharMarcadores(); centralizarGeral(); } });   // 🌀 PROMPT-292
+}
+
+// 🌀 PROMPT-292: os marcadores da região que o mapa geral mostra, em pixels de W × H (mapa_geral_2.json: frações 0–1)
+function marcadoresGeral() {
+  if (regiaoGeral !== 2) return D.geral.regioes;
+  return Object.entries(G2?.marcadores || {}).map(([k, m]) => ({ mapa: Number(k), nome: m.nome || `Mapa ${k}`, x: m.x * W, y: m.y * H }))
+    .sort((a, b) => a.mapa - b.mapa);
+}
+const marcadorDoMapa = (n) => marcadoresGeral().find(r => r.mapa === Number(n));
+function pintarAbasRegiao() {
+  const livre = regiao2Liberada();
+  for (const b of $('geral-regioes').querySelectorAll('[data-regiao]')) {
+    const r = Number(b.dataset.regiao), trancada = r === 2 && !livre;
+    b.classList.toggle('on', r === regiaoGeral);
+    b.classList.toggle('trancada', trancada);
+    b.setAttribute('aria-selected', String(r === regiaoGeral));
+    b.textContent = `${trancada ? '🔒 ' : ''}Região ${r}`;
+    b.title = r === 2 ? 'Terras Selvagens' : '';
+  }
+}
+function trocarRegiaoGeral(r) {
+  if (r === regiaoGeral) return;
+  if (r === 2 && !regiao2Liberada()) { tocar('clique'); avisoTopo('🔒 A Região 2 abre quando você atravessar o portal dourado do mapa 13.'); return; }
+  tocar('clique');
+  regiaoGeral = r;
+  desenharMarcadores();
+  centralizarGeral();
+  if (r === 2 && !G2) carregarGeral2().then(() => { if (regiaoGeral === 2) { desenharMarcadores(); centralizarGeral(); } });
 }
 
 function dimensionarGeral() {
@@ -6529,8 +6560,9 @@ function centralizarGeral() {
   // Centraliza no mapa disponível mais avançado
   const sc = $('geral-scroll');
   const prox = proximoGinasio();
-  const alvo = prox ? Number(prox.replace('mapa', '').split('-')[0]) : 1;   // mapa do próximo ginásio
-  const r = D.geral.regioes.find(r => r.mapa === alvo);
+  let alvo = prox ? Number(prox.replace('mapa', '').split('-')[0]) : 1;   // mapa do próximo ginásio
+  if (regiaoDe(alvo) !== regiaoGeral) alvo = REGIOES[regiaoGeral].de;   // 🌀 a outra região: o 1º mapa dela
+  const r = marcadorDoMapa(alvo);
   if (!r) return;
   const pw = $('geral-palco').clientWidth, ph = $('geral-palco').clientHeight;
   sc.scrollLeft = r.x / W * pw - sc.clientWidth / 2;
@@ -6539,9 +6571,14 @@ function centralizarGeral() {
 
 function desenharMarcadores() {
   const cont = $('geral-marcadores');
-  cont.innerHTML = D.geral.regioes.map(r => {
+  const r2 = regiaoGeral === 2, img = r2 ? `${IMG}/mapas/${G2?.imagem || 'mapa_geral_2.webp'}` : `${IMG}/mapa-geral/mapa-geral.webp`;   // 🌀 PROMPT-292
+  if (!$('geral-img').src.endsWith(img)) $('geral-img').src = img;
+  pintarAbasRegiao();
+  cont.innerHTML = marcadoresGeral().map(r => {
     const n = r.mapa;
-    const est = mapaConcluido(n) ? 'concluido' : 'disponivel';   // todos os mapas abertos
+    if (!mapaPronto(n)) return `<button class="jr-marcador bloqueado jr-marc-embreve" data-mapa="${n}" data-embreve="1" style="left:${r.x / W * 100}%;top:${r.y / H * 100}%"
+              aria-label="Mapa ${n}: ${esc(r.nome)} (em breve)"><span class="jr-marc-num">${n}</span><span class="jr-marc-nome">${esc(r.nome)} · Em breve</span></button>`;   // 🌀 sem trilha
+    const est = estado.ginasios[chaveGinasio(n, 'A')] && mapaConcluido(n) ? 'concluido' : 'disponivel';   // todos os mapas abertos
     const ins = est === 'concluido'
       ? `<span class="jr-marc-ins">${['A', 'B'].map(G => {
           const g = estado.ginasios[chaveGinasio(n, G)];
@@ -6552,7 +6589,7 @@ function desenharMarcadores() {
               <span class="jr-marc-num">${est === 'bloqueado' ? '🔒' : n}</span>
               <span class="jr-marc-nome">${esc(r.nome)}</span>${ins}
             </button>`;
-  }).join('') + trofeuHtml() + (pracaPronta() && cfgPraca().geral ? (() => { const g = cfgPraca().geral;
+  }).join('') + (r2 ? '' : trofeuHtml()) + (!r2 && pracaPronta() && cfgPraca().geral ? (() => { const g = cfgPraca().geral;
     return `<button class="jr-marcador jr-marc-praca disponivel" data-praca="1" style="left:${g.x / W * 100}%;top:${g.y / H * 100}%" aria-label="Praça do Encontro">
       <span class="jr-marc-num">🏛️</span><span class="jr-marc-nome">Praça</span><span class="jr-praca-online"></span></button>`; })() : '');
   desenharOnlineGeral();
@@ -6561,6 +6598,7 @@ function desenharMarcadores() {
 // Arrastar com o mouse (no toque o rolamento nativo já resolve)
 function ligarArrasteGeral() {
   const sc = $('geral-scroll');
+  $('geral-regioes').addEventListener('click', (e) => { const b = e.target.closest('[data-regiao]'); if (b) trocarRegiaoGeral(Number(b.dataset.regiao)); });   // 🌀 PROMPT-292
   let arr = null;
   sc.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -6584,6 +6622,7 @@ function ligarArrasteGeral() {
     if (b.dataset.praca) { abrirPraca(); return; }
     if (b.dataset.trofeu) { tocarTrofeu(); return; }
     const n = Number(b.dataset.mapa);
+    if (b.dataset.embreve) { tocar('clique'); avisoTopo(`🔒 ${nomeDoMapa(n)}: em breve!`); return; }   // 🌀 PROMPT-292
     tocar('porta');
     abrirMapa(n, 'entrada');
   });
@@ -6939,7 +6978,11 @@ function alternarEfeitos() {
   const v = !efeitosLigados();
   try { localStorage.setItem(KEY_EFEITOS, v ? '1' : '0'); } catch (_) {}
   efeitoAtivo?.ligar(v);
+  aplicarClasseEfeitos();
 }
+// 🌀 PROMPT-292: "Efeitos" desligado também para os portais (sem giro e sem partículas, só o brilho fixo)
+function aplicarClasseEfeitos() { document.documentElement.classList.toggle('jr-sem-efeitos', !efeitosLigados()); }
+aplicarClasseEfeitos();
 function destruirEfeitos() {
   if (!efeitoAtivo) return;
   try { efeitoAtivo.destruir(); } catch (e) { console.warn('[efeitos]', e); }
@@ -7142,8 +7185,143 @@ function caminharNaTrilha(x, y, aoChegar) {
   andarPor(caminho, aoChegar);
 }
 
+// ═══ 🌀 PROMPT-292: portais entre os mapas e a Região 2 (Terras Selvagens) ═══════════════════════════════
+// Região 1 = mapas 1–13 (mapa-geral.json), Região 2 = mapas 14–26 (mapa_geral_2.json). Um mapa "pronto" tem trilha no
+// mapas.json e as questões carregadas; o que ainda não tem é "Em breve" (portal trancado e marcador cinza).
+// Portais: ENTRADA no começo da trilha (cfg.portal_entrada ou cfg.entrada) → volta ao mapa anterior; SAÍDA no fim
+// (cfg.portal_saida, ou a saída para a frente cfg.saidas[1], ou o ponto da trilha mais longe da entrada) → o próximo.
+// Mapa 1 sem entrada (o "⟵ Mapa geral" faz isso), mapa 26 sem saída. Ponto da borda: o portal entra pela trilha até
+// caber inteiro na tela; a saída antiga pela borda daquele lado deixa de existir (o portal é a passagem).
+// REGRAS DE LIBERAÇÃO: estadoPortal() — entrada sempre; saída com os dois ginásios do mapa vencidos ("Em breve" não
+// conta); a saída do 13 (dourada) com as 26 insígnias da Região 1; destino sem trilha = "Em breve". A conta da
+// professora (e o ?dev=1) passa por todos, menos pelo "Em breve" (não há mapa para abrir).
+const REGIOES = { 1: { de: 1, ate: 13 }, 2: { de: 14, ate: 26 } };
+const ULTIMO_MAPA = 26, PORTAL_ESPECIAL = 13;   // a saída do 13 e a entrada do 14: o portal dourado
+const regiaoDe = (n) => (Number(n) >= REGIOES[2].de ? 2 : 1);
+let regiaoGeral = 1;   // a região que o mapa geral mostra (a do último mapa aberto)
+let G2 = null, g2P = null;
+const carregarGeral2 = () => (g2P ||= fetch(`${DADOS}/mapa_geral_2.json`).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => (G2 = j)));
+const mapaPronto = (n) => !!D.mapas?.mapas?.[`mapa${n}`]?.trilha && !!D.questoes[n];
+const acessoTotal = () => modoDev || ehProfessora();
+const regiao2Liberada = () => acessoTotal() || !!estado?.regiao2;
+const nomeDoMapa = (n) => D.questoes[n]?.nome || G2?.marcadores?.[n]?.nome || `Mapa ${n}`;
+
+function estadoPortal(n, lado) {
+  const destino = lado === 'saida' ? n + 1 : n - 1;
+  const especial = lado === 'saida' ? n === PORTAL_ESPECIAL : n === PORTAL_ESPECIAL + 1;
+  const r = { destino, especial, ok: false, emBreve: false, msg: '' };
+  if (!mapaPronto(destino)) return { ...r, emBreve: true, msg: `🔒 Em breve: ${nomeDoMapa(destino)} ainda está sendo construído.` };
+  if (lado === 'entrada' || acessoTotal()) return { ...r, ok: true };
+  if (especial) {
+    if (estado.regiao2) return { ...r, ok: true };
+    const lista = [];
+    for (let m = REGIOES[1].de; m <= REGIOES[1].ate; m++) for (const G of ['A', 'B']) if (!ginasioSemBloco(m, G)) lista.push(chaveGinasio(m, G));
+    const falta = lista.filter(k => !estado.ginasios[k]?.insignia).length;
+    return falta ? { ...r, msg: `🔒 Reúna as ${lista.length} insígnias da Região 1 para abrir este portal. Falta${falta === 1 ? '' : 'm'} ${falta}.` } : { ...r, ok: true };
+  }
+  const contam = ['A', 'B'].filter(G => !ginasioSemBloco(n, G));
+  if (contam.every(G => estado.ginasios[chaveGinasio(n, G)]?.lider.vencido)) return { ...r, ok: true };
+  return { ...r, msg: contam.length > 1 ? '🔒 Vença os dois ginásios deste mapa para continuar.' : '🔒 Vença o ginásio deste mapa para continuar.' };
+}
+
+// o ponto da trilha mais longe (andando) de (x, y): o "fim da trilha" dos mapas sem saída para a frente
+function pontoMaisLonge(g, x, y) {
+  const gw = gwDe(g), gh = ghDe(g), ini = celulaMaisProxima(g, x, y);
+  if (ini < 0) return [x, y];
+  const visto = new Uint8Array(gw * gh), fila = new Int32Array(gw * gh);
+  let a = 0, b = 0, ult = ini;
+  fila[b++] = ini; visto[ini] = 1;
+  while (a < b) {
+    const i = fila[a++], cx = i % gw, cy = (i / gw) | 0;
+    ult = i;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const nx = cx + dx, ny = cy + dy, j = ny * gw + nx;
+      if ((dx || dy) && andavel(g, nx, ny) && !visto[j]) { visto[j] = 1; fila[b++] = j; }
+    }
+  }
+  return centroCelula(ult, g);
+}
+// anda d px pelo caminho pts a partir do índice k0 (o ponto e o índice onde parou)
+function andarNoCaminho(pts, k0, d) {
+  let falta = d;
+  for (let k = k0; k < pts.length - 1; k++) {
+    const [ax, ay] = pts[k], [bx, by] = pts[k + 1], s = dist(ax, ay, bx, by);
+    if (s >= falta) return { k, p: [ax + (bx - ax) * falta / s, ay + (by - ay) * falta / s] };
+    falta -= s;
+  }
+  return { k: pts.length - 1, p: pts[pts.length - 1] };
+}
+const ALT_PORTAL = () => ALT_JOGADOR_MAPA * 1.35;
+// o portal que começa na borda (bx, by) e entra pela trilha na direção de (ax, ay); fixo: o ponto já é o lugar do portal
+function lugarDoPortal(g, [bx, by], [ax, ay], fixo) {
+  const cells = aEstrela(g, celulaMaisProxima(g, bx, by), celulaMaisProxima(g, ax, ay));
+  const pts = cells?.length ? [[bx, by], ...cells.map(i => centroCelula(i, g))] : [[bx, by]];
+  let k = 0, andou = 0;
+  if (!fixo) {
+    const cabe = ([x, y]) => x >= 40 && x <= W - 40 && y >= ALT_PORTAL() + 20 && y <= H - 16;
+    while (k < pts.length - 1 && (andou < 24 || !cabe(pts[k]))) { andou += dist(...pts[k], ...pts[k + 1]); k++; }
+  }
+  const p = fixo ? [bx, by] : pts[k];
+  return { x: p[0], y: p[1], borda: [bx, by], chegada: andarNoCaminho(pts, k, 64).p };   // chegada: onde o personagem aparece
+}
+const portaisCache = {};
+function portaisDoMapa(n, cfg, g) {
+  if (typeof n !== 'number' || !cfg?.trilha || !g) return {};
+  if (portaisCache[n]) return portaisCache[n];
+  const ent = cfg.portal_entrada || cfg.entrada;
+  const sai = cfg.portal_saida || cfg.saidas?.[1] || pontoMaisLonge(g, cfg.entrada[0], cfg.entrada[1]);
+  const P = {};
+  if (n > 1) P.entrada = { lado: 'entrada', ...lugarDoPortal(g, ent, sai, !!cfg.portal_entrada) };
+  if (n < ULTIMO_MAPA) P.saida = { lado: 'saida', ...lugarDoPortal(g, sai, ent, !!cfg.portal_saida) };
+  return (portaisCache[n] = P);
+}
+// a saída antiga pela borda que fica no lugar de um portal
+const portalCobre = (portais, [x, y]) => Object.values(portais).some(p => dist(x, y, p.borda[0], p.borda[1]) < 120 || dist(x, y, p.x, p.y) < 60);
+
+function montarPortais() {
+  for (const p of Object.values(cena.portais || {})) {
+    const st = estadoPortal(cena.n, p.lado), trancado = !st.ok;
+    const cls = `${st.especial ? ' especial' : ''}${trancado ? ' trancado' : ''}`;
+    const h = ALT_PORTAL(), w = h * 0.6;
+    const nome = `${st.destino}. ${nomeDoMapa(st.destino)}`;
+    const txt = st.emBreve ? `🔒 ${nome} · Em breve` : p.lado === 'saida' ? `${trancado ? '🔒 ' : ''}${nome} ➜` : `⬅ ${nome}`;
+    $('cena-atores').insertAdjacentHTML('beforeend',
+      `<div class="jr-portal${cls}" data-portal="${p.lado}" aria-hidden="true" style="left:${p.x}px;top:${p.y + h * 0.08}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;font-size:${(w * 0.42).toFixed(1)}px;z-index:${Math.round(p.y) - 1}">` +
+      `<i class="jr-portal-brilho"></i><i class="jr-portal-anel"></i><b class="jr-portal-pp"><i></i><i></i><i></i><i></i><i></i></b>${trancado ? '<span class="jr-portal-cad">🔒</span>' : ''}</div>` +
+      `<div class="jr-rotulo-porta jr-rotulo-portal${cls}" style="left:${p.x}px;top:${p.y - h - 6}px"><span>${esc(txt)}</span></div>`);
+  }
+}
+
+function atravessarPortal(lado) {
+  if (cena?.tipo !== 'mapa' || !cena.portais?.[lado] || transicionando) return;
+  const st = estadoPortal(cena.n, lado);
+  if (!st.ok) { soltouDesdeTroca = false; destinoEspecial = null; avisoTopo(st.msg); return; }
+  const descobre = st.especial && lado === 'saida' && !estado.regiao2;
+  transicao(async () => {
+    await abrirMapa(st.destino, { portal: lado === 'saida' ? 'entrada' : 'saida' });   // sai pela saída → chega na entrada do próximo
+    if (descobre) mostrarNovaRegiao();
+  });
+}
+
+// 1ª travessia do portal dourado: "Nova região descoberta!" e regiao2 no progresso (abre a aba Região 2 do mapa geral)
+function mostrarNovaRegiao() {
+  if (!estado.regiao2) { estado.regiao2 = { data: Date.now() }; gravar({ regiao2: { data: estado.regiao2.data } }); }
+  document.querySelector('.jr-nova-regiao')?.remove();
+  const el = document.createElement('div');
+  el.className = 'jr-nova-regiao';
+  el.setAttribute('role', 'dialog');
+  el.innerHTML = `<div class="jr-nr-caixa"><small>Nova região descoberta!</small><b>Terras Selvagens</b><span>Região 2 · mapas ${REGIOES[2].de} a ${REGIOES[2].ate}</span>
+    <button class="jr-btn jr-btn-ouro">Explorar →</button></div>`;
+  $('jr-app').appendChild(el);
+  tocar('insignia');
+  const fechar = () => { clearTimeout(t); el.classList.add('saindo'); setTimeout(() => el.remove(), 400); };
+  const t = setTimeout(fechar, 6000);
+  el.addEventListener('click', fechar);
+}
+
 async function abrirMapa(n, onde) {
   sairPesca(false);
+  regiaoGeral = regiaoDe(n);   // 🌀 PROMPT-292: o "⟵ Mapa geral" abre a região deste mapa
   const cfg = D.mapas.mapas['mapa' + n];
   const q = D.questoes[n];
   cena = null;
@@ -7168,8 +7346,9 @@ async function abrirMapa(n, onde) {
     const p = cfg.portas[G];
     portas[G] = { x: p.x, y: p.y, trilha: naTrilha(p.x, p.y), nome: q.ginasios[G].nome };
   }
-  const saidas = cfg.saidas.map(([x, y]) => ({ x, y, trilha: naTrilha(x, y) }));
-  cena = { tipo: 'mapa', n, cfg, grade, portas, saidas };
+  const portais = portaisDoMapa(n, cfg, grade);   // 🌀 PROMPT-292
+  const saidas = cfg.saidas.filter(s => !portalCobre(portais, s)).map(([x, y]) => ({ x, y, trilha: naTrilha(x, y) }));
+  cena = { tipo: 'mapa', n, cfg, grade, portas, saidas, portais };
   destinoEspecial = null;
   alvoMapa = null;
   pertoSaidaGin = false;
@@ -7191,15 +7370,19 @@ async function abrirMapa(n, onde) {
   montarTorreNoMapa(n);   // 🏆 só com torre.json → local neste mapa
   montarFonteMapa();   // ⛲ PROMPT-277: mapas.json → fonte (a do mapa 1)
   montarCavar(n);
+  montarPortais();   // 🌀 PROMPT-292
   fecharBalaoPorta();
 
-  if (onde === 'loja' && cena.portaLoja) posicionarJogador(cena.portaLoja.trilha[0], cena.portaLoja.trilha[1], 'frente');   // saiu da loja
+  if (onde?.portal && portais[onde.portal]) posicionarJogador(...portais[onde.portal].chegada, 'frente');   // 🌀 veio pelo portal: ao lado do correspondente
+  else if (onde === 'loja' && cena.portaLoja) posicionarJogador(cena.portaLoja.trilha[0], cena.portaLoja.trilha[1], 'frente');   // saiu da loja
   else if (onde === 'torre' && cena.torrePorta) posicionarJogador(cena.torrePorta.trilha[0], cena.torrePorta.trilha[1], 'frente');   // 🏆 saiu da torre: na frente da porta (PROMPT-267)
   else if (onde === 'A' || onde === 'B') {
     const [x, y] = pontoAntesDaPorta(n, onde);
     posicionarJogador(x, y, 'frente');
   } else if (onde?.pos) {   // voltou da casinha pelo 🏠 (PROMPT-108): onde estava
     posicionarJogador(onde.pos.x, onde.pos.y, onde.pos.dir);
+  } else if (portais.entrada) {
+    posicionarJogador(...portais.entrada.chegada, 'frente');   // 🌀 do mapa geral: depois do portal de entrada (não em cima dele)
   } else {
     posicionarJogador(cfg.entrada[0], cfg.entrada[1], 'frente');
   }
@@ -7254,6 +7437,7 @@ function destinosDoMapa() {
     return { id: 'porta-' + G, tipo: 'porta', lado: G, x: p.x, y: p.y, trilha: p.trilha };
   });
   cena.saidas.forEach((s, i) => lista.push({ id: 'saida-' + i, tipo: 'saida', i, x: s.x, y: s.y, trilha: s.trilha, faixa: s.faixa || null }));
+  for (const p of Object.values(cena.portais || {})) lista.push({ id: 'portal-' + p.lado, tipo: 'portal', lado: p.lado, x: p.x, y: p.y, trilha: [p.x, p.y] });   // 🌀 PROMPT-292
   // prédios que também entram andando pelas setas: Fliperama e Loja na Praça, Loja no Mercado (o Mural é só por toque/perto)
   if (ehPraca()) for (const alvo of ['fliperama', 'loja', 'laboratorio', 'casinha']) {
     const b = cena[alvo];
@@ -7277,7 +7461,7 @@ function destinosDoMapa() {
   if (tp) lista.push({ id: 'predio-torre', tipo: 'predio', alvo: 'torre', x: tp.x, y: tp.y, trilha: tp.trilha, largura: 60 });
   return lista;
 }
-const espDe = (d) => (d.tipo === 'porta' ? { tipo: 'porta', lado: d.lado } : d.tipo === 'predio' ? { tipo: 'predio', alvo: d.alvo } : { tipo: 'saida', i: d.i });
+const espDe = (d) => (d.tipo === 'porta' ? { tipo: 'porta', lado: d.lado } : d.tipo === 'portal' ? { tipo: 'portal', lado: d.lado } : d.tipo === 'predio' ? { tipo: 'predio', alvo: d.alvo } : { tipo: 'saida', i: d.i });
 
 const distAoDestino = (d) => Math.min(dist(jog.x, jog.y, d.x, d.y), dist(jog.x, jog.y, d.trilha[0], d.trilha[1]));
 
@@ -7363,6 +7547,7 @@ function destinoPertoDoToque(p) {
 // Anda até a porta/saída e, ao chegar, entra
 function irAoDestino(d) {
   if (d.tipo === 'porta' && ginasioSemBloco(cena.n, d.lado)) { irAPortaEmBreve(d); return; }   // 📦 PROMPT-290
+  if (d.tipo === 'portal') { const st = estadoPortal(cena.n, d.lado); if (!st.ok) { destinoEspecial = null; avisoTopo(st.msg); return; } }   // 🌀 trancado: só o aviso
   if (d.tipo === 'porta' && (estado.ginasios[chaveGinasio(cena.n, d.lado)]?.lider.vencido || (ehProfessora() && ginasioLiberado(cena.n, d.lado)))) { irAoGinasioVencido(d); return; }   // ⭐ professora: escolhe o Difícil sem vencer
   const esp = espDe(d);
   destinoEspecial = esp;
@@ -7447,6 +7632,7 @@ function entrarNoDestino(esp) {
   if (esp.tipo === 'porta' && ginasioSemBloco(n, esp.lado)) { const d = cena.portas?.[esp.lado]; if (d) irAPortaEmBreve({ ...d, lado: esp.lado }); }   // 📦 PROMPT-290
   else if (esp.tipo === 'porta' && !ginasioLiberado(n, esp.lado)) { soltouDesdeTroca = false; avisarGinasioFechado(n, esp.lado); }
   else if (esp.tipo === 'porta') transicao(() => entrarGinasio(n, esp.lado, { dificil: !!esp.dificil }));
+  else if (esp.tipo === 'portal') atravessarPortal(esp.lado);   // 🌀 PROMPT-292
   else if (esp.tipo === 'saida-gin') { const G = cena.G; transicao(() => abrirMapa(n, G)); }
   else if (esp.tipo === 'predio') entrarNoPredio(esp.alvo);
   else if (n === 'fliperama') transicao(() => abrirPraca('fliperama'));   // a porta do fliperama volta para a praça
@@ -16439,7 +16625,7 @@ function cavadosHoje() {
 function lugaresDoDia(n) {
   const cfg = cfgCavar(), g = cena.grade, rnd = rngSemente(hashTexto(`${diaLocal()}|${n}|${sessao.uid}`));
   const nm = cfg.montinhos_por_mapa_dia ?? 3, nt = cfg.tesouros_por_mapa_dia ?? 1;
-  const evitar = [...Object.values(cena.portas).map(p => [p.x, p.y]), ...cena.saidas.map(s => [s.x, s.y]), [cena.cfg.entrada[0], cena.cfg.entrada[1]],
+  const evitar = [...Object.values(cena.portas).map(p => [p.x, p.y]), ...cena.saidas.map(s => [s.x, s.y]), ...Object.values(cena.portais || {}).map(p => [p.x, p.y]), [cena.cfg.entrada[0], cena.cfg.entrada[1]],
     ...NPCS.filter(p => p.mapa === n && !p.interior).map(p => [p.x, p.y]), ...pontosDoMapa(n).map(p => [p.x, p.y])];
   const matosHoje = (cena.matos || []).map(m => [m.x, m.y]);   // só os matinhos que aparecem hoje
   const livre = (cx, cy) => andavel(g, cx, cy) && andavel(g, cx + 3, cy) && andavel(g, cx - 3, cy) && andavel(g, cx, cy + 3) && andavel(g, cx, cy - 3);

@@ -22,7 +22,7 @@
   <section id="tela-geral" class="jr-tela" hidden>
     <div id="geral-scroll" class="jr-geral-scroll">
       <div id="geral-palco" class="jr-geral-palco">
-        <img src="/img/jogo/mapa-geral/mapa-geral.webp" alt="Mapa geral" class="jr-geral-img" draggable="false"/>
+        <img src="/img/jogo/mapa-geral/mapa-geral.webp" alt="Mapa geral" class="jr-geral-img" id="geral-img" draggable="false"/>
         <div class="jr-dn-tarde" aria-hidden="true"></div>
         <div class="jr-dn-noite" aria-hidden="true"></div>
         <div class="jr-cl-cor" aria-hidden="true"></div>
@@ -31,6 +31,11 @@
     </div>
     <div class="jr-dn-estrelas" aria-hidden="true"></div>
     <div class="jr-cl-tela" aria-hidden="true"></div>
+    <!-- 🌀 PROMPT-292: Região 1 / Região 2 (Terras Selvagens) -->
+    <div class="jr-regioes" id="geral-regioes" role="tablist" aria-label="Regiões">
+      <button role="tab" data-regiao="1">Região 1</button>
+      <button role="tab" data-regiao="2">Região 2</button>
+    </div>
     <div class="jr-hud jr-hud-topo">
       <button class="jr-btn jr-btn-sec" id="btn-sair-jogo">⟵ Sair</button>
       <div class="jr-hud-titulo">Jogo de Revisão</div>

@@ -1,0 +1,70 @@
+{
+ "imagem": "mapa_geral_2.webp",
+ "marcadores": {
+  "14": {
+   "x": 0.1658,
+   "y": 0.6914,
+   "nome": "Cais das Brumas"
+  },
+  "15": {
+   "x": 0.325,
+   "y": 0.8386,
+   "nome": "Bosque Encantado"
+  },
+  "16": {
+   "x": 0.5016,
+   "y": 0.8439,
+   "nome": "Pântano Sombrio"
+  },
+  "17": {
+   "x": 0.661,
+   "y": 0.8488,
+   "nome": "Castelo Assombrado"
+  },
+  "18": {
+   "x": 0.8849,
+   "y": 0.8346,
+   "nome": "Selva Esmeralda"
+  },
+  "19": {
+   "x": 0.8826,
+   "y": 0.5687,
+   "nome": "Abismo Cristalino"
+  },
+  "20": {
+   "x": 0.7063,
+   "y": 0.5915,
+   "nome": "Deserto"
+  },
+  "21": {
+   "x": 0.3342,
+   "y": 0.5047,
+   "nome": "Cânion"
+  },
+  "22": {
+   "x": 0.2107,
+   "y": 0.5163,
+   "nome": "Cidade dos Anões"
+  },
+  "23": {
+   "x": 0.2271,
+   "y": 0.2425,
+   "nome": "Vulcão"
+  },
+  "24": {
+   "x": 0.5589,
+   "y": 0.2599,
+   "nome": "Picos Congelados"
+  },
+  "25": {
+   "x": 0.715,
+   "y": 0.3134,
+   "nome": "Cidade Flutuante"
+  },
+  "26": {
+   "x": 0.9088,
+   "y": 0.2691,
+   "nome": "Cidadela do Dragão"
+  }
+ }
+}
