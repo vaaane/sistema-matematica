@@ -7,6 +7,7 @@ import { db } from '/js/firebase-config.js';
 import { ref, get, update as fbUpdate, push as fbPush, set as fbSet, remove as fbRemove, increment, onValue, onChildAdded, onChildChanged, onChildRemoved, runTransaction as fbTransaction, onDisconnect as fbOnDisconnect, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 import { prepararFoto, analisarMoldura } from '/js/jogo-revisao/exposicao-img.js';
 import { criarLousa } from '/js/jogo-revisao/lousa.js';
+import '/js/jogo-revisao/efeitos.js';   // 🌫️ PROMPT-291: motor dos efeitos de ambiente (window.Efeitos)
 import { comoFaz, dicaCurta, quadroComoFaz, paginaResumo } from '/js/jogo-revisao/aulas-como.js';
 import { criarQuadro, mudarVelocidade, velocidade } from '/js/jogo-revisao/quadro.js';
 import { urlSprite as spriteComCor, coresValidas, semCor, CORES_CABELO, CORES_BLUSA, CORES_DIVERTIDAS, PRECO_COR_DIVERTIDA, NOME_COR } from '/js/jogo-revisao/cores-pers.js';
@@ -6496,6 +6497,7 @@ function pintarChapeuMeuPet() {
 
 function abrirMapaGeral() {
   sairPesca(false);
+  destruirEfeitos();   // 🌫️ PROMPT-291
   atualizarSelo();
   atualizarFaixaMeta();
   avisarMetaBatida();
@@ -6920,7 +6922,46 @@ function passo(dt) {
 }
 
 let fundoPendente = null;
+
+// 🌫️ PROMPT-291: efeitos de ambiente (névoa, fumaça, fogo, água, lava, neve…) por cima da imagem do mapa.
+// A lista de cada mapa vem de dados/jogo/efeitos_mapas.json (chave = número do mapa); mapa sem entrada fica sem efeito.
+// O canvas entra no #cena-palco logo depois do #cena-fundo, com z-index 0: acima da imagem e abaixo de tudo o
+// mais (atores, pets, rótulos, portas, dia/noite…), e acompanha a câmera junto com o palco. Um efeito ativo por vez:
+// qualquer troca de fundo (sair do mapa, entrar num interior, outro mapa) e o mapa geral destroem o anterior.
+// ⚙️ "Efeitos do mapa" na Configuração: salvo no aparelho; começa desligado com prefers-reduced-motion.
+const KEY_EFEITOS = 'jr_efeitos_mapa';
+let efeitoAtivo = null, efeitosMapasP = null;
+function efeitosLigados() {
+  try { const v = localStorage.getItem(KEY_EFEITOS); if (v === '1' || v === '0') return v === '1'; } catch (_) {}
+  return !matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function alternarEfeitos() {
+  const v = !efeitosLigados();
+  try { localStorage.setItem(KEY_EFEITOS, v ? '1' : '0'); } catch (_) {}
+  efeitoAtivo?.ligar(v);
+}
+function destruirEfeitos() {
+  if (!efeitoAtivo) return;
+  try { efeitoAtivo.destruir(); } catch (e) { console.warn('[efeitos]', e); }
+  efeitoAtivo = null;
+}
+async function montarEfeitosMapa(n) {
+  destruirEfeitos();
+  if (!window.Efeitos) return;
+  efeitosMapasP ||= fetch(`${DADOS}/efeitos_mapas.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  const lista = (await efeitosMapasP)?.[String(n)];
+  if (!Array.isArray(lista) || !lista.length) return;
+  if (cena?.tipo !== 'mapa' || cena.n !== n) return;   // saiu do mapa enquanto o JSON carregava
+  destruirEfeitos();
+  try {
+    efeitoAtivo = window.Efeitos.criar($('cena-palco'), lista, { base: `${IMG}/efeitos/`, zIndex: '0' });   // '0' (texto): o motor troca o 0 número por 2
+    $('cena-fundo').after($('cena-palco').querySelector('.efeitos-canvas'));   // logo acima da imagem, antes dos atores
+    if (!efeitosLigados()) efeitoAtivo.ligar(false);
+  } catch (e) { console.warn('[efeitos] mapa', n, e); efeitoAtivo = null; }
+}
+
 async function trocarFundo(src, largura = W, altura = H) {   // largura/altura: só a Exposição foge do 1376 × 768 (sala 2176; corredor 852 × 2368)
+  destruirEfeitos();   // 🌫️ PROMPT-291: o efeito é do mapa que está saindo
   // espera o load (decode() pode ficar pendente com a aba em segundo plano)
   const f = $('cena-fundo');
   const lw = largura === W ? '' : largura + 'px', lh = altura === H ? '' : altura + 'px';
@@ -7165,6 +7206,7 @@ async function abrirMapa(n, onde) {
   soltouDesdeTroca = false;
   ajustarCamera();
   $('cena-palco').style.visibility = '';
+  montarEfeitosMapa(n);   // 🌫️ PROMPT-291 (depois da câmera: o canvas mede o palco já no zoom certo)
   atualizarBotaoPet();
   entrarNoMapaOnline(n);
   conversa.proximaT = performance.now() + 8000;   // 1ª fala no mapa pode vir depois de 8 s
@@ -22327,6 +22369,7 @@ function renderConfig() {
     chave('conversa', '💬', 'Conversa do pet', !petCalado, 'Os avisos importantes continuam') +
     chave('convites', '⚔️', 'Receber convites', !estado.semConvites, 'Duelos, damas e chamados da Praça') +
     chave('nomes', '🏷️', 'Nomes dos colegas', nomesColegasVisiveis(), 'Em cima dos colegas no mapa') +
+    chave('efeitos', '🌫️', 'Efeitos do mapa', efeitosLigados(), 'Névoa, fogo, água, neve… (salvo neste aparelho)') +   // 🌫️ PROMPT-291
     (emExpo() ? abre('expo-bv', '❓', 'Como funciona a exposição') : '') +   // 👋 PROMPT-266
     abre('tutorial', '❓', 'Como jogar') +
     abre('presentes', '📜', 'Presentes recebidos') +
@@ -22343,6 +22386,7 @@ function acaoConfig(id) {
   else if (id === 'conversa') alternarPetCalado();
   else if (id === 'convites') alternarSemConvites();
   else if (id === 'letra') alternarLetra();
+  else if (id === 'efeitos') alternarEfeitos();   // 🌫️ PROMPT-291: liga/desliga sem recarregar o mapa
   else if (id === 'nomes') {
     const v = !nomesColegasVisiveis();
     (estado.config ||= {}).nomes = v;
